@@ -28,4 +28,59 @@ function renderBalance(){let box=$('balancePanel');box.replaceChildren(el('h2','
 function setView(v){view=v;render()}
 function render(){for(const v of ['focus','plan','balance']){$(v+'Panel').hidden=view!==v;$('tab-'+v).setAttribute('aria-pressed',String(view===v))}renderTree();if(view==='plan')renderEditor();if(view==='focus')renderFocus();if(view==='balance')renderBalance()}
 async function replace(next,reason){validate(next);if(!confirm(reason+' Current data will be backed up locally before replacement. Continue?'))return;busy=true;document.querySelector('main').inert=true;try{await queue;await put({backup:clone(doc),current:clone(next)});doc=clone(next);selected=doc.nodes[0]?.id;expanded=new Set(selected?[selected]:[]);render();msg('Saved locally · Undo last import available')}catch(e){alert('Replacement failed: '+e.message)}finally{busy=false;document.querySelector('main').inert=false}}
-async function init(){try{db=await openDB();doc=await get('current');if(!doc){doc=validate(await (await fetch('initial.json')).json());await put({current:doc})}validate(doc);selected=doc.nodes[0]?.id;expanded=new Set(selected?[selected]:[]);render();msg('Saved on this device');for(const v of ['focus','plan','balance'])$('tab-'+v).onclick=()=>{if(!busy)setView(v)};$('root').onclick=()=>{if(!busy)newNode(null)};$('expand').onclick=()=>{if(!busy){if(all().filter(n=>n.children.length).every(n=>expanded.has(n.id)))expanded.clear();else expanded=new Set(all().map(n=>n.id));renderTree()}};$('export').onclick=()=>{if(busy)return;let url=URL.createObjectURL(new Blob([JSON.stringify(doc,null,2)],{type:'application/json'}));let a=el('a');a.href=url;a.download='personal-plan-r'+doc.revision+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)};$('import').onclick=()=>{if(!busy)$('file').click()};$('file').onchange=async()=>{let f=$('file').files[0];$('file').value='';if(!f||busy)return;try{let next=validate(JSON.parse(await f.text()));let count=0;walk(next.nodes,()=>count++);await replace(next,`Import ${next.title} (revision ${next.revision}, ${count} items)?`)}catch(e){alert('Import rejected: '+e.message)}};$('recover').onclick=async()=>{if(busy)return;try{let b=await get('backup');if(!b)return alert('No recovery backup yet.');await replace(b,'Undo last import and restore the previous local data?')}catch(e){alert(e.message)}};if('serviceWorker'in navigator){try{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;msg('Saved locally · Offline cache ready')}catch(e){msg('Saved locally · Offline setup failed: '+e.message)}}}catch(e){msg('Unable to open local data: '+e.message)}}init();
+async function init(){try{db=await openDB();doc=await get('current');if(!doc){doc=validate(await (await fetch('initial.json')).json());await put({current:doc})}validate(doc);selected=doc.nodes[0]?.id;expanded=new Set(selected?[selected]:[]);render();msg('Saved on this device');for(const v of ['focus','plan','balance'])$('tab-'+v).onclick=()=>{if(!busy)setView(v)};$('root').onclick=()=>{if(!busy)newNode(null)};$('expand').onclick=()=>{if(!busy){if(all().filter(n=>n.children.length).every(n=>expanded.has(n.id)))expanded.clear();else expanded=new Set(all().map(n=>n.id));renderTree()}};$('export').onclick=()=>{if(busy)return;let url=URL.createObjectURL(new Blob([JSON.stringify(doc,null,2)],{type:'application/json'}));let a=el('a');a.href=url;a.download='personal-plan-r'+doc.revision+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)};$('import').onclick=()=>{if(!busy)$('file').click()};$('file').onchange=async()=>{let f=$('file').files[0];$('file').value='';if(!f||busy)return;try{let next=validate(JSON.parse(await f.text()));let count=0;walk(next.nodes,()=>count++);await replace(next,`Import ${next.title} (revision ${next.revision}, ${count} items)?`)}catch(e){alert('Import rejected: '+e.message)}};$('recover').onclick=async()=>{if(busy)return;try{let b=await get('backup');if(!b)return alert('No recovery backup yet.');await replace(b,'Undo last import and restore the previous local data?')}catch(e){alert(e.message)}};if('serviceWorker'in navigator){setupUpdates().catch(e=>msg('Saved locally · Offline setup failed: '+e.message))}}catch(e){msg('Unable to open local data: '+e.message)}}init();
+
+// Update management is separate from the data store.
+async function setupUpdates(){
+  const sw=navigator.serviceWorker;
+  const notice=$('updateNotice'), apply=$('applyUpdate'), later=$('laterUpdate'), check=$('checkUpdate');
+  let reg, pending=null, mode='', applying=false, checking=false;
+  let controller=sw.controller;
+  function show(next,worker=null){
+    mode=next;pending=worker;
+    $('updateText').textContent=next==='waiting'?'Application update available. Your saved data will be retained.': 'Application updated. Reload to use the new version.';
+    apply.textContent=next==='waiting'?'Update now':'Reload now';
+    apply.disabled=false;later.disabled=false;notice.hidden=false;
+  }
+  later.onclick=()=>{if(!applying)notice.hidden=true};
+  async function finish(){
+    if(busy&&!applying)return;
+    try{await queue;location.reload()}catch(e){applying=false;busy=false;document.querySelector('main').inert=false;apply.disabled=false;later.disabled=false;alert('Save failed. Export JSON before reloading: '+e.message)}
+  }
+  sw.addEventListener('controllerchange',()=>{
+    const previous=controller;controller=sw.controller;
+    if(!previous&&!applying)return; // Initial installation is not an update.
+    if(applying)finish();else show('reload');
+  });
+  apply.onclick=async()=>{
+    if(busy||applying)return;
+    applying=true;busy=true;document.querySelector('main').inert=true;apply.disabled=true;later.disabled=true;
+    try{
+      await queue;
+      if(mode==='reload'){await finish();return}
+      const worker=reg.waiting||pending;
+      if(!worker||worker.state!=='installed'){await finish();return}
+      $('updateText').textContent='Installing update…';
+      worker.postMessage({type:'ACTIVATE_UPDATE'});
+      // Recover the UI if activation fails or is unusually slow.
+      setTimeout(()=>{if(applying){applying=false;busy=false;document.querySelector('main').inert=false;show(reg.waiting?'waiting':'reload',reg.waiting)}},15000);
+    }catch(e){applying=false;busy=false;document.querySelector('main').inert=false;apply.disabled=false;later.disabled=false;alert('Update not applied: '+e.message)}
+  };
+  function inspect(){if(reg.waiting&&sw.controller)show('waiting',reg.waiting)}
+  function watch(worker){if(!worker)return;worker.addEventListener('statechange',()=>{if(worker.state==='installed')inspect()});inspect()}
+  reg=await sw.register('sw.js',{updateViaCache:'none'});
+  reg.addEventListener('updatefound',()=>watch(reg.installing));watch(reg.installing);inspect();
+  async function checkNow(manual=false){
+    if(checking||applying)return;
+    if(!navigator.onLine){if(manual)alert('Connect to the internet to check for updates.');return}
+    checking=true;check.disabled=true;
+    try{await reg.update();inspect();if(manual&&!reg.waiting&&!reg.installing&&mode!=='reload')msg('Saved locally · No update found');if(manual&&mode==='reload')show('reload')}
+    catch(e){if(manual)msg('Update check failed: '+e.message)}
+    finally{checking=false;check.disabled=false}
+  }
+  check.disabled=false;check.onclick=()=>checkNow(true);
+  window.addEventListener('online',()=>checkNow());
+  window.addEventListener('focus',()=>checkNow());
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkNow()});
+  await sw.ready;msg('Saved locally · Offline cache ready');checkNow();
+}
