@@ -1,7 +1,7 @@
 // Increment RELEASE for every deployment. BOOTSTRAP is true ONLY for the
 // migration from v1/v2, which had no waiting-worker activation UI.
-const RELEASE='v2.1';
-const BOOTSTRAP=true;
+const RELEASE='v4.0';
+const BOOTSTRAP=false;
 const CACHE='life-plan-'+RELEASE;
 const ASSETS=['./','index.html','styles.css','app.js','initial.json','manifest.webmanifest','icon-192.png','icon-512.png'];
 const scope=new URL(self.registration.scope);
