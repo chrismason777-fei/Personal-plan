@@ -1,6 +1,6 @@
 // Increment RELEASE for every deployment. BOOTSTRAP is true ONLY for the
 // migration from v1/v2, which had no waiting-worker activation UI.
-const RELEASE='v4.7';
+const RELEASE='v4.7.1';
 const BOOTSTRAP=false;
 const CACHE='life-plan-'+RELEASE;
 const ASSETS=['./','index.html','styles.css','app.js','initial.json','manifest.webmanifest','icon-192.png','icon-512.png'];
@@ -9,7 +9,9 @@ self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE);
     await cache.addAll(ASSETS.map(path=>new Request(new URL(path,scope),{cache:'reload'})));
-    if(BOOTSTRAP) await self.skipWaiting();
+    // Recover V4.7, whose startup exception prevented its update UI from registering.
+    const keys=await caches.keys();
+    if(BOOTSTRAP || keys.includes('life-plan-v4.7')) await self.skipWaiting();
   })());
 });
 self.addEventListener('message',event=>{
