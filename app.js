@@ -428,7 +428,7 @@ async function setupUpdates(){
     }catch(e){applying=false;busy=false;document.querySelector('main').inert=false;apply.disabled=false;later.disabled=false;alert('Update not applied: '+e.message)}
   };
   function inspect(){if(reg.waiting&&sw.controller)show('waiting',reg.waiting)}
-  function watch(worker){if(!worker)return;worker.addEventListener('statechange',()=>{if(worker.state==='installed')inspect()});inspect()}
+  function watch(worker){if(!worker)return;worker.addEventListener('statechange',()=>{if(worker.state==='installed')inspect();if(worker.state==='redundant'&&!reg.waiting&&sw.controller)msg('Update installation failed · Check for updates to retry')});inspect()}
   reg=await sw.register('sw.js',{updateViaCache:'none'});
   reg.addEventListener('updatefound',()=>watch(reg.installing));watch(reg.installing);inspect();
   async function checkNow(manual=false){
@@ -443,5 +443,9 @@ async function setupUpdates(){
   window.addEventListener('online',()=>checkNow());
   window.addEventListener('focus',()=>checkNow());
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkNow()});
-  await sw.ready;msg('Saved locally · Offline cache ready');checkNow();
+  // Explicitly check on startup and while the installed app is visible.
+  // Do not wait for an initial offline installation before checking.
+  checkNow();
+  setInterval(()=>{if(document.visibilityState==='visible')checkNow()},60000);
+  await sw.ready;msg('Saved locally · Offline cache ready');inspect();
 }
