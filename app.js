@@ -342,24 +342,27 @@ function renderRiverOfLights(stage){
  const photo=new Image();let loaded=false,loop=null;
  photo.onload=()=>{loaded=true;loop?.invalidate()};photo.onerror=()=>{loop?.invalidate()};photo.src=riverSceneImage;
  const ink=['#ffd07d','#ff9cc5','#8ee5b6','#b8a6ff','#8acbff'];
- const TAU=Math.PI*2;const rand=artRandom(59067);
- const waves=Array.from({length:450},()=>({x:rand(),y:rand(),phase:rand()*TAU,len:rand(),alpha:rand()}));
+ const TAU=Math.PI*2;
  function ellipse(ctx,x,y,rx,ry,c){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,TAU);ctx.fill()}
  function glow(ctx,x,y,r,c,a){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,studioAlpha(c,a));g.addColorStop(.18,studioAlpha(c,a*.58));g.addColorStop(.55,studioAlpha(c,a*.12));g.addColorStop(1,studioAlpha(c,0));ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}
  function drawWater(ctx,W,H,t,cam){
   const horizon=H*.56;
   if(!loaded){let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#152e4e');g.addColorStop(.56,'#a78565');g.addColorStop(1,'#051421');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);return}
-  const sw=photo.naturalWidth,sh=photo.naturalHeight,shore=sh*.577,pan=studioClamp(Math.sin(cam.yaw)*.022,-.022,.022),crop=sw*.94,sourceX=sw*.03+pan*sw;
-  // The temple stays architecturally stable; the river is independently displaced.
+  const sw=photo.naturalWidth,sh=photo.naturalHeight,shore=sh*.577,crop=sw*.94,sourceX=sw*.03,waterH=H-horizon,sourceH=sh-shore;
   ctx.drawImage(photo,sourceX,0,crop,shore,0,0,W,horizon);
-  const waterH=H-horizon;ctx.drawImage(photo,sourceX,shore,crop,sh-shore,0,horizon,W,waterH);
+  // Travelling waves compress and stretch the actual photographed ripples.
+  // The displacement fades to zero at both boundaries; the skyline stays fixed.
+  const depth=y=>studioClamp(y/waterH,0,1);
+  function offset(y){const d=depth(y),fade=Math.min(1,d*9,(1-d)*9),phase=32*Math.log(1+2*d)-t*2.6;return fade*(1.3+6*d)*(Math.sin(phase)+.24*Math.sin(phase*1.65+t*.65))}
   ctx.save();ctx.beginPath();ctx.rect(0,horizon,W,waterH);ctx.clip();
-  // Actual image detail is sampled in narrow horizontal bands to refract reflections.
-  const step=3;for(let yy=0;yy<waterH;yy+=step){const d=yy/waterH,amp=.4+d*d*6.8,offset=(Math.sin(yy*.083+t*1.55)+.45*Math.sin(yy*.19-t*.9))*amp,sy=shore+yy/waterH*(sh-shore),rh=Math.min(step,waterH-yy);ctx.drawImage(photo,sourceX+offset*sw/W,sy,crop,Math.max(.5,rh/waterH*(sh-shore)),0,horizon+yy,W,rh+.25)}
-  const dark=ctx.createLinearGradient(0,horizon,0,H);dark.addColorStop(0,'rgba(5,12,24,0)');dark.addColorStop(.45,'rgba(4,14,24,.12)');dark.addColorStop(1,'rgba(2,10,18,.73)');ctx.fillStyle=dark;ctx.fillRect(0,horizon,W,waterH);
-  // Highlights move at different speeds and spatial frequencies according to depth.
-  ctx.globalCompositeOperation='screen';for(const w of waves){let d=w.y,y=horizon+d*waterH,x=((w.x+Math.sin(t*.48+w.phase)*(.001+.005*d)+1)%1)*W,alpha=(.04+.22*w.alpha)*(.52+.48*Math.sin(t*1.15+w.phase)**2),len=(1+w.len*13)*(1+d*1.7);ctx.strokeStyle=studioAlpha(w.x>.25&&w.x<.75?'#ffc77a':'#a9d2fc',alpha);ctx.lineWidth=.35+d*.7;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+len*.5,y-.25,x+len,y);ctx.stroke()}ctx.restore();
-  const vignette=ctx.createRadialGradient(W*.5,H*.42,Math.min(W,H)*.20,W*.5,H*.48,Math.max(W,H)*.69);vignette.addColorStop(0,'#00000000');vignette.addColorStop(1,'#02081377');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
+  const step=3;
+  for(let y=0;y<waterH;y+=step){const end=Math.min(waterH,y+step),d=depth((y+end)*.5),fade=Math.min(1,d*10,(1-d)*10),phase=32*Math.log(1+2*d)-t*2.6;
+   const sy=shore+studioClamp(y+offset(y),0,waterH)*sourceH/waterH,ey=shore+studioClamp(end+offset(end),0,waterH)*sourceH/waterH;
+   const dx=fade*(1.8+9*d)*(Math.sin(phase*.72+t*.45)+.27*Math.sin(phase*1.8));
+   ctx.drawImage(photo,studioClamp(sourceX+dx*sw/W,0,sw-crop),sy,crop,Math.max(.15,ey-sy),0,horizon+y,W,end-y+.35);
+  }
+  const dark=ctx.createLinearGradient(0,horizon,0,H);dark.addColorStop(0,'rgba(5,12,24,0)');dark.addColorStop(.45,'rgba(4,14,24,.05)');dark.addColorStop(1,'rgba(2,10,18,.35)');ctx.fillStyle=dark;ctx.fillRect(0,horizon,W,waterH);ctx.restore();
+  const vignette=ctx.createRadialGradient(W*.5,H*.42,Math.min(W,H)*.20,W*.5,H*.48,Math.max(W,H)*.69);vignette.addColorStop(0,'#00000000');vignette.addColorStop(1,'#02081355');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
  }
  function reflection(ctx,x,y,r,c,t,phase,strength){ctx.save();ctx.globalCompositeOperation='screen';let n=Math.round(Math.min(30,12+r*.22));for(let i=0;i<n;i++){let d=i/n,yy=y+2+d*r*1.9,xx=x+Math.sin(i*2.399+t*1.9+phase)*r*(.06+.42*d),w=r*(.22+.27*Math.sin(i*1.77+phase)**2)*(1-d*.4);ctx.strokeStyle=studioAlpha(i%3===0?c:'#ffc477',strength*(1-d)**1.5*(.12+.32*Math.sin(t*2+phase+i)**2));ctx.lineWidth=Math.max(.5,r*.055*(1-d*.3));ctx.beginPath();ctx.moveTo(xx-w,yy);ctx.lineTo(xx+w,yy);ctx.stroke()}ctx.restore()}
  function flower(ctx,x,y,r,color,phase){ctx.save();ctx.translate(x,y);ctx.rotate(phase);let petals=9;for(let layer=0;layer<2;layer++){for(let j=0;j<petals;j++){let p=j/petals*TAU+layer*.3;ctx.save();ctx.rotate(p);let g=ctx.createLinearGradient(0,-r,0,r*.2);g.addColorStop(0,'#fff1d1');g.addColorStop(.20,color);g.addColorStop(.72,color);g.addColorStop(1,'#743e32');ellipse(ctx,0,-r*(.46-layer*.16),r*(.30-layer*.065),r*(.62-layer*.15),g);ctx.restore()}}ellipse(ctx,0,0,r*.24,r*.20,'#ffdc8c');ellipse(ctx,-r*.07,-r*.05,r*.10,r*.08,'#fff4c0');ctx.restore()}
@@ -384,7 +387,7 @@ function renderRiverOfLights(stage){
   const clusters=visible.map((a,i)=>{let u=(i+.5)/count,floatX=Math.sin(t*.24+i*.9)*2.2+Math.cos(t*.11+i)*1.1,x=W*.5+(u-.5)*span+shift+floatX,y=H*(.785+.026*Math.cos((u-.5)*Math.PI*2))+tilt+Math.sin(t*.65+i*1.8)*2.4;return {a,x,y,i,c:ink[i%ink.length]}});
   for(let {a,x,y,i,c} of clusters){let q=0;for(let [state,num] of [['original',a.m.original],['pending',a.m.pending],['progress',a.m.progress],['done',a.m.done]])for(let k=0;k<Math.min(7,num);k++,q++){let row=Math.floor(q/4),col=q%4,rr=Math.max(3.6,r*.23-row*.34),xx=x+(col-1.5)*r*.53+Math.sin(t*.37+i+k)*1.8,yy=y-r*1.05-row*r*.37+Math.sin(t*.6+k)*1.3;if(yy<H*.585)continue;if(state==='done'||state==='progress')reflection(ctx,xx,yy,rr,c,t,k,.64);offering(ctx,xx,yy,rr,c,state,t,i+k)}}
   for(let {a,x,y,i,c} of clusters){reflection(ctx,x,y,r,c,t,i,.95);offering(ctx,x,y,r,c,'pillar',t,i*1.9);if(a.flags.length){ctx.save();ctx.strokeStyle='#ffcf92d9';ctx.lineWidth=1.5;ctx.setLineDash([3,5]);ctx.beginPath();ctx.ellipse(x,y+3,r*1.29,r*.48,0,0,TAU);ctx.stroke();ctx.restore()}label(ctx,a,x,y+r*.54+12,Math.max(65,step*.97||W*.6));points.push({id:a.n.id,x,y,r:Math.max(26,r+5)})}
- },{yaw:0,pitch:.57,enableDrag:false,help:'A cinematic, fictionalised Wat Arun-inspired riverside at blue hour. The water and reflections animate continuously, while the krathongs drift gently in place. Each equally sized main krathong represents a life area; small dashed outlines, unlit offerings, and lit offerings indicate original intentions, planned, underway and completed activities (up to seven symbols per state; exact counts in the legend). Amber rings identify review signals, not judgements. Tap a krathong or its legend to explore; zoom changes foreground scale. The architectural artwork is AI-generated, not a photograph or an exact reconstruction.'});
+ },{yaw:0,pitch:.57,enableDrag:false,help:'A cinematic, fictionalised Wat Arun-inspired riverside at blue hour. Travelling ripples gently distort the river reflections while the temple stays still. Use Play if animation is paused; Pause freezes the scene. The krathongs drift gently in place. Each equally sized main krathong represents a life area; small dashed outlines, unlit offerings, and lit offerings indicate original intentions, planned, underway and completed activities (up to seven symbols per state; exact counts in the legend). Amber rings identify review signals, not judgements. Tap a krathong or its legend to explore; zoom changes foreground scale. The architectural artwork is AI-generated, not a photograph or an exact reconstruction.'});
 }
 
 init();
@@ -395,10 +398,12 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 async function setupUpdates(){
   const sw=navigator.serviceWorker;
   const notice=$('updateNotice'), apply=$('applyUpdate'), later=$('laterUpdate'), check=$('checkUpdate');
-  let reg, pending=null, mode='', applying=false, checking=false;
+  let reg, pending=null, mode='', applying=false, checking=false, manualRequested=false;
+  const feedback=$('updateCheckStatus');
+  function reportCheck(message){feedback.textContent=message}
   let controller=sw.controller;
   function show(next,worker=null){
-    mode=next;pending=worker;
+    mode=next;pending=worker;reportCheck(next==='waiting'?'Update available.':'Update ready to reload.');
     $('updateText').textContent=next==='waiting'?'Application update available. Your saved data will be retained.': 'Application updated. Reload to use the new version.';
     apply.textContent=next==='waiting'?'Update now':'Reload now';
     apply.disabled=false;later.disabled=false;notice.hidden=false;
@@ -428,16 +433,20 @@ async function setupUpdates(){
     }catch(e){applying=false;busy=false;document.querySelector('main').inert=false;apply.disabled=false;later.disabled=false;alert('Update not applied: '+e.message)}
   };
   function inspect(){if(reg.waiting&&sw.controller)show('waiting',reg.waiting)}
-  function watch(worker){if(!worker)return;worker.addEventListener('statechange',()=>{if(worker.state==='installed')inspect();if(worker.state==='redundant'&&!reg.waiting&&sw.controller)msg('Update installation failed · Check for updates to retry')});inspect()}
+  function watch(worker){if(!worker)return;worker.addEventListener('statechange',()=>{if(worker.state==='installed')inspect();if(worker.state==='redundant'&&!reg.waiting&&sw.controller){reportCheck('Update installation failed. Please retry.');msg('Update installation failed · Check for updates to retry')}});inspect()}
   reg=await sw.register('sw.js',{updateViaCache:'none'});
   reg.addEventListener('updatefound',()=>watch(reg.installing));watch(reg.installing);inspect();
   async function checkNow(manual=false){
-    if(checking||applying)return;
-    if(!navigator.onLine){if(manual)alert('Connect to the internet to check for updates.');return}
-    checking=true;check.disabled=true;
-    try{await reg.update();inspect();if(manual&&!reg.waiting&&!reg.installing&&mode!=='reload')msg('Saved locally · No update found');if(manual&&mode==='reload')show('reload')}
-    catch(e){if(manual)msg('Update check failed: '+e.message)}
-    finally{checking=false;check.disabled=false}
+    if(applying)return;
+    if(manual){manualRequested=true;reportCheck('Checking for updates…')}
+    if(checking)return;
+    if(reg.waiting&&sw.controller){inspect();manualRequested=false;return}
+    if(mode==='reload'){show('reload');manualRequested=false;return}
+    if(!navigator.onLine){if(manual)reportCheck('Offline. Connect to the internet to check.');manualRequested=false;return}
+    checking=true;check.textContent='Checking…';
+    try{await reg.update();inspect();if(manualRequested&&!reg.waiting&&mode!=='reload')reportCheck(reg.installing?'Update found · preparing…':'No new update found.');if(mode==='reload')show('reload')}
+    catch(e){if(manualRequested)reportCheck('Check failed. Please retry when online.')}
+    finally{checking=false;manualRequested=false;check.textContent='Check for updates';check.disabled=false}
   }
   check.disabled=false;check.onclick=()=>checkNow(true);
   window.addEventListener('online',()=>checkNow());
