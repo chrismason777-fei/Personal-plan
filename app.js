@@ -397,64 +397,46 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 // Update management is separate from the data store.
 async function setupUpdates(){
   const sw=navigator.serviceWorker;
-  const notice=$('updateNotice'), apply=$('applyUpdate'), later=$('laterUpdate'), check=$('checkUpdate');
-  let reg, pending=null, mode='', applying=false, checking=false, manualRequested=false;
-  const feedback=$('updateCheckStatus');
+  const notice=$('updateNotice'), apply=$('applyUpdate'), later=$('laterUpdate'), check=$('checkUpdate'), feedback=$('updateCheckStatus');
+  let reg, pending=null, mode='', applying=false, checking=false, manualRequested=false, controller=sw.controller, watched=new WeakSet(), activationTimer;
+  const release='v7.1';
   function reportCheck(message){feedback.textContent=message}
-  let controller=sw.controller;
   function show(next,worker=null){
-    mode=next;pending=worker;reportCheck(next==='waiting'?'Update available.':'Update ready to reload.');
-    $('updateText').textContent=next==='waiting'?'Application update available. Your saved data will be retained.': 'Application updated. Reload to use the new version.';
-    apply.textContent=next==='waiting'?'Update now':'Reload now';
-    apply.disabled=false;later.disabled=false;notice.hidden=false;
+    mode=next;pending=worker;reportCheck(next==='waiting'?'Update available.':'Update installed. Reload to use it.');
+    $('updateText').textContent=next==='waiting'?'Application update available. Your saved data will be retained.':'Application updated. Reload to use the new version.';
+    apply.textContent=next==='waiting'?'Update now':'Reload now';apply.disabled=false;later.disabled=false;notice.hidden=false;
   }
   later.onclick=()=>{if(!applying)notice.hidden=true};
-  async function finish(){
-    if(busy&&!applying)return;
-    try{await queue;location.reload()}catch(e){applying=false;busy=false;document.querySelector('main').inert=false;apply.disabled=false;later.disabled=false;alert('Save failed. Export JSON before reloading: '+e.message)}
-  }
-  sw.addEventListener('controllerchange',()=>{
-    const previous=controller;controller=sw.controller;
-    if(!previous&&!applying)return; // Initial installation is not an update.
-    if(applying)finish();else show('reload');
-  });
+  function unlock(){applying=false;busy=false;document.querySelector('main').inert=false;apply.disabled=false;later.disabled=false;clearTimeout(activationTimer)}
+  async function finish(){try{await queue;location.reload()}catch(e){unlock();alert('Save failed. Export JSON before reloading: '+e.message)}}
+  sw.addEventListener('controllerchange',()=>{const previous=controller;controller=sw.controller;if(!previous&&!applying)return;if(applying)finish();else show('reload')});
   apply.onclick=async()=>{
-    if(busy||applying)return;
-    applying=true;busy=true;document.querySelector('main').inert=true;apply.disabled=true;later.disabled=true;
-    try{
-      await queue;
-      if(mode==='reload'){await finish();return}
-      const worker=reg.waiting||pending;
-      if(!worker||worker.state!=='installed'){await finish();return}
-      $('updateText').textContent='Installing update…';
-      worker.postMessage({type:'ACTIVATE_UPDATE'});
-      // Recover the UI if activation fails or is unusually slow.
-      setTimeout(()=>{if(applying){applying=false;busy=false;document.querySelector('main').inert=false;show(reg.waiting?'waiting':'reload',reg.waiting)}},15000);
-    }catch(e){applying=false;busy=false;document.querySelector('main').inert=false;apply.disabled=false;later.disabled=false;alert('Update not applied: '+e.message)}
+    if(busy||applying)return;applying=true;busy=true;document.querySelector('main').inert=true;apply.disabled=true;later.disabled=true;
+    try{await queue;if(mode==='reload'){await finish();return}const worker=reg?.waiting||pending;
+      if(!worker||worker.state!=='installed'){unlock();reportCheck('Update is no longer waiting. Check again.');return}
+      $('updateText').textContent='Installing update…';worker.postMessage({type:'ACTIVATE_UPDATE'});
+      activationTimer=setTimeout(()=>{if(applying){unlock();if(reg?.waiting)show('waiting',reg.waiting);else if(sw.controller!==controller)show('reload');else reportCheck('Activation not confirmed. Check again.')}},20000);
+    }catch(e){unlock();reportCheck('Update not applied: '+e.message)}
   };
-  function inspect(){if(reg.waiting&&sw.controller)show('waiting',reg.waiting)}
-  function watch(worker){if(!worker)return;worker.addEventListener('statechange',()=>{if(worker.state==='installed')inspect();if(worker.state==='redundant'&&!reg.waiting&&sw.controller){reportCheck('Update installation failed. Please retry.');msg('Update installation failed · Check for updates to retry')}});inspect()}
-  reg=await sw.register('sw.js',{updateViaCache:'none'});
-  reg.addEventListener('updatefound',()=>watch(reg.installing));watch(reg.installing);inspect();
+  function inspect(){if(mode==='reload')return true;if(reg?.waiting&&sw.controller){show('waiting',reg.waiting);return true}return false}
+  function watch(worker){if(!worker||watched.has(worker))return;watched.add(worker);worker.addEventListener('statechange',()=>{if(worker.state==='installed')inspect();if(worker.state==='redundant'&&!reg?.waiting&&sw.controller&&mode!=='reload')reportCheck('Update installation failed. Verify all four files are deployed, then retry.')});inspect()}
+  function timeout(p,ms){let id;return Promise.race([p,new Promise((_,reject)=>id=setTimeout(()=>reject(Error('Request timed out')),ms))]).finally(()=>clearTimeout(id))}
+  async function connect(){if(reg)return;reg=await timeout(sw.register('sw.js',{updateViaCache:'none'}),15000);reg.addEventListener('updatefound',()=>watch(reg.installing));watch(reg.installing);inspect()}
   async function checkNow(manual=false){
-    if(applying)return;
-    if(manual){manualRequested=true;reportCheck('Checking for updates…')}
-    if(checking)return;
-    if(reg.waiting&&sw.controller){inspect();manualRequested=false;return}
-    if(mode==='reload'){show('reload');manualRequested=false;return}
+    if(applying)return;if(manual){manualRequested=true;reportCheck('Checking for updates…')}
+    if(checking)return;if(mode==='reload'){show('reload');manualRequested=false;return}
     if(!navigator.onLine){if(manual)reportCheck('Offline. Connect to the internet to check.');manualRequested=false;return}
     checking=true;check.textContent='Checking…';
-    try{await reg.update();inspect();if(manualRequested&&!reg.waiting&&mode!=='reload')reportCheck(reg.installing?'Update found · preparing…':'No new update found.');if(mode==='reload')show('reload')}
-    catch(e){if(manualRequested)reportCheck('Check failed. Please retry when online.')}
+    try{await connect();if(inspect())return;if(reg.installing){watch(reg.installing);if(manualRequested)reportCheck('Update found · preparing…');return}
+      await timeout(reg.update(),20000);watch(reg.installing);if(inspect())return;
+      if(manualRequested)reportCheck(reg.installing?'Update found · preparing…':'No new update found · '+release);
+    }catch(e){if(manualRequested||!reg)reportCheck('Check failed: '+e.message+'. Retry when online.');}
     finally{checking=false;manualRequested=false;check.textContent='Check for updates';check.disabled=false}
   }
   check.disabled=false;check.onclick=()=>checkNow(true);
-  window.addEventListener('online',()=>checkNow());
-  window.addEventListener('focus',()=>checkNow());
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkNow()});
-  // Explicitly check on startup and while the installed app is visible.
-  // Do not wait for an initial offline installation before checking.
-  checkNow();
+  window.addEventListener('online',()=>checkNow());window.addEventListener('focus',()=>checkNow());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkNow()});
   setInterval(()=>{if(document.visibilityState==='visible')checkNow()},60000);
-  await sw.ready;msg('Saved locally · Offline cache ready');inspect();
+  // Register even on an offline launch; failures remain visible and retryable.
+  try{await connect();checkNow();}catch(e){reportCheck('Update service unavailable: '+e.message+'. Check again when online.')}
+  sw.ready.then(()=>{if(doc&&!busy)msg('Saved locally · Offline cache ready');inspect()}).catch(()=>{});
 }
