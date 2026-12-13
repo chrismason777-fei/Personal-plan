@@ -1,6 +1,6 @@
 // Increment RELEASE for every deployment. BOOTSTRAP is true ONLY for the
 // migration from v1/v2, which had no waiting-worker activation UI.
-const RELEASE='v5.8';
+const RELEASE='v6.0';
 const BOOTSTRAP=false;
 const CACHE='life-plan-'+RELEASE;
 const ASSETS=['./','index.html','styles.css','app.js','initial.json','manifest.webmanifest','icon-192.png','icon-512.png'];
@@ -28,6 +28,9 @@ self.addEventListener('activate',event=>{
 self.addEventListener('fetch',event=>{
   const req=event.request,url=new URL(req.url);
   if(req.method!=='GET'||url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname))return;
+  // Standalone experiments and other pages must load their own HTML.
+  const appNavigation=url.pathname===scope.pathname||url.pathname===new URL('index.html',scope).pathname;
+  if(req.mode==='navigate'&&!appNavigation)return;
   event.respondWith((async()=>{
     const cache=await caches.open(CACHE);
     if(req.mode==='navigate'){
