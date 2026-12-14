@@ -1,0 +1,5694 @@
+{
+  "schemaVersion": 1,
+  "documentId": "personal-plan-demo-fictional-2026",
+  "title": "DEMO — Personal Plan 2026 (fictional)",
+  "revision": 1,
+  "updatedAt": "2026-12-14T10:00:00Z",
+  "nodes": [
+    {
+      "id": "ethos",
+      "title": "A fulfilling, balanced and sustainable life",
+      "type": "ethos",
+      "notes": "Fictional demonstration plan. All five pillars have equal standing. Activities support life; action counts are not a measure of personal value.",
+      "agreement": "agreed",
+      "status": null,
+      "children": [
+        {
+          "id": "FS",
+          "title": "Financial stability",
+          "type": "pillar",
+          "notes": "",
+          "agreement": "agreed",
+          "status": null,
+          "children": [
+            {
+              "id": "FS.01",
+              "title": "Build financial security",
+              "type": "objective",
+              "notes": "",
+              "agreement": "agreed",
+              "status": null,
+              "children": [
+                {
+                  "id": "demo-action-0003",
+                  "title": "Review insurance cover — Jan 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-01-09"
+                },
+                {
+                  "id": "demo-action-0006",
+                  "title": "Review insurance cover — Jan 6",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-01-18"
+                },
+                {
+                  "id": "demo-action-0025",
+                  "title": "Increase emergency savings — Feb 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-02-06"
+                },
+                {
+                  "id": "demo-action-0028",
+                  "title": "Increase emergency savings — Feb 5",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-02-15"
+                },
+                {
+                  "id": "demo-action-0037",
+                  "title": "Review monthly spending — Mar 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-03"
+                },
+                {
+                  "id": "demo-action-0040",
+                  "title": "Review monthly spending — Mar 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-12"
+                },
+                {
+                  "id": "demo-action-0043",
+                  "title": "Review monthly spending — Mar 7",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-21"
+                },
+                {
+                  "id": "demo-action-0067",
+                  "title": "Review insurance cover — Apr 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-04-09"
+                },
+                {
+                  "id": "demo-action-0091",
+                  "title": "Review monthly spending — Jun 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-06-03"
+                },
+                {
+                  "id": "demo-action-0094",
+                  "title": "Review monthly spending — Jun 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-06-12"
+                },
+                {
+                  "id": "demo-action-0128",
+                  "title": "Increase emergency savings — Aug 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-06"
+                },
+                {
+                  "id": "demo-action-0131",
+                  "title": "Increase emergency savings — Aug 5",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-15"
+                },
+                {
+                  "id": "demo-action-0155",
+                  "title": "Review monthly spending — Sep 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-09-03"
+                },
+                {
+                  "id": "demo-action-0182",
+                  "title": "Increase emergency savings — Nov 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-11-06"
+                },
+                {
+                  "id": "demo-action-0204",
+                  "title": "Review monthly spending",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-18"
+                },
+                {
+                  "id": "demo-action-0205",
+                  "title": "Increase emergency savings",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "in progress",
+                  "children": [],
+                  "targetDate": "2026-12-16"
+                },
+                {
+                  "id": "demo-action-0206",
+                  "title": "Review insurance cover",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-18"
+                },
+                {
+                  "id": "demo-action-0249",
+                  "title": "Review monthly spending — weekly follow-up",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-12-14"
+                }
+              ],
+              "attentionStatus": "adequate",
+              "attentionNotes": "Fictional reflection for demonstrating the attention view.",
+              "lastReviewedAt": "2026-12-13",
+              "alignmentReviews": [
+                {
+                  "at": "2026-12-13T09:00:00Z",
+                  "status": "aligned",
+                  "notes": "Fictional alignment review."
+                }
+              ]
+            },
+            {
+              "id": "FS.02",
+              "title": "Develop income opportunities",
+              "type": "objective",
+              "notes": "",
+              "agreement": "agreed",
+              "status": null,
+              "children": [
+                {
+                  "id": "demo-action-0001",
+                  "title": "Research prospective clients — Jan 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-01-03"
+                },
+                {
+                  "id": "demo-action-0004",
+                  "title": "Research prospective clients — Jan 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-01-12"
+                },
+                {
+                  "id": "demo-action-0007",
+                  "title": "Research prospective clients — Jan 7",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-01-21"
+                },
+                {
+                  "id": "demo-action-0026",
+                  "title": "Review income options — Feb 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-02-09"
+                },
+                {
+                  "id": "demo-action-0038",
+                  "title": "Prepare a service proposal — Mar 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-06"
+                },
+                {
+                  "id": "demo-action-0041",
+                  "title": "Prepare a service proposal — Mar 5",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-15"
+                },
+                {
+                  "id": "demo-action-0044",
+                  "title": "Prepare a service proposal — Mar 8",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-24"
+                },
+                {
+                  "id": "demo-action-0065",
+                  "title": "Research prospective clients — Apr 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-04-03"
+                },
+                {
+                  "id": "demo-action-0092",
+                  "title": "Prepare a service proposal — Jun 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-06-06"
+                },
+                {
+                  "id": "demo-action-0114",
+                  "title": "Research prospective clients — Jul 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-07-03"
+                },
+                {
+                  "id": "demo-action-0129",
+                  "title": "Review income options — Aug 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-09"
+                },
+                {
+                  "id": "demo-action-0156",
+                  "title": "Prepare a service proposal — Sep 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-09-06"
+                },
+                {
+                  "id": "demo-action-0173",
+                  "title": "Research prospective clients — Oct 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-10-03"
+                },
+                {
+                  "id": "demo-action-0183",
+                  "title": "Review income options — Nov 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-11-09"
+                },
+                {
+                  "id": "demo-action-0207",
+                  "title": "Research prospective clients",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-12-08"
+                },
+                {
+                  "id": "demo-action-0208",
+                  "title": "Prepare a service proposal",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-18"
+                },
+                {
+                  "id": "demo-action-0209",
+                  "title": "Review income options",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-18",
+                  "dependencies": [
+                    "demo-action-0205"
+                  ]
+                }
+              ],
+              "attentionStatus": "needs attention",
+              "attentionNotes": "Fictional reflection for demonstrating the attention view.",
+              "lastReviewedAt": "2026-12-13",
+              "alignmentReviews": [
+                {
+                  "at": "2026-12-13T09:00:00Z",
+                  "status": "questionable",
+                  "notes": "Fictional alignment review."
+                }
+              ]
+            },
+            {
+              "id": "FS.03",
+              "title": "Manage household finances",
+              "type": "objective",
+              "notes": "",
+              "agreement": "agreed",
+              "status": null,
+              "children": [
+                {
+                  "id": "demo-action-0002",
+                  "title": "Review recurring costs — Jan 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-01-06"
+                },
+                {
+                  "id": "demo-action-0005",
+                  "title": "Review recurring costs — Jan 5",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-01-15"
+                },
+                {
+                  "id": "demo-action-0024",
+                  "title": "Reconcile household accounts — Feb 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-02-03"
+                },
+                {
+                  "id": "demo-action-0027",
+                  "title": "Reconcile household accounts — Feb 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-02-12"
+                },
+                {
+                  "id": "demo-action-0039",
+                  "title": "Update annual budget — Mar 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-09"
+                },
+                {
+                  "id": "demo-action-0042",
+                  "title": "Update annual budget — Mar 6",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-18"
+                },
+                {
+                  "id": "demo-action-0066",
+                  "title": "Review recurring costs — Apr 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-04-06"
+                },
+                {
+                  "id": "demo-action-0083",
+                  "title": "Reconcile household accounts — May 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-05-03"
+                },
+                {
+                  "id": "demo-action-0093",
+                  "title": "Update annual budget — Jun 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-06-09"
+                },
+                {
+                  "id": "demo-action-0115",
+                  "title": "Review recurring costs — Jul 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-07-06"
+                },
+                {
+                  "id": "demo-action-0127",
+                  "title": "Reconcile household accounts — Aug 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-03"
+                },
+                {
+                  "id": "demo-action-0130",
+                  "title": "Reconcile household accounts — Aug 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-12"
+                },
+                {
+                  "id": "demo-action-0157",
+                  "title": "Update annual budget — Sep 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-09-09"
+                },
+                {
+                  "id": "demo-action-0181",
+                  "title": "Reconcile household accounts — Nov 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-11-03"
+                },
+                {
+                  "id": "demo-action-0184",
+                  "title": "Reconcile household accounts — Nov 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-11-12"
+                },
+                {
+                  "id": "demo-action-0210",
+                  "title": "Reconcile household accounts",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-12-09"
+                },
+                {
+                  "id": "demo-action-0211",
+                  "title": "Review recurring costs",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "in progress",
+                  "children": [],
+                  "targetDate": "2026-12-16"
+                },
+                {
+                  "id": "demo-action-0212",
+                  "title": "Update annual budget",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-18"
+                },
+                {
+                  "id": "demo-action-0254",
+                  "title": "Update annual budget — next week",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-22"
+                }
+              ],
+              "attentionStatus": "not assessed",
+              "attentionNotes": "Fictional reflection for demonstrating the attention view.",
+              "lastReviewedAt": "2026-12-13",
+              "alignmentReviews": []
+            }
+          ]
+        },
+        {
+          "id": "IG",
+          "title": "Intellectual growth",
+          "type": "pillar",
+          "notes": "",
+          "agreement": "agreed",
+          "status": null,
+          "children": [
+            {
+              "id": "IG.01",
+              "title": "Learn a language",
+              "type": "objective",
+              "notes": "",
+              "agreement": "agreed",
+              "status": null,
+              "children": [
+                {
+                  "id": "demo-action-0010",
+                  "title": "Practise conversation — Jan 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-01-09"
+                },
+                {
+                  "id": "demo-action-0030",
+                  "title": "Review vocabulary — Feb 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-02-06"
+                },
+                {
+                  "id": "demo-action-0045",
+                  "title": "Complete a listening exercise — Mar 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-03"
+                },
+                {
+                  "id": "demo-action-0048",
+                  "title": "Complete a listening exercise — Mar 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-12"
+                },
+                {
+                  "id": "demo-action-0070",
+                  "title": "Practise conversation — Apr 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-04-09"
+                },
+                {
+                  "id": "demo-action-0073",
+                  "title": "Practise conversation — Apr 6",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-04-18"
+                },
+                {
+                  "id": "demo-action-0085",
+                  "title": "Review vocabulary — May 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-05-06"
+                },
+                {
+                  "id": "demo-action-0095",
+                  "title": "Complete a listening exercise — Jun 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-06-03"
+                },
+                {
+                  "id": "demo-action-0098",
+                  "title": "Complete a listening exercise — Jun 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-06-12"
+                },
+                {
+                  "id": "demo-action-0101",
+                  "title": "Complete a listening exercise — Jun 7",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-06-21"
+                },
+                {
+                  "id": "demo-action-0133",
+                  "title": "Review vocabulary — Aug 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-06"
+                },
+                {
+                  "id": "demo-action-0136",
+                  "title": "Review vocabulary — Aug 5",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-15"
+                },
+                {
+                  "id": "demo-action-0158",
+                  "title": "Complete a listening exercise — Sep 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-09-03"
+                },
+                {
+                  "id": "demo-action-0186",
+                  "title": "Review vocabulary — Nov 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-11-06"
+                },
+                {
+                  "id": "demo-action-0213",
+                  "title": "Practise conversation",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-12-08"
+                },
+                {
+                  "id": "demo-action-0214",
+                  "title": "Complete a listening exercise",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-18"
+                },
+                {
+                  "id": "demo-action-0215",
+                  "title": "Review vocabulary",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-18",
+                  "dependencies": [
+                    "demo-action-0208"
+                  ]
+                },
+                {
+                  "id": "demo-action-0250",
+                  "title": "Practise conversation — weekly follow-up",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-12-14"
+                }
+              ],
+              "attentionStatus": "needs less attention",
+              "attentionNotes": "Fictional reflection for demonstrating the attention view.",
+              "lastReviewedAt": "2026-12-13",
+              "alignmentReviews": [
+                {
+                  "at": "2026-12-13T09:00:00Z",
+                  "status": "aligned",
+                  "notes": "Fictional alignment review."
+                }
+              ]
+            },
+            {
+              "id": "IG.02",
+              "title": "Develop technical skills",
+              "type": "objective",
+              "notes": "",
+              "agreement": "agreed",
+              "status": null,
+              "children": [
+                {
+                  "id": "demo-action-0008",
+                  "title": "Study a new technique — Jan 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-01-03"
+                },
+                {
+                  "id": "demo-action-0011",
+                  "title": "Study a new technique — Jan 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-01-12"
+                },
+                {
+                  "id": "demo-action-0046",
+                  "title": "Build a small experiment — Mar 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-06"
+                },
+                {
+                  "id": "demo-action-0049",
+                  "title": "Build a small experiment — Mar 5",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-15"
+                },
+                {
+                  "id": "demo-action-0068",
+                  "title": "Study a new technique — Apr 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-04-03"
+                },
+                {
+                  "id": "demo-action-0071",
+                  "title": "Study a new technique — Apr 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-04-12"
+                },
+                {
+                  "id": "demo-action-0086",
+                  "title": "Complete a coding exercise — May 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-05-09"
+                },
+                {
+                  "id": "demo-action-0096",
+                  "title": "Build a small experiment — Jun 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-06-06"
+                },
+                {
+                  "id": "demo-action-0099",
+                  "title": "Build a small experiment — Jun 5",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-06-15"
+                },
+                {
+                  "id": "demo-action-0116",
+                  "title": "Study a new technique — Jul 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-07-03"
+                },
+                {
+                  "id": "demo-action-0134",
+                  "title": "Complete a coding exercise — Aug 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-09"
+                },
+                {
+                  "id": "demo-action-0159",
+                  "title": "Build a small experiment — Sep 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-09-06"
+                },
+                {
+                  "id": "demo-action-0174",
+                  "title": "Study a new technique — Oct 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-10-03"
+                },
+                {
+                  "id": "demo-action-0187",
+                  "title": "Complete a coding exercise — Nov 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-11-09"
+                },
+                {
+                  "id": "demo-action-0216",
+                  "title": "Complete a coding exercise",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-12-09"
+                },
+                {
+                  "id": "demo-action-0217",
+                  "title": "Study a new technique",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "in progress",
+                  "children": [],
+                  "targetDate": "2026-12-16"
+                },
+                {
+                  "id": "demo-action-0218",
+                  "title": "Build a small experiment",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-18"
+                }
+              ],
+              "attentionStatus": "adequate",
+              "attentionNotes": "Fictional reflection for demonstrating the attention view.",
+              "lastReviewedAt": "2026-12-13",
+              "alignmentReviews": [
+                {
+                  "at": "2026-12-13T09:00:00Z",
+                  "status": "aligned",
+                  "notes": "Fictional alignment review."
+                }
+              ]
+            },
+            {
+              "id": "IG.03",
+              "title": "Read and reflect",
+              "type": "objective",
+              "notes": "",
+              "agreement": "agreed",
+              "status": null,
+              "children": [
+                {
+                  "id": "demo-action-0009",
+                  "title": "Explore a new subject — Jan 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-01-06"
+                },
+                {
+                  "id": "demo-action-0029",
+                  "title": "Write reading notes — Feb 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-02-03"
+                },
+                {
+                  "id": "demo-action-0047",
+                  "title": "Finish a book chapter — Mar 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-09"
+                },
+                {
+                  "id": "demo-action-0069",
+                  "title": "Explore a new subject — Apr 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-04-06"
+                },
+                {
+                  "id": "demo-action-0072",
+                  "title": "Explore a new subject — Apr 5",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-04-15"
+                },
+                {
+                  "id": "demo-action-0084",
+                  "title": "Write reading notes — May 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-05-03"
+                },
+                {
+                  "id": "demo-action-0087",
+                  "title": "Write reading notes — May 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-05-12"
+                },
+                {
+                  "id": "demo-action-0097",
+                  "title": "Finish a book chapter — Jun 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-06-09"
+                },
+                {
+                  "id": "demo-action-0100",
+                  "title": "Finish a book chapter — Jun 6",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-06-18"
+                },
+                {
+                  "id": "demo-action-0117",
+                  "title": "Explore a new subject — Jul 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-07-06"
+                },
+                {
+                  "id": "demo-action-0132",
+                  "title": "Write reading notes — Aug 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-03"
+                },
+                {
+                  "id": "demo-action-0135",
+                  "title": "Write reading notes — Aug 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-12"
+                },
+                {
+                  "id": "demo-action-0160",
+                  "title": "Finish a book chapter — Sep 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-09-09"
+                },
+                {
+                  "id": "demo-action-0185",
+                  "title": "Write reading notes — Nov 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-11-03"
+                },
+                {
+                  "id": "demo-action-0188",
+                  "title": "Write reading notes — Nov 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-11-12"
+                },
+                {
+                  "id": "demo-action-0219",
+                  "title": "Finish a book chapter",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-12-10"
+                },
+                {
+                  "id": "demo-action-0220",
+                  "title": "Write reading notes",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "in progress",
+                  "children": [],
+                  "targetDate": "2026-12-16"
+                },
+                {
+                  "id": "demo-action-0221",
+                  "title": "Explore a new subject",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-18",
+                  "dependencies": [
+                    "demo-action-0212"
+                  ]
+                },
+                {
+                  "id": "demo-action-0255",
+                  "title": "Explore a new subject — next week",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-22"
+                }
+              ],
+              "attentionStatus": "intentional pause",
+              "attentionNotes": "Fictional reflection for demonstrating the attention view.",
+              "lastReviewedAt": "2026-12-13",
+              "alignmentReviews": [
+                {
+                  "at": "2026-12-13T09:00:00Z",
+                  "status": "questionable",
+                  "notes": "Fictional alignment review."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PA",
+          "title": "Purpose and achievement",
+          "type": "pillar",
+          "notes": "",
+          "agreement": "agreed",
+          "status": null,
+          "children": [
+            {
+              "id": "PA.01",
+              "title": "Create a useful product",
+              "type": "objective",
+              "notes": "",
+              "agreement": "agreed",
+              "status": null,
+              "children": [
+                {
+                  "id": "demo-action-0014",
+                  "title": "Test a working release — Jan 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-01-09"
+                },
+                {
+                  "id": "demo-action-0032",
+                  "title": "Design a feature — Feb 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-02-06"
+                },
+                {
+                  "id": "demo-action-0050",
+                  "title": "Publish a product update — Mar 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-03"
+                },
+                {
+                  "id": "demo-action-0053",
+                  "title": "Publish a product update — Mar 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-12"
+                },
+                {
+                  "id": "demo-action-0076",
+                  "title": "Test a working release — Apr 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-04-09"
+                },
+                {
+                  "id": "demo-action-0102",
+                  "title": "Publish a product update — Jun 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-06-03"
+                },
+                {
+                  "id": "demo-action-0105",
+                  "title": "Publish a product update — Jun 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-06-12"
+                },
+                {
+                  "id": "demo-action-0120",
+                  "title": "Test a working release — Jul 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-07-09"
+                },
+                {
+                  "id": "demo-action-0138",
+                  "title": "Design a feature — Aug 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-06"
+                },
+                {
+                  "id": "demo-action-0141",
+                  "title": "Design a feature — Aug 5",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-15"
+                },
+                {
+                  "id": "demo-action-0144",
+                  "title": "Design a feature — Aug 8",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-24"
+                },
+                {
+                  "id": "demo-action-0161",
+                  "title": "Publish a product update — Sep 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-09-03"
+                },
+                {
+                  "id": "demo-action-0164",
+                  "title": "Publish a product update — Sep 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-09-12"
+                },
+                {
+                  "id": "demo-action-0190",
+                  "title": "Design a feature — Nov 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-11-06"
+                },
+                {
+                  "id": "demo-action-0222",
+                  "title": "Design a feature",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-12-09"
+                },
+                {
+                  "id": "demo-action-0223",
+                  "title": "Test a working release",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "in progress",
+                  "children": [],
+                  "targetDate": "2026-12-16"
+                },
+                {
+                  "id": "demo-action-0224",
+                  "title": "Publish a product update",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-18"
+                },
+                {
+                  "id": "demo-action-0251",
+                  "title": "Design a feature — weekly follow-up",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-12-14"
+                }
+              ],
+              "attentionStatus": "adequate",
+              "attentionNotes": "Fictional reflection for demonstrating the attention view.",
+              "lastReviewedAt": "2026-12-13",
+              "alignmentReviews": [
+                {
+                  "at": "2026-12-13T09:00:00Z",
+                  "status": "aligned",
+                  "notes": "Fictional alignment review."
+                }
+              ]
+            },
+            {
+              "id": "PA.02",
+              "title": "Contribute to the community",
+              "type": "objective",
+              "notes": "",
+              "agreement": "agreed",
+              "status": null,
+              "children": [
+                {
+                  "id": "demo-action-0012",
+                  "title": "Support a local project — Jan 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-01-03"
+                },
+                {
+                  "id": "demo-action-0015",
+                  "title": "Support a local project — Jan 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-01-12"
+                },
+                {
+                  "id": "demo-action-0051",
+                  "title": "Research volunteering options — Mar 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-06"
+                },
+                {
+                  "id": "demo-action-0054",
+                  "title": "Research volunteering options — Mar 5",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-15"
+                },
+                {
+                  "id": "demo-action-0074",
+                  "title": "Support a local project — Apr 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-04-03"
+                },
+                {
+                  "id": "demo-action-0103",
+                  "title": "Research volunteering options — Jun 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-06-06"
+                },
+                {
+                  "id": "demo-action-0118",
+                  "title": "Support a local project — Jul 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-07-03"
+                },
+                {
+                  "id": "demo-action-0121",
+                  "title": "Support a local project — Jul 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-07-12"
+                },
+                {
+                  "id": "demo-action-0139",
+                  "title": "Prepare a community resource — Aug 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-09"
+                },
+                {
+                  "id": "demo-action-0142",
+                  "title": "Prepare a community resource — Aug 6",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-18"
+                },
+                {
+                  "id": "demo-action-0162",
+                  "title": "Research volunteering options — Sep 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-09-06"
+                },
+                {
+                  "id": "demo-action-0165",
+                  "title": "Research volunteering options — Sep 5",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-09-15"
+                },
+                {
+                  "id": "demo-action-0175",
+                  "title": "Support a local project — Oct 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-10-03"
+                },
+                {
+                  "id": "demo-action-0191",
+                  "title": "Prepare a community resource — Nov 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-11-09"
+                },
+                {
+                  "id": "demo-action-0225",
+                  "title": "Research volunteering options",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-12-10"
+                },
+                {
+                  "id": "demo-action-0226",
+                  "title": "Prepare a community resource",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "in progress",
+                  "children": [],
+                  "targetDate": "2026-12-16"
+                },
+                {
+                  "id": "demo-action-0227",
+                  "title": "Support a local project",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-18",
+                  "dependencies": [
+                    "demo-action-0217"
+                  ]
+                }
+              ],
+              "attentionStatus": "neglected",
+              "attentionNotes": "Fictional reflection for demonstrating the attention view.",
+              "lastReviewedAt": "2026-12-13",
+              "alignmentReviews": [
+                {
+                  "at": "2026-12-13T09:00:00Z",
+                  "status": "drifting",
+                  "notes": "Fictional alignment review."
+                }
+              ]
+            },
+            {
+              "id": "PA.03",
+              "title": "Improve personal organisation",
+              "type": "objective",
+              "notes": "",
+              "agreement": "agreed",
+              "status": null,
+              "children": [
+                {
+                  "id": "demo-action-0013",
+                  "title": "Review weekly commitments — Jan 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-01-06"
+                },
+                {
+                  "id": "demo-action-0031",
+                  "title": "Complete a planning review — Feb 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-02-03"
+                },
+                {
+                  "id": "demo-action-0052",
+                  "title": "Organise project records — Mar 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-09"
+                },
+                {
+                  "id": "demo-action-0075",
+                  "title": "Review weekly commitments — Apr 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-04-06"
+                },
+                {
+                  "id": "demo-action-0088",
+                  "title": "Complete a planning review — May 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-05-03"
+                },
+                {
+                  "id": "demo-action-0104",
+                  "title": "Organise project records — Jun 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-06-09"
+                },
+                {
+                  "id": "demo-action-0119",
+                  "title": "Review weekly commitments — Jul 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-07-06"
+                },
+                {
+                  "id": "demo-action-0122",
+                  "title": "Review weekly commitments — Jul 5",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-07-15"
+                },
+                {
+                  "id": "demo-action-0137",
+                  "title": "Complete a planning review — Aug 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-03"
+                },
+                {
+                  "id": "demo-action-0140",
+                  "title": "Complete a planning review — Aug 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-12"
+                },
+                {
+                  "id": "demo-action-0143",
+                  "title": "Complete a planning review — Aug 7",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-21"
+                },
+                {
+                  "id": "demo-action-0163",
+                  "title": "Organise project records — Sep 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-09-09"
+                },
+                {
+                  "id": "demo-action-0166",
+                  "title": "Organise project records — Sep 6",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-09-18"
+                },
+                {
+                  "id": "demo-action-0189",
+                  "title": "Complete a planning review — Nov 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-11-03"
+                },
+                {
+                  "id": "demo-action-0192",
+                  "title": "Complete a planning review — Nov 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-11-12"
+                },
+                {
+                  "id": "demo-action-0228",
+                  "title": "Review weekly commitments",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-18"
+                },
+                {
+                  "id": "demo-action-0229",
+                  "title": "Organise project records",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-18"
+                },
+                {
+                  "id": "demo-action-0230",
+                  "title": "Complete a planning review",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-18"
+                },
+                {
+                  "id": "demo-action-0256",
+                  "title": "Complete a planning review — next week",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-22"
+                }
+              ],
+              "attentionStatus": "needs attention",
+              "attentionNotes": "Fictional reflection for demonstrating the attention view.",
+              "lastReviewedAt": "2026-12-13",
+              "alignmentReviews": [
+                {
+                  "at": "2026-12-13T09:00:00Z",
+                  "status": "aligned",
+                  "notes": "Fictional alignment review."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CE",
+          "title": "Creativity and enjoyment",
+          "type": "pillar",
+          "notes": "",
+          "agreement": "agreed",
+          "status": null,
+          "children": [
+            {
+              "id": "CE.01",
+              "title": "Develop photography",
+              "type": "objective",
+              "notes": "",
+              "agreement": "agreed",
+              "status": null,
+              "children": [
+                {
+                  "id": "demo-action-0018",
+                  "title": "Publish a photo story — Jan 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-01-09"
+                },
+                {
+                  "id": "demo-action-0034",
+                  "title": "Edit a photo collection — Feb 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-02-06"
+                },
+                {
+                  "id": "demo-action-0055",
+                  "title": "Plan a photo walk — Mar 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-03"
+                },
+                {
+                  "id": "demo-action-0058",
+                  "title": "Plan a photo walk — Mar 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-12"
+                },
+                {
+                  "id": "demo-action-0079",
+                  "title": "Publish a photo story — Apr 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-04-09"
+                },
+                {
+                  "id": "demo-action-0106",
+                  "title": "Plan a photo walk — Jun 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-06-03"
+                },
+                {
+                  "id": "demo-action-0109",
+                  "title": "Plan a photo walk — Jun 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-06-12"
+                },
+                {
+                  "id": "demo-action-0146",
+                  "title": "Edit a photo collection — Aug 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-06"
+                },
+                {
+                  "id": "demo-action-0149",
+                  "title": "Edit a photo collection — Aug 5",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-15"
+                },
+                {
+                  "id": "demo-action-0167",
+                  "title": "Plan a photo walk — Sep 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-09-03"
+                },
+                {
+                  "id": "demo-action-0178",
+                  "title": "Publish a photo story — Oct 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-10-09"
+                },
+                {
+                  "id": "demo-action-0194",
+                  "title": "Edit a photo collection — Nov 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-11-06"
+                },
+                {
+                  "id": "demo-action-0197",
+                  "title": "Edit a photo collection — Nov 5",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-11-15"
+                },
+                {
+                  "id": "demo-action-0231",
+                  "title": "Plan a photo walk",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-12-10"
+                },
+                {
+                  "id": "demo-action-0232",
+                  "title": "Edit a photo collection",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "in progress",
+                  "children": [],
+                  "targetDate": "2026-12-16"
+                },
+                {
+                  "id": "demo-action-0233",
+                  "title": "Publish a photo story",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-18",
+                  "dependencies": [
+                    "demo-action-0224"
+                  ]
+                },
+                {
+                  "id": "demo-action-0252",
+                  "title": "Plan a photo walk — weekly follow-up",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-12-14"
+                }
+              ],
+              "attentionStatus": "needs attention",
+              "attentionNotes": "Fictional reflection for demonstrating the attention view.",
+              "lastReviewedAt": "2026-12-13",
+              "alignmentReviews": [
+                {
+                  "at": "2026-12-13T09:00:00Z",
+                  "status": "aligned",
+                  "notes": "Fictional alignment review."
+                }
+              ]
+            },
+            {
+              "id": "CE.02",
+              "title": "Explore creative projects",
+              "type": "objective",
+              "notes": "",
+              "agreement": "agreed",
+              "status": null,
+              "children": [
+                {
+                  "id": "demo-action-0016",
+                  "title": "Sketch a design — Jan 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-01-03"
+                },
+                {
+                  "id": "demo-action-0019",
+                  "title": "Sketch a design — Jan 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-01-12"
+                },
+                {
+                  "id": "demo-action-0056",
+                  "title": "Experiment with a new medium — Mar 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-06"
+                },
+                {
+                  "id": "demo-action-0059",
+                  "title": "Experiment with a new medium — Mar 5",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-15"
+                },
+                {
+                  "id": "demo-action-0077",
+                  "title": "Sketch a design — Apr 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-04-03"
+                },
+                {
+                  "id": "demo-action-0107",
+                  "title": "Experiment with a new medium — Jun 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-06-06"
+                },
+                {
+                  "id": "demo-action-0123",
+                  "title": "Sketch a design — Jul 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-07-03"
+                },
+                {
+                  "id": "demo-action-0147",
+                  "title": "Complete a creative study — Aug 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-09"
+                },
+                {
+                  "id": "demo-action-0168",
+                  "title": "Experiment with a new medium — Sep 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-09-06"
+                },
+                {
+                  "id": "demo-action-0176",
+                  "title": "Sketch a design — Oct 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-10-03"
+                },
+                {
+                  "id": "demo-action-0179",
+                  "title": "Sketch a design — Oct 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-10-12"
+                },
+                {
+                  "id": "demo-action-0195",
+                  "title": "Complete a creative study — Nov 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-11-09"
+                },
+                {
+                  "id": "demo-action-0198",
+                  "title": "Complete a creative study — Nov 6",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-11-18"
+                },
+                {
+                  "id": "demo-action-0234",
+                  "title": "Sketch a design",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-18"
+                },
+                {
+                  "id": "demo-action-0235",
+                  "title": "Experiment with a new medium",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-18"
+                },
+                {
+                  "id": "demo-action-0236",
+                  "title": "Complete a creative study",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-18"
+                }
+              ],
+              "attentionStatus": "adequate",
+              "attentionNotes": "Fictional reflection for demonstrating the attention view.",
+              "lastReviewedAt": "2026-12-13",
+              "alignmentReviews": [
+                {
+                  "at": "2026-12-13T09:00:00Z",
+                  "status": "aligned",
+                  "notes": "Fictional alignment review."
+                }
+              ]
+            },
+            {
+              "id": "CE.03",
+              "title": "Enjoy new experiences",
+              "type": "objective",
+              "notes": "",
+              "agreement": "agreed",
+              "status": null,
+              "children": [
+                {
+                  "id": "demo-action-0017",
+                  "title": "Plan a day trip — Jan 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-01-06"
+                },
+                {
+                  "id": "demo-action-0033",
+                  "title": "Explore a new neighbourhood — Feb 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-02-03"
+                },
+                {
+                  "id": "demo-action-0057",
+                  "title": "Visit a cultural attraction — Mar 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-09"
+                },
+                {
+                  "id": "demo-action-0078",
+                  "title": "Plan a day trip — Apr 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-04-06"
+                },
+                {
+                  "id": "demo-action-0089",
+                  "title": "Explore a new neighbourhood — May 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-05-03"
+                },
+                {
+                  "id": "demo-action-0108",
+                  "title": "Visit a cultural attraction — Jun 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-06-09"
+                },
+                {
+                  "id": "demo-action-0124",
+                  "title": "Plan a day trip — Jul 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-07-06"
+                },
+                {
+                  "id": "demo-action-0145",
+                  "title": "Explore a new neighbourhood — Aug 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-03"
+                },
+                {
+                  "id": "demo-action-0148",
+                  "title": "Explore a new neighbourhood — Aug 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-12"
+                },
+                {
+                  "id": "demo-action-0169",
+                  "title": "Visit a cultural attraction — Sep 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-09-09"
+                },
+                {
+                  "id": "demo-action-0177",
+                  "title": "Plan a day trip — Oct 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-10-06"
+                },
+                {
+                  "id": "demo-action-0193",
+                  "title": "Explore a new neighbourhood — Nov 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-11-03"
+                },
+                {
+                  "id": "demo-action-0196",
+                  "title": "Explore a new neighbourhood — Nov 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-11-12"
+                },
+                {
+                  "id": "demo-action-0199",
+                  "title": "Explore a new neighbourhood — Nov 7",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-11-21"
+                },
+                {
+                  "id": "demo-action-0237",
+                  "title": "Explore a new neighbourhood",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-12-12"
+                },
+                {
+                  "id": "demo-action-0238",
+                  "title": "Plan a day trip",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "in progress",
+                  "children": [],
+                  "targetDate": "2026-12-16"
+                },
+                {
+                  "id": "demo-action-0239",
+                  "title": "Visit a cultural attraction",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-18",
+                  "dependencies": [
+                    "demo-action-0227"
+                  ]
+                },
+                {
+                  "id": "demo-action-0257",
+                  "title": "Visit a cultural attraction — next week",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-22"
+                }
+              ],
+              "attentionStatus": "adequate",
+              "attentionNotes": "Fictional reflection for demonstrating the attention view.",
+              "lastReviewedAt": "2026-12-13",
+              "alignmentReviews": [
+                {
+                  "at": "2026-12-13T09:00:00Z",
+                  "status": "questionable",
+                  "notes": "Fictional alignment review."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "HW",
+          "title": "Health and wellbeing",
+          "type": "pillar",
+          "notes": "",
+          "agreement": "agreed",
+          "status": null,
+          "children": [
+            {
+              "id": "HW.01",
+              "title": "Build regular movement",
+              "type": "objective",
+              "notes": "",
+              "agreement": "agreed",
+              "status": null,
+              "children": [
+                {
+                  "id": "demo-action-0022",
+                  "title": "Complete a strength session — Jan 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-01-09"
+                },
+                {
+                  "id": "demo-action-0036",
+                  "title": "Review exercise routine — Feb 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-02-06"
+                },
+                {
+                  "id": "demo-action-0060",
+                  "title": "Take a long walk — Mar 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-03"
+                },
+                {
+                  "id": "demo-action-0063",
+                  "title": "Take a long walk — Mar 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-12"
+                },
+                {
+                  "id": "demo-action-0082",
+                  "title": "Complete a strength session — Apr 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-04-09"
+                },
+                {
+                  "id": "demo-action-0110",
+                  "title": "Take a long walk — Jun 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-06-03"
+                },
+                {
+                  "id": "demo-action-0113",
+                  "title": "Take a long walk — Jun 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-06-12"
+                },
+                {
+                  "id": "demo-action-0151",
+                  "title": "Review exercise routine — Aug 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-06"
+                },
+                {
+                  "id": "demo-action-0154",
+                  "title": "Review exercise routine — Aug 5",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-15"
+                },
+                {
+                  "id": "demo-action-0170",
+                  "title": "Take a long walk — Sep 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-09-03"
+                },
+                {
+                  "id": "demo-action-0201",
+                  "title": "Review exercise routine — Nov 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-11-06"
+                },
+                {
+                  "id": "demo-action-0240",
+                  "title": "Complete a strength session",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-18"
+                },
+                {
+                  "id": "demo-action-0241",
+                  "title": "Take a long walk",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-18"
+                },
+                {
+                  "id": "demo-action-0242",
+                  "title": "Review exercise routine",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-18"
+                },
+                {
+                  "id": "demo-action-0253",
+                  "title": "Complete a strength session — weekly follow-up",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-12-14"
+                }
+              ],
+              "attentionStatus": "adequate",
+              "attentionNotes": "Fictional reflection for demonstrating the attention view.",
+              "lastReviewedAt": "2026-12-13",
+              "alignmentReviews": [
+                {
+                  "at": "2026-12-13T09:00:00Z",
+                  "status": "aligned",
+                  "notes": "Fictional alignment review."
+                }
+              ]
+            },
+            {
+              "id": "HW.02",
+              "title": "Improve sleep routines",
+              "type": "objective",
+              "notes": "",
+              "agreement": "agreed",
+              "status": null,
+              "children": [
+                {
+                  "id": "demo-action-0020",
+                  "title": "Establish consistent bedtime — Jan 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-01-03"
+                },
+                {
+                  "id": "demo-action-0023",
+                  "title": "Establish consistent bedtime — Jan 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-01-12"
+                },
+                {
+                  "id": "demo-action-0061",
+                  "title": "Review sleep diary — Mar 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-06"
+                },
+                {
+                  "id": "demo-action-0064",
+                  "title": "Review sleep diary — Mar 5",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-15"
+                },
+                {
+                  "id": "demo-action-0080",
+                  "title": "Establish consistent bedtime — Apr 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-04-03"
+                },
+                {
+                  "id": "demo-action-0111",
+                  "title": "Review sleep diary — Jun 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-06-06"
+                },
+                {
+                  "id": "demo-action-0125",
+                  "title": "Establish consistent bedtime — Jul 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-07-03"
+                },
+                {
+                  "id": "demo-action-0152",
+                  "title": "Review evening routine — Aug 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-09"
+                },
+                {
+                  "id": "demo-action-0171",
+                  "title": "Review sleep diary — Sep 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-09-06"
+                },
+                {
+                  "id": "demo-action-0180",
+                  "title": "Establish consistent bedtime — Oct 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-10-03"
+                },
+                {
+                  "id": "demo-action-0202",
+                  "title": "Review evening routine — Nov 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-11-09"
+                },
+                {
+                  "id": "demo-action-0243",
+                  "title": "Review evening routine",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-12-12"
+                },
+                {
+                  "id": "demo-action-0244",
+                  "title": "Establish consistent bedtime",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "in progress",
+                  "children": [],
+                  "targetDate": "2026-12-16"
+                },
+                {
+                  "id": "demo-action-0245",
+                  "title": "Review sleep diary",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-18",
+                  "dependencies": [
+                    "demo-action-0235"
+                  ]
+                }
+              ],
+              "attentionStatus": "intentional pause",
+              "attentionNotes": "Fictional reflection for demonstrating the attention view.",
+              "lastReviewedAt": "2026-12-13",
+              "alignmentReviews": []
+            },
+            {
+              "id": "HW.03",
+              "title": "Make time for rest",
+              "type": "objective",
+              "notes": "",
+              "agreement": "agreed",
+              "status": null,
+              "children": [
+                {
+                  "id": "demo-action-0021",
+                  "title": "Review personal commitments — Jan 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-01-06"
+                },
+                {
+                  "id": "demo-action-0035",
+                  "title": "Plan a restorative outing — Feb 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-02-03"
+                },
+                {
+                  "id": "demo-action-0062",
+                  "title": "Take a quiet afternoon — Mar 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-03-09"
+                },
+                {
+                  "id": "demo-action-0081",
+                  "title": "Review personal commitments — Apr 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-04-06"
+                },
+                {
+                  "id": "demo-action-0090",
+                  "title": "Plan a restorative outing — May 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-05-03"
+                },
+                {
+                  "id": "demo-action-0112",
+                  "title": "Take a quiet afternoon — Jun 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-06-09"
+                },
+                {
+                  "id": "demo-action-0126",
+                  "title": "Review personal commitments — Jul 2",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-07-06"
+                },
+                {
+                  "id": "demo-action-0150",
+                  "title": "Plan a restorative outing — Aug 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-03"
+                },
+                {
+                  "id": "demo-action-0153",
+                  "title": "Plan a restorative outing — Aug 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-08-12"
+                },
+                {
+                  "id": "demo-action-0172",
+                  "title": "Take a quiet afternoon — Sep 3",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-09-09"
+                },
+                {
+                  "id": "demo-action-0200",
+                  "title": "Plan a restorative outing — Nov 1",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-11-03"
+                },
+                {
+                  "id": "demo-action-0203",
+                  "title": "Plan a restorative outing — Nov 4",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-11-12"
+                },
+                {
+                  "id": "demo-action-0246",
+                  "title": "Take a quiet afternoon",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "completed",
+                  "children": [],
+                  "targetDate": "2026-12-07"
+                },
+                {
+                  "id": "demo-action-0247",
+                  "title": "Plan a restorative outing",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "in progress",
+                  "children": [],
+                  "targetDate": "2026-12-16"
+                },
+                {
+                  "id": "demo-action-0248",
+                  "title": "Review personal commitments",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-18",
+                  "dependencies": [
+                    "demo-action-0242"
+                  ]
+                },
+                {
+                  "id": "demo-action-0258",
+                  "title": "Review personal commitments — next week",
+                  "type": "action",
+                  "notes": "",
+                  "agreement": "agreed",
+                  "status": "not started",
+                  "children": [],
+                  "targetDate": "2026-12-22"
+                }
+              ],
+              "attentionStatus": "needs less attention",
+              "attentionNotes": "Fictional reflection for demonstrating the attention view.",
+              "lastReviewedAt": "2026-12-13",
+              "alignmentReviews": [
+                {
+                  "at": "2026-12-13T09:00:00Z",
+                  "status": "drifting",
+                  "notes": "Fictional alignment review."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "weeks": {
+    "2025-12-29": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0001",
+          "title": "Research prospective clients — Jan 1",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-01-03"
+        },
+        {
+          "id": "demo-action-0008",
+          "title": "Study a new technique — Jan 1",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-01-03"
+        },
+        {
+          "id": "demo-action-0012",
+          "title": "Support a local project — Jan 1",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-01-03"
+        },
+        {
+          "id": "demo-action-0016",
+          "title": "Sketch a design — Jan 1",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-01-03"
+        },
+        {
+          "id": "demo-action-0020",
+          "title": "Establish consistent bedtime — Jan 1",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-01-03"
+        }
+      ]
+    },
+    "2026-01-05": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0002",
+          "title": "Review recurring costs — Jan 2",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-01-06"
+        },
+        {
+          "id": "demo-action-0003",
+          "title": "Review insurance cover — Jan 3",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-01-09"
+        },
+        {
+          "id": "demo-action-0009",
+          "title": "Explore a new subject — Jan 2",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-01-06"
+        },
+        {
+          "id": "demo-action-0010",
+          "title": "Practise conversation — Jan 3",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-01-09"
+        },
+        {
+          "id": "demo-action-0013",
+          "title": "Review weekly commitments — Jan 2",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-01-06"
+        },
+        {
+          "id": "demo-action-0014",
+          "title": "Test a working release — Jan 3",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-01-09"
+        },
+        {
+          "id": "demo-action-0017",
+          "title": "Plan a day trip — Jan 2",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-01-06"
+        },
+        {
+          "id": "demo-action-0018",
+          "title": "Publish a photo story — Jan 3",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-01-09"
+        },
+        {
+          "id": "demo-action-0021",
+          "title": "Review personal commitments — Jan 2",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-01-06"
+        },
+        {
+          "id": "demo-action-0022",
+          "title": "Complete a strength session — Jan 3",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-01-09"
+        }
+      ]
+    },
+    "2026-01-12": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0004",
+          "title": "Research prospective clients — Jan 4",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-01-12"
+        },
+        {
+          "id": "demo-action-0005",
+          "title": "Review recurring costs — Jan 5",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-01-15"
+        },
+        {
+          "id": "demo-action-0006",
+          "title": "Review insurance cover — Jan 6",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-01-18"
+        },
+        {
+          "id": "demo-action-0011",
+          "title": "Study a new technique — Jan 4",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-01-12"
+        },
+        {
+          "id": "demo-action-0015",
+          "title": "Support a local project — Jan 4",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-01-12"
+        },
+        {
+          "id": "demo-action-0019",
+          "title": "Sketch a design — Jan 4",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-01-12"
+        },
+        {
+          "id": "demo-action-0023",
+          "title": "Establish consistent bedtime — Jan 4",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-01-12"
+        }
+      ]
+    },
+    "2026-01-19": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0007",
+          "title": "Research prospective clients — Jan 7",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-01-21"
+        }
+      ]
+    },
+    "2026-02-02": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0024",
+          "title": "Reconcile household accounts — Feb 1",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-02-03"
+        },
+        {
+          "id": "demo-action-0025",
+          "title": "Increase emergency savings — Feb 2",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-02-06"
+        },
+        {
+          "id": "demo-action-0029",
+          "title": "Write reading notes — Feb 1",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-02-03"
+        },
+        {
+          "id": "demo-action-0030",
+          "title": "Review vocabulary — Feb 2",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-02-06"
+        },
+        {
+          "id": "demo-action-0031",
+          "title": "Complete a planning review — Feb 1",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-02-03"
+        },
+        {
+          "id": "demo-action-0032",
+          "title": "Design a feature — Feb 2",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-02-06"
+        },
+        {
+          "id": "demo-action-0033",
+          "title": "Explore a new neighbourhood — Feb 1",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-02-03"
+        },
+        {
+          "id": "demo-action-0034",
+          "title": "Edit a photo collection — Feb 2",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-02-06"
+        },
+        {
+          "id": "demo-action-0035",
+          "title": "Plan a restorative outing — Feb 1",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-02-03"
+        },
+        {
+          "id": "demo-action-0036",
+          "title": "Review exercise routine — Feb 2",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-02-06"
+        }
+      ]
+    },
+    "2026-02-09": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0026",
+          "title": "Review income options — Feb 3",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-02-09"
+        },
+        {
+          "id": "demo-action-0027",
+          "title": "Reconcile household accounts — Feb 4",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-02-12"
+        },
+        {
+          "id": "demo-action-0028",
+          "title": "Increase emergency savings — Feb 5",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-02-15"
+        }
+      ]
+    },
+    "2026-03-02": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0037",
+          "title": "Review monthly spending — Mar 1",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-03-03"
+        },
+        {
+          "id": "demo-action-0038",
+          "title": "Prepare a service proposal — Mar 2",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-03-06"
+        },
+        {
+          "id": "demo-action-0045",
+          "title": "Complete a listening exercise — Mar 1",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-03-03"
+        },
+        {
+          "id": "demo-action-0046",
+          "title": "Build a small experiment — Mar 2",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-03-06"
+        },
+        {
+          "id": "demo-action-0050",
+          "title": "Publish a product update — Mar 1",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-03-03"
+        },
+        {
+          "id": "demo-action-0051",
+          "title": "Research volunteering options — Mar 2",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-03-06"
+        },
+        {
+          "id": "demo-action-0055",
+          "title": "Plan a photo walk — Mar 1",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-03-03"
+        },
+        {
+          "id": "demo-action-0056",
+          "title": "Experiment with a new medium — Mar 2",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-03-06"
+        },
+        {
+          "id": "demo-action-0060",
+          "title": "Take a long walk — Mar 1",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-03-03"
+        },
+        {
+          "id": "demo-action-0061",
+          "title": "Review sleep diary — Mar 2",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-03-06"
+        }
+      ]
+    },
+    "2026-03-09": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0039",
+          "title": "Update annual budget — Mar 3",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-03-09"
+        },
+        {
+          "id": "demo-action-0040",
+          "title": "Review monthly spending — Mar 4",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-03-12"
+        },
+        {
+          "id": "demo-action-0041",
+          "title": "Prepare a service proposal — Mar 5",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-03-15"
+        },
+        {
+          "id": "demo-action-0047",
+          "title": "Finish a book chapter — Mar 3",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-03-09"
+        },
+        {
+          "id": "demo-action-0048",
+          "title": "Complete a listening exercise — Mar 4",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-03-12"
+        },
+        {
+          "id": "demo-action-0049",
+          "title": "Build a small experiment — Mar 5",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-03-15"
+        },
+        {
+          "id": "demo-action-0052",
+          "title": "Organise project records — Mar 3",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-03-09"
+        },
+        {
+          "id": "demo-action-0053",
+          "title": "Publish a product update — Mar 4",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-03-12"
+        },
+        {
+          "id": "demo-action-0054",
+          "title": "Research volunteering options — Mar 5",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-03-15"
+        },
+        {
+          "id": "demo-action-0057",
+          "title": "Visit a cultural attraction — Mar 3",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-03-09"
+        },
+        {
+          "id": "demo-action-0058",
+          "title": "Plan a photo walk — Mar 4",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-03-12"
+        },
+        {
+          "id": "demo-action-0059",
+          "title": "Experiment with a new medium — Mar 5",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-03-15"
+        },
+        {
+          "id": "demo-action-0062",
+          "title": "Take a quiet afternoon — Mar 3",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-03-09"
+        },
+        {
+          "id": "demo-action-0063",
+          "title": "Take a long walk — Mar 4",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-03-12"
+        },
+        {
+          "id": "demo-action-0064",
+          "title": "Review sleep diary — Mar 5",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-03-15"
+        }
+      ]
+    },
+    "2026-03-16": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0042",
+          "title": "Update annual budget — Mar 6",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-03-18"
+        },
+        {
+          "id": "demo-action-0043",
+          "title": "Review monthly spending — Mar 7",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-03-21"
+        }
+      ]
+    },
+    "2026-03-23": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0044",
+          "title": "Prepare a service proposal — Mar 8",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-03-24"
+        }
+      ]
+    },
+    "2026-03-30": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0065",
+          "title": "Research prospective clients — Apr 1",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-04-03"
+        },
+        {
+          "id": "demo-action-0068",
+          "title": "Study a new technique — Apr 1",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-04-03"
+        },
+        {
+          "id": "demo-action-0074",
+          "title": "Support a local project — Apr 1",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-04-03"
+        },
+        {
+          "id": "demo-action-0077",
+          "title": "Sketch a design — Apr 1",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-04-03"
+        },
+        {
+          "id": "demo-action-0080",
+          "title": "Establish consistent bedtime — Apr 1",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-04-03"
+        }
+      ]
+    },
+    "2026-04-06": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0066",
+          "title": "Review recurring costs — Apr 2",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-04-06"
+        },
+        {
+          "id": "demo-action-0067",
+          "title": "Review insurance cover — Apr 3",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-04-09"
+        },
+        {
+          "id": "demo-action-0069",
+          "title": "Explore a new subject — Apr 2",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-04-06"
+        },
+        {
+          "id": "demo-action-0070",
+          "title": "Practise conversation — Apr 3",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-04-09"
+        },
+        {
+          "id": "demo-action-0071",
+          "title": "Study a new technique — Apr 4",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-04-12"
+        },
+        {
+          "id": "demo-action-0075",
+          "title": "Review weekly commitments — Apr 2",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-04-06"
+        },
+        {
+          "id": "demo-action-0076",
+          "title": "Test a working release — Apr 3",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-04-09"
+        },
+        {
+          "id": "demo-action-0078",
+          "title": "Plan a day trip — Apr 2",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-04-06"
+        },
+        {
+          "id": "demo-action-0079",
+          "title": "Publish a photo story — Apr 3",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-04-09"
+        },
+        {
+          "id": "demo-action-0081",
+          "title": "Review personal commitments — Apr 2",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-04-06"
+        },
+        {
+          "id": "demo-action-0082",
+          "title": "Complete a strength session — Apr 3",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-04-09"
+        }
+      ]
+    },
+    "2026-04-13": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0072",
+          "title": "Explore a new subject — Apr 5",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-04-15"
+        },
+        {
+          "id": "demo-action-0073",
+          "title": "Practise conversation — Apr 6",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-04-18"
+        }
+      ]
+    },
+    "2026-04-27": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0083",
+          "title": "Reconcile household accounts — May 1",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-05-03"
+        },
+        {
+          "id": "demo-action-0084",
+          "title": "Write reading notes — May 1",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-05-03"
+        },
+        {
+          "id": "demo-action-0088",
+          "title": "Complete a planning review — May 1",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-05-03"
+        },
+        {
+          "id": "demo-action-0089",
+          "title": "Explore a new neighbourhood — May 1",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-05-03"
+        },
+        {
+          "id": "demo-action-0090",
+          "title": "Plan a restorative outing — May 1",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-05-03"
+        }
+      ]
+    },
+    "2026-05-04": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0085",
+          "title": "Review vocabulary — May 2",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-05-06"
+        },
+        {
+          "id": "demo-action-0086",
+          "title": "Complete a coding exercise — May 3",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-05-09"
+        }
+      ]
+    },
+    "2026-05-11": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0087",
+          "title": "Write reading notes — May 4",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-05-12"
+        }
+      ]
+    },
+    "2026-06-01": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0091",
+          "title": "Review monthly spending — Jun 1",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-06-03"
+        },
+        {
+          "id": "demo-action-0092",
+          "title": "Prepare a service proposal — Jun 2",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-06-06"
+        },
+        {
+          "id": "demo-action-0095",
+          "title": "Complete a listening exercise — Jun 1",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-06-03"
+        },
+        {
+          "id": "demo-action-0096",
+          "title": "Build a small experiment — Jun 2",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-06-06"
+        },
+        {
+          "id": "demo-action-0102",
+          "title": "Publish a product update — Jun 1",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-06-03"
+        },
+        {
+          "id": "demo-action-0103",
+          "title": "Research volunteering options — Jun 2",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-06-06"
+        },
+        {
+          "id": "demo-action-0106",
+          "title": "Plan a photo walk — Jun 1",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-06-03"
+        },
+        {
+          "id": "demo-action-0107",
+          "title": "Experiment with a new medium — Jun 2",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-06-06"
+        },
+        {
+          "id": "demo-action-0110",
+          "title": "Take a long walk — Jun 1",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-06-03"
+        },
+        {
+          "id": "demo-action-0111",
+          "title": "Review sleep diary — Jun 2",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-06-06"
+        }
+      ]
+    },
+    "2026-06-08": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0093",
+          "title": "Update annual budget — Jun 3",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-06-09"
+        },
+        {
+          "id": "demo-action-0094",
+          "title": "Review monthly spending — Jun 4",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-06-12"
+        },
+        {
+          "id": "demo-action-0097",
+          "title": "Finish a book chapter — Jun 3",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-06-09"
+        },
+        {
+          "id": "demo-action-0098",
+          "title": "Complete a listening exercise — Jun 4",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-06-12"
+        },
+        {
+          "id": "demo-action-0104",
+          "title": "Organise project records — Jun 3",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-06-09"
+        },
+        {
+          "id": "demo-action-0105",
+          "title": "Publish a product update — Jun 4",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-06-12"
+        },
+        {
+          "id": "demo-action-0108",
+          "title": "Visit a cultural attraction — Jun 3",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-06-09"
+        },
+        {
+          "id": "demo-action-0109",
+          "title": "Plan a photo walk — Jun 4",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-06-12"
+        },
+        {
+          "id": "demo-action-0112",
+          "title": "Take a quiet afternoon — Jun 3",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-06-09"
+        },
+        {
+          "id": "demo-action-0113",
+          "title": "Take a long walk — Jun 4",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-06-12"
+        }
+      ]
+    },
+    "2026-06-15": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0099",
+          "title": "Build a small experiment — Jun 5",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-06-15"
+        },
+        {
+          "id": "demo-action-0100",
+          "title": "Finish a book chapter — Jun 6",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-06-18"
+        },
+        {
+          "id": "demo-action-0101",
+          "title": "Complete a listening exercise — Jun 7",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-06-21"
+        }
+      ]
+    },
+    "2026-06-29": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0114",
+          "title": "Research prospective clients — Jul 1",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-07-03"
+        },
+        {
+          "id": "demo-action-0116",
+          "title": "Study a new technique — Jul 1",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-07-03"
+        },
+        {
+          "id": "demo-action-0118",
+          "title": "Support a local project — Jul 1",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-07-03"
+        },
+        {
+          "id": "demo-action-0123",
+          "title": "Sketch a design — Jul 1",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-07-03"
+        },
+        {
+          "id": "demo-action-0125",
+          "title": "Establish consistent bedtime — Jul 1",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-07-03"
+        }
+      ]
+    },
+    "2026-07-06": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0115",
+          "title": "Review recurring costs — Jul 2",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-07-06"
+        },
+        {
+          "id": "demo-action-0117",
+          "title": "Explore a new subject — Jul 2",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-07-06"
+        },
+        {
+          "id": "demo-action-0119",
+          "title": "Review weekly commitments — Jul 2",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-07-06"
+        },
+        {
+          "id": "demo-action-0120",
+          "title": "Test a working release — Jul 3",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-07-09"
+        },
+        {
+          "id": "demo-action-0121",
+          "title": "Support a local project — Jul 4",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-07-12"
+        },
+        {
+          "id": "demo-action-0124",
+          "title": "Plan a day trip — Jul 2",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-07-06"
+        },
+        {
+          "id": "demo-action-0126",
+          "title": "Review personal commitments — Jul 2",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-07-06"
+        }
+      ]
+    },
+    "2026-07-13": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0122",
+          "title": "Review weekly commitments — Jul 5",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-07-15"
+        }
+      ]
+    },
+    "2026-08-03": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0127",
+          "title": "Reconcile household accounts — Aug 1",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-08-03"
+        },
+        {
+          "id": "demo-action-0128",
+          "title": "Increase emergency savings — Aug 2",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-08-06"
+        },
+        {
+          "id": "demo-action-0129",
+          "title": "Review income options — Aug 3",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-08-09"
+        },
+        {
+          "id": "demo-action-0132",
+          "title": "Write reading notes — Aug 1",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-08-03"
+        },
+        {
+          "id": "demo-action-0133",
+          "title": "Review vocabulary — Aug 2",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-08-06"
+        },
+        {
+          "id": "demo-action-0134",
+          "title": "Complete a coding exercise — Aug 3",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-08-09"
+        },
+        {
+          "id": "demo-action-0137",
+          "title": "Complete a planning review — Aug 1",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-08-03"
+        },
+        {
+          "id": "demo-action-0138",
+          "title": "Design a feature — Aug 2",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-08-06"
+        },
+        {
+          "id": "demo-action-0139",
+          "title": "Prepare a community resource — Aug 3",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-08-09"
+        },
+        {
+          "id": "demo-action-0145",
+          "title": "Explore a new neighbourhood — Aug 1",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-08-03"
+        },
+        {
+          "id": "demo-action-0146",
+          "title": "Edit a photo collection — Aug 2",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-08-06"
+        },
+        {
+          "id": "demo-action-0147",
+          "title": "Complete a creative study — Aug 3",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-08-09"
+        },
+        {
+          "id": "demo-action-0150",
+          "title": "Plan a restorative outing — Aug 1",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-08-03"
+        },
+        {
+          "id": "demo-action-0151",
+          "title": "Review exercise routine — Aug 2",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-08-06"
+        },
+        {
+          "id": "demo-action-0152",
+          "title": "Review evening routine — Aug 3",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-08-09"
+        }
+      ]
+    },
+    "2026-08-10": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0130",
+          "title": "Reconcile household accounts — Aug 4",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-08-12"
+        },
+        {
+          "id": "demo-action-0131",
+          "title": "Increase emergency savings — Aug 5",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-08-15"
+        },
+        {
+          "id": "demo-action-0135",
+          "title": "Write reading notes — Aug 4",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-08-12"
+        },
+        {
+          "id": "demo-action-0136",
+          "title": "Review vocabulary — Aug 5",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-08-15"
+        },
+        {
+          "id": "demo-action-0140",
+          "title": "Complete a planning review — Aug 4",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-08-12"
+        },
+        {
+          "id": "demo-action-0141",
+          "title": "Design a feature — Aug 5",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-08-15"
+        },
+        {
+          "id": "demo-action-0148",
+          "title": "Explore a new neighbourhood — Aug 4",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-08-12"
+        },
+        {
+          "id": "demo-action-0149",
+          "title": "Edit a photo collection — Aug 5",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-08-15"
+        },
+        {
+          "id": "demo-action-0153",
+          "title": "Plan a restorative outing — Aug 4",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-08-12"
+        },
+        {
+          "id": "demo-action-0154",
+          "title": "Review exercise routine — Aug 5",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-08-15"
+        }
+      ]
+    },
+    "2026-08-17": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0142",
+          "title": "Prepare a community resource — Aug 6",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-08-18"
+        },
+        {
+          "id": "demo-action-0143",
+          "title": "Complete a planning review — Aug 7",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-08-21"
+        }
+      ]
+    },
+    "2026-08-24": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0144",
+          "title": "Design a feature — Aug 8",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-08-24"
+        }
+      ]
+    },
+    "2026-08-31": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0155",
+          "title": "Review monthly spending — Sep 1",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-09-03"
+        },
+        {
+          "id": "demo-action-0156",
+          "title": "Prepare a service proposal — Sep 2",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-09-06"
+        },
+        {
+          "id": "demo-action-0158",
+          "title": "Complete a listening exercise — Sep 1",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-09-03"
+        },
+        {
+          "id": "demo-action-0159",
+          "title": "Build a small experiment — Sep 2",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-09-06"
+        },
+        {
+          "id": "demo-action-0161",
+          "title": "Publish a product update — Sep 1",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-09-03"
+        },
+        {
+          "id": "demo-action-0162",
+          "title": "Research volunteering options — Sep 2",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-09-06"
+        },
+        {
+          "id": "demo-action-0167",
+          "title": "Plan a photo walk — Sep 1",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-09-03"
+        },
+        {
+          "id": "demo-action-0168",
+          "title": "Experiment with a new medium — Sep 2",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-09-06"
+        },
+        {
+          "id": "demo-action-0170",
+          "title": "Take a long walk — Sep 1",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-09-03"
+        },
+        {
+          "id": "demo-action-0171",
+          "title": "Review sleep diary — Sep 2",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-09-06"
+        }
+      ]
+    },
+    "2026-09-07": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0157",
+          "title": "Update annual budget — Sep 3",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-09-09"
+        },
+        {
+          "id": "demo-action-0160",
+          "title": "Finish a book chapter — Sep 3",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-09-09"
+        },
+        {
+          "id": "demo-action-0163",
+          "title": "Organise project records — Sep 3",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-09-09"
+        },
+        {
+          "id": "demo-action-0164",
+          "title": "Publish a product update — Sep 4",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-09-12"
+        },
+        {
+          "id": "demo-action-0169",
+          "title": "Visit a cultural attraction — Sep 3",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-09-09"
+        },
+        {
+          "id": "demo-action-0172",
+          "title": "Take a quiet afternoon — Sep 3",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-09-09"
+        }
+      ]
+    },
+    "2026-09-14": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0165",
+          "title": "Research volunteering options — Sep 5",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-09-15"
+        },
+        {
+          "id": "demo-action-0166",
+          "title": "Organise project records — Sep 6",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-09-18"
+        }
+      ]
+    },
+    "2026-09-28": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0173",
+          "title": "Research prospective clients — Oct 1",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-10-03"
+        },
+        {
+          "id": "demo-action-0174",
+          "title": "Study a new technique — Oct 1",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-10-03"
+        },
+        {
+          "id": "demo-action-0175",
+          "title": "Support a local project — Oct 1",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-10-03"
+        },
+        {
+          "id": "demo-action-0176",
+          "title": "Sketch a design — Oct 1",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-10-03"
+        },
+        {
+          "id": "demo-action-0180",
+          "title": "Establish consistent bedtime — Oct 1",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-10-03"
+        }
+      ]
+    },
+    "2026-10-05": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0177",
+          "title": "Plan a day trip — Oct 2",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-10-06"
+        },
+        {
+          "id": "demo-action-0178",
+          "title": "Publish a photo story — Oct 3",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-10-09"
+        }
+      ]
+    },
+    "2026-10-12": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0179",
+          "title": "Sketch a design — Oct 4",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-10-12"
+        }
+      ]
+    },
+    "2026-11-02": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0181",
+          "title": "Reconcile household accounts — Nov 1",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-11-03"
+        },
+        {
+          "id": "demo-action-0182",
+          "title": "Increase emergency savings — Nov 2",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-11-06"
+        },
+        {
+          "id": "demo-action-0185",
+          "title": "Write reading notes — Nov 1",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-11-03"
+        },
+        {
+          "id": "demo-action-0186",
+          "title": "Review vocabulary — Nov 2",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-11-06"
+        },
+        {
+          "id": "demo-action-0189",
+          "title": "Complete a planning review — Nov 1",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-11-03"
+        },
+        {
+          "id": "demo-action-0190",
+          "title": "Design a feature — Nov 2",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-11-06"
+        },
+        {
+          "id": "demo-action-0193",
+          "title": "Explore a new neighbourhood — Nov 1",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-11-03"
+        },
+        {
+          "id": "demo-action-0194",
+          "title": "Edit a photo collection — Nov 2",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-11-06"
+        },
+        {
+          "id": "demo-action-0200",
+          "title": "Plan a restorative outing — Nov 1",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-11-03"
+        },
+        {
+          "id": "demo-action-0201",
+          "title": "Review exercise routine — Nov 2",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-11-06"
+        }
+      ]
+    },
+    "2026-11-09": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0183",
+          "title": "Review income options — Nov 3",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-11-09"
+        },
+        {
+          "id": "demo-action-0184",
+          "title": "Reconcile household accounts — Nov 4",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-11-12"
+        },
+        {
+          "id": "demo-action-0187",
+          "title": "Complete a coding exercise — Nov 3",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-11-09"
+        },
+        {
+          "id": "demo-action-0188",
+          "title": "Write reading notes — Nov 4",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-11-12"
+        },
+        {
+          "id": "demo-action-0191",
+          "title": "Prepare a community resource — Nov 3",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-11-09"
+        },
+        {
+          "id": "demo-action-0192",
+          "title": "Complete a planning review — Nov 4",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-11-12"
+        },
+        {
+          "id": "demo-action-0195",
+          "title": "Complete a creative study — Nov 3",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-11-09"
+        },
+        {
+          "id": "demo-action-0196",
+          "title": "Explore a new neighbourhood — Nov 4",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-11-12"
+        },
+        {
+          "id": "demo-action-0197",
+          "title": "Edit a photo collection — Nov 5",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-11-15"
+        },
+        {
+          "id": "demo-action-0202",
+          "title": "Review evening routine — Nov 3",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-11-09"
+        },
+        {
+          "id": "demo-action-0203",
+          "title": "Plan a restorative outing — Nov 4",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-11-12"
+        }
+      ]
+    },
+    "2026-11-16": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0198",
+          "title": "Complete a creative study — Nov 6",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-11-18"
+        },
+        {
+          "id": "demo-action-0199",
+          "title": "Explore a new neighbourhood — Nov 7",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-11-21"
+        }
+      ]
+    },
+    "2026-12-14": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0204",
+          "title": "Review monthly spending",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0205",
+          "title": "Increase emergency savings",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0206",
+          "title": "Review insurance cover",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0208",
+          "title": "Prepare a service proposal",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0209",
+          "title": "Review income options",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0211",
+          "title": "Review recurring costs",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0212",
+          "title": "Update annual budget",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0214",
+          "title": "Complete a listening exercise",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0215",
+          "title": "Review vocabulary",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0217",
+          "title": "Study a new technique",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0218",
+          "title": "Build a small experiment",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0220",
+          "title": "Write reading notes",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0221",
+          "title": "Explore a new subject",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0223",
+          "title": "Test a working release",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0224",
+          "title": "Publish a product update",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0226",
+          "title": "Prepare a community resource",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0227",
+          "title": "Support a local project",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0228",
+          "title": "Review weekly commitments",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0229",
+          "title": "Organise project records",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0230",
+          "title": "Complete a planning review",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0232",
+          "title": "Edit a photo collection",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0233",
+          "title": "Publish a photo story",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0234",
+          "title": "Sketch a design",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0235",
+          "title": "Experiment with a new medium",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0236",
+          "title": "Complete a creative study",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0238",
+          "title": "Plan a day trip",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0239",
+          "title": "Visit a cultural attraction",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0240",
+          "title": "Complete a strength session",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0241",
+          "title": "Take a long walk",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0242",
+          "title": "Review exercise routine",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0244",
+          "title": "Establish consistent bedtime",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0245",
+          "title": "Review sleep diary",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0247",
+          "title": "Plan a restorative outing",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0248",
+          "title": "Review personal commitments",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0249",
+          "title": "Review monthly spending — weekly follow-up",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-12-14"
+        },
+        {
+          "id": "demo-action-0250",
+          "title": "Practise conversation — weekly follow-up",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-12-14"
+        },
+        {
+          "id": "demo-action-0251",
+          "title": "Design a feature — weekly follow-up",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-12-14"
+        },
+        {
+          "id": "demo-action-0252",
+          "title": "Plan a photo walk — weekly follow-up",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-12-14"
+        },
+        {
+          "id": "demo-action-0253",
+          "title": "Complete a strength session — weekly follow-up",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-12-14"
+        }
+      ]
+    },
+    "2026-12-07": {
+      "locked": true,
+      "entries": [
+        {
+          "id": "demo-action-0207",
+          "title": "Research prospective clients",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-12-08"
+        },
+        {
+          "id": "demo-action-0210",
+          "title": "Reconcile household accounts",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-12-09"
+        },
+        {
+          "id": "demo-action-0213",
+          "title": "Practise conversation",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-12-08"
+        },
+        {
+          "id": "demo-action-0216",
+          "title": "Complete a coding exercise",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-12-09"
+        },
+        {
+          "id": "demo-action-0219",
+          "title": "Finish a book chapter",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-12-10"
+        },
+        {
+          "id": "demo-action-0222",
+          "title": "Design a feature",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-12-09"
+        },
+        {
+          "id": "demo-action-0225",
+          "title": "Research volunteering options",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-12-10"
+        },
+        {
+          "id": "demo-action-0231",
+          "title": "Plan a photo walk",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-12-10"
+        },
+        {
+          "id": "demo-action-0237",
+          "title": "Explore a new neighbourhood",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-12-12"
+        },
+        {
+          "id": "demo-action-0243",
+          "title": "Review evening routine",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": true,
+          "completedOn": "2026-12-12"
+        },
+        {
+          "id": "demo-action-0246",
+          "title": "Take a quiet afternoon",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": false,
+          "baseline": false,
+          "done": true,
+          "completedOn": "2026-12-07"
+        }
+      ]
+    },
+    "2026-12-21": {
+      "locked": false,
+      "entries": [
+        {
+          "id": "demo-action-0254",
+          "title": "Update annual budget — next week",
+          "pillar": "Financial stability",
+          "pillarId": "FS",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0255",
+          "title": "Explore a new subject — next week",
+          "pillar": "Intellectual growth",
+          "pillarId": "IG",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0256",
+          "title": "Complete a planning review — next week",
+          "pillar": "Purpose and achievement",
+          "pillarId": "PA",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0257",
+          "title": "Visit a cultural attraction — next week",
+          "pillar": "Creativity and enjoyment",
+          "pillarId": "CE",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        },
+        {
+          "id": "demo-action-0258",
+          "title": "Review personal commitments — next week",
+          "pillar": "Health and wellbeing",
+          "pillarId": "HW",
+          "planned": true,
+          "baseline": true,
+          "done": false
+        }
+      ]
+    }
+  }
+}
