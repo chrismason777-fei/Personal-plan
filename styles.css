@@ -77,3 +77,5 @@ button.landscape-column,button.month-stat{border:0;background:transparent;paddin
 .mesh-art .studio-title h2{font-size:clamp(26px,3.6vw,50px);letter-spacing:.08em}.mesh-art .studio-caption{max-width:65%;bottom:12px}.mesh-art .studio-caption strong{font-size:clamp(13px,1.6vw,20px);overflow-wrap:anywhere}.mesh-art .studio-area strong{white-space:normal;overflow-wrap:anywhere}.mesh-art .studio-engine{bottom:12px;font-size:10px}.mesh-art .studio-overlay{padding:16px}.mesh-art .studio-tools{max-width:55%}
 
 .art-interpretation{margin:10px 0 14px;padding:10px 14px;border:1px solid #94a3b85c;border-radius:10px}.art-interpretation summary{cursor:pointer;font-weight:650}.art-interpretation p{margin:8px 0;line-height:1.5}.gravity-shell+.studio-legend{margin:10px 0}.gravity-shell+.studio-legend .studio-area{background:#162638;color:#eef6ff}
+
+.studio-shell.immersive .production-art-frame{height:100%!important;flex:1;min-height:0}.studio-shell .production-art-frame{color-scheme:dark}
