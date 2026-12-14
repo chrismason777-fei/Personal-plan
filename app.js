@@ -350,15 +350,15 @@ function renderRiverOfLights(stage){
   if(!loaded){let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#152e4e');g.addColorStop(.56,'#a78565');g.addColorStop(1,'#051421');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);return}
   const sw=photo.naturalWidth,sh=photo.naturalHeight,shore=sh*.577,crop=sw*.94,sourceX=sw*.03,waterH=H-horizon,sourceH=sh-shore;
   ctx.drawImage(photo,sourceX,0,crop,shore,0,0,W,horizon);
-  // Travelling waves compress and stretch the actual photographed ripples.
+  // Travelling waves compress and stretch the photographed ripples, but stay understated.
   // The displacement fades to zero at both boundaries; the skyline stays fixed.
   const depth=y=>studioClamp(y/waterH,0,1);
-  function offset(y){const d=depth(y),fade=Math.min(1,d*9,(1-d)*9),phase=32*Math.log(1+2*d)-t*2.6;return fade*(1.3+6*d)*(Math.sin(phase)+.24*Math.sin(phase*1.65+t*.65))}
+  function offset(y){const d=depth(y),fade=Math.min(1,d*8,(1-d)*8),phase=24*Math.log(1+2*d)-t*(1.15+.45*d),drift=Math.sin(d*9.7+t*.21);return fade*(.35+2.1*d)*(.62*Math.sin(phase)+.23*Math.sin(phase*1.43+drift)+.10*Math.sin(phase*2.07+d*6.2))}
   ctx.save();ctx.beginPath();ctx.rect(0,horizon,W,waterH);ctx.clip();
-  const step=3;
-  for(let y=0;y<waterH;y+=step){const end=Math.min(waterH,y+step),d=depth((y+end)*.5),fade=Math.min(1,d*10,(1-d)*10),phase=32*Math.log(1+2*d)-t*2.6;
+  const step=4;
+  for(let y=0;y<waterH;y+=step){const end=Math.min(waterH,y+step),d=depth((y+end)*.5),fade=Math.min(1,d*8.5,(1-d)*8.5),phase=24*Math.log(1+2*d)-t*(1.1+.42*d),drift=Math.sin(d*8.8+t*.19);
    const sy=shore+studioClamp(y+offset(y),0,waterH)*sourceH/waterH,ey=shore+studioClamp(end+offset(end),0,waterH)*sourceH/waterH;
-   const dx=fade*(1.8+9*d)*(Math.sin(phase*.72+t*.45)+.27*Math.sin(phase*1.8));
+   const dx=fade*(.45+3.1*d)*(.58*Math.sin(phase*.68+t*.22+d*1.6)+.19*Math.sin(phase*1.37+drift)+.08*Math.sin(phase*2.11+d*5.4));
    ctx.drawImage(photo,studioClamp(sourceX+dx*sw/W,0,sw-crop),sy,crop,Math.max(.15,ey-sy),0,horizon+y,W,end-y+.35);
   }
   const dark=ctx.createLinearGradient(0,horizon,0,H);dark.addColorStop(0,'rgba(5,12,24,0)');dark.addColorStop(.45,'rgba(4,14,24,.05)');dark.addColorStop(1,'rgba(2,10,18,.35)');ctx.fillStyle=dark;ctx.fillRect(0,horizon,W,waterH);ctx.restore();
