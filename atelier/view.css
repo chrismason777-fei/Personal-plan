@@ -1,0 +1,28 @@
+.studio-shell.atelier{height:clamp(610px,83vh,1050px);background:radial-gradient(ellipse at 42% 18%,#26303a,#090c11 68%);font:14px system-ui;color:#fff}
+.studio-shell.atelier.immersive{height:auto}
+.atelier canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.atelier nav,.atelier footer,.atelier aside,.atelier output{position:absolute;display:flex;gap:6px;flex-wrap:wrap;align-items:center;left:14px;right:14px;top:14px;pointer-events:none}
+.atelier footer{top:auto;bottom:max(14px,env(safe-area-inset-bottom));justify-content:center}
+.atelier button,.atelier aside,.atelier output{pointer-events:auto;border:1px solid #ffffff36;background:#0b111bea;color:#f5f3ed;font:500 13px system-ui;border-radius:13px;padding:10px 13px;max-width:100%;overflow-wrap:anywhere}
+.atelier button:hover,.atelier [aria-pressed=true]{background:#ece4d2;color:#10151e}
+.atelier aside{display:block;left:auto;top:80px;bottom:86px;width:min(336px,91%);overflow:auto;padding:18px;box-shadow:0 16px 44px #0008}
+.atelier aside:empty,.atelier output:empty{display:none}
+.atelier aside h3,.atelier aside p{color:inherit;margin:14px 0 8px}
+.atelier aside button{display:block;text-align:left;margin:6px 0}
+.atelier output{top:44%;margin:auto;width:fit-content}
+.atelier footer button{border-top:3px solid var(--ink);max-width:19%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.atelier nav button:last-child{margin-left:auto}
+@media(max-width:740px){.atelier button{padding:7px;font-size:12px}.atelier footer{gap:2px}.atelier aside{top:108px}}
+.atelier .ink-key{position:absolute;bottom:100px;left:4%;width:92%;pointer-events:none;color:white;text-shadow:0 1px 6px #000;display:flex;align-items:baseline;flex-wrap:wrap;gap:7px 12px}
+.ink-key strong{font:24px Georgia,serif}
+.ink-key span{font-size:13px}
+.ink-key div{height:6px;display:flex;gap:2px;width:100%}
+.atelier .ink-key~*{box-sizing:border-box}
+.atelier:has(.ink-key) footer{left:4%;right:4%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.atelier:has(.ink-key) footer button{max-width:none;border-top:none;text-align:left;padding:10px 12px}
+.atelier footer span{display:block;overflow:hidden;text-overflow:ellipsis}
+.atelier footer strong{display:block;color:var(--ink);font-size:16px;margin-top:4px}
+.atelier footer button:hover strong{color:#12171e}
+@media(max-width:650px){.atelier footer strong{font-size:11px;white-space:normal}.atelier:has(.ink-key) footer button{padding:6px}.atelier .ink-key{bottom:96px}.ink-key strong{font-size:19px}}
+.atelier aside{z-index:2}
+.ink-key{filter:drop-shadow(0 1px 3px #020810)}
