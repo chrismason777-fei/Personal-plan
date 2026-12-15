@@ -1,6 +1,6 @@
-// Personal Plan v8.3 — coherent release. Never touches IndexedDB.
-const RELEASE='v8.3',CACHE='life-plan-'+RELEASE;
-const CORE={"index.html": "56a853b03f5460cbea043426053d82ed74e47b8227f2d70c27b00098540640aa", "app.js": "8ff5605d5590e2ffc842c04ea3bd4b1be8033a8a81cf5db34c4f31f640983e44", "styles.css": "2406417c04f0fd45999a2b0892da61d8c9b85b06e257e41706c69f17a3a6f941"};
+// Personal Plan v7.8 — coherent release. Never touches IndexedDB.
+const RELEASE='v7.8',CACHE='life-plan-'+RELEASE;
+const CORE={"index.html": "a925c2bccb181b9c340aa0b8df183e8e217c6b6e6610dfb6c8dde0e5c2871166", "app.js": "0615ef7b93f60e0d8fd7000aef19853eb2125c9cbb85abe3cc72f031d5b645b2", "styles.css": "8cdef49ef01527cf561a71f8dbdf56088b111c8d45c393bfe9687ccb98110ff4"};
 const SUPPORT=['initial.json','manifest.webmanifest','icon-192.png','icon-512.png'];
 const scope=new URL(self.registration.scope);
 const isAppCache=k=>/^life-plan-v\d+(\.\d+)*$/.test(k);
