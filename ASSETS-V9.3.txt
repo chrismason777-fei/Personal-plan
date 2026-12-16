@@ -1,0 +1,13 @@
+Personal Plan V9.3
+
+Forest and lantern textures
+The four forest perspectives, aerial woodland and isolated bronze lantern were created for this release with OpenAI image generation. They are bundled in grove/ as local PNGs. These are production textures used in WebGL. All review screenshots show the running application.
+
+Rights and provenance
+OpenAI output is subject to the terms governing the account, including the assignment of output rights to the user to the extent permitted by law. Commercial use is subject to those terms. No third-party stock licence or exclusivity is claimed. See openai.com/policies/terms-of-use/.
+
+Modelling and shading
+The fitted instrument body, filigree, inlays and bearing marks were built in Blender 4.3 and exported as mount.glb. A sculpted bank depth mesh was exported as banks.bin. The custom path, lamp, glass and beam shaders are part of this release. No Blender software is distributed.
+
+Rendering engine
+Local Three.js from the V9.2 bundle is licensed under MIT, which permits commercial use with its notice. See metropolis/THREE-LICENSE.txt and github.com/mrdoob/three.js.

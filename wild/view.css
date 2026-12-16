@@ -2,17 +2,6 @@
 .wild.immersive{aspect-ratio:auto;display:grid;place-items:center}
 .wild .plate{position:absolute;inset:0;margin:auto;width:min(100cqw,150cqh);height:min(100cqh,66.66667cqw);transition:transform .64s cubic-bezier(.22,.75,.24,1);touch-action:none;cursor:grab}
 .wild canvas{width:100%;height:100%;display:block}
-.wild .pin{position:absolute;transform:translate(-50%,-50%) scale(var(--counter,1));display:grid;place-items:center;background:#182625ed;color:#fff;border:1px solid var(--ink);border-radius:50%;padding:0;width:2.45cqw;height:2.45cqw;min-height:0;min-width:0;font:700 1.15cqw Georgia;box-shadow:0 2px 6px #0008}
-.wild .pin:is(:hover,:focus-visible){outline:2px solid white;z-index:4}
-.wild .pillar{border-radius:5px;border-bottom:3px solid var(--ink);z-index:1}
-.wild .ethos{background:#26201b;color:#ffe4a1;border:3px double;font-size:2cqw;width:3.6cqw;height:3.6cqw}
-.lighthouse .pin.objective{background:var(--ink);color:#09162a;font:900 1.6cqw system-ui;box-shadow:0 0 0 2px #131924,0 0 12px 4px var(--ink)}
-.lighthouse .objective:after{content:'';position:absolute;top:100%;height:1.2cqw;width:4px;background:linear-gradient(90deg,#201321,#ae7843,#171211)}
-.arbor .pin.action{width:4.1cqw;height:4.1cqw;background:transparent url(growth.png) no-repeat;background-size:300% 100%;background-position:calc(var(--state)*50%) center;border:none;box-shadow:none;filter:drop-shadow(1px 3px 2px #38231450)}
-.arbor .objective{width:1.8cqw;height:1.8cqw;background:#553824;border-color:#ffdf97}
-.terra .action{width:1.15cqw;height:1.15cqw;background:#fff;border:2px solid #27231d}
-.terra .blocked{background:#ffbc32;color:#1c1608;width:2cqw;height:2cqw}
-.terra .ethos{width:5cqw;height:5cqw;font-size:3.4cqw;outline:2px dotted #ffe8af;outline-offset:3px}
 .wild .tools-wild,.wild .field-notes,.wild .compat{position:absolute;bottom:12px;left:12px;border-radius:14px;background:#102121ee;color:#fff;padding:5px;backdrop-filter:blur(12px)}
 .wild .tools-wild{display:flex;gap:2px}
 .wild :is(.tools-wild,.field-notes) button{background:transparent;color:#fff;border:0;font-size:13px;min-height:34px;padding:6px 10px}
@@ -29,3 +18,20 @@
 .wild.immersive .plate{width:min(100vw,150vh);height:min(100vh,66.6667vw)}
 .wild.immersive .studio-exit{position:absolute;top:12px;right:12px;bottom:auto}
 .wild .plate .pin{touch-action:manipulation}
+.wild button.pin{position:absolute;transform:translate(-50%,-50%);padding:0;background:transparent;border:0;box-shadow:none;min-height:0;min-width:0;width:var(--size);height:var(--size);overflow:visible}
+.wild .pin:focus-visible{outline:1px solid #fff8;outline-offset:3px;border-radius:50%}
+.wild .specimen{position:absolute;inset:0;display:block;background:no-repeat center/300% 100%}
+.wild .landmark .specimen{transform:translateY(-32%);filter:drop-shadow(3px 4px 2px #231c0cc4)}
+.wild .beacon .specimen{background:transparent url(light.png) center/contain no-repeat;transform:translateY(-45%);filter:drop-shadow(-2px 3px 2px #171025af)}
+.wild .beacon .lens{display:grid;place-items:center;position:absolute;inset:30% 28% 21%;border-radius:15%;background:var(--ink);mix-blend-mode:multiply;color:#131926;font:900 calc(var(--size)*.32)/1 Arial,sans-serif}
+.wild .beacon .specimen:before,.wild .beacon:after{content:'';position:absolute;inset:0;background:radial-gradient(closest-side,var(--ink),transparent);opacity:.21;pointer-events:none}
+.wild .beacon:after{inset:31% -36% 29%;opacity:.23;mix-blend-mode:screen}
+.wild .beacon .specimen:before{inset:-15% -20% -19%;mix-blend-mode:screen}
+.wild .plate{isolation:isolate}
+.wild .tools-wild,.wild .field-notes{z-index:6}
+.wild .pin:hover .specimen,.wild .selected .specimen{filter:drop-shadow(0 0 3px #ffe8ab)}
+.arbor .selected:after,.terra .action.selected:not(.blocked):after{content:'';position:absolute;inset:-28%;background:radial-gradient(closest-side,#ffdf8144,#fff2ba30,transparent);mix-blend-mode:screen;pointer-events:none}
+.terra .landmark .specimen{filter:drop-shadow(3px 3px 2px #372410b8) saturate(.9) brightness(1.08)}
+.terra .landmark:before{content:'';position:absolute;inset:52% -10% -3%;background:radial-gradient(closest-side,#24180194,transparent);transform:skew(-20deg)}
+.wild .fallback .pin{background:#102b32a6;color:#fff;border:1px solid #fff;border-radius:50%}
+.wild .fallback .action[data-state]:after{content:attr(aria-label);display:block;font-size:8px;overflow:hidden;max-height:100%}

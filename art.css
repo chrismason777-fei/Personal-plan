@@ -1,0 +1,38 @@
+.observatory{position:relative;background:#06101c;color:white;height:100vh;overflow:hidden;font:15px system-ui}
+.observatory canvas{display:block;width:100%;height:100%;touch-action:none}
+.observatory>div{position:absolute;left:3%;top:4%;max-width:85%;text-shadow:0 2px 7px #000}
+.observatory strong{display:block;font:clamp(23px,3vw,42px) Georgia;margin-bottom:7px}
+.observatory>div:last-child{top:auto;bottom:3%;display:flex;gap:6px;flex-wrap:wrap;max-width:95%}
+.observatory :is(button,select){color:white;background:#10202be6;border:1px solid #ffffff55;border-radius:20px;padding:10px 15px;max-width:100%;font:14px system-ui}
+.observatory .trail-key{font-size:12px;display:flex;gap:10px;flex-wrap:wrap;margin-top:9px}
+.observatory>div:first-of-type{background:linear-gradient(120deg,#021220aa,transparent);padding:12px;border-radius:12px;overflow-wrap:anywhere;max-height:30%;overflow:auto}
+.studio-shell .observatory{height:clamp(660px,88vh,1000px)}
+.studio-shell.immersive .observatory{height:100dvh}
+.gravity-shell.immersive:has(iframe[title^="Gravity"]) .gravity-exit{top:max(20px,env(safe-area-inset-top));bottom:auto;right:96px}
+.observatory select{max-width:min(59vw,550px)}
+@media(max-width:650px){.observatory>div:last-child{width:93%}.observatory select{max-width:100%;width:100%}}
+.observatory:not(.focused) .macro{display:none}
+.observatory .interpret{font-size:13px;color:#c5e2ed;margin-top:5px}
+.observatory .review-note{color:#ffdb93;font:italic 16px Georgia;margin-top:6px}
+.observatory>div:first-of-type{background:linear-gradient(120deg,#06111ef2,#04132190);backdrop-filter:blur(8px);max-width:min(570px,80%);border-left:2px solid #b29863;border-radius:0}
+.observatory strong{font-size:27px}
+.woodland{position:relative;overflow:hidden;height:100vh;isolation:isolate;background:#091318;color:#fff6df;font:15px system-ui}
+.studio-shell .woodland{height:clamp(660px,88vh,1000px)}
+.studio-shell.immersive .woodland{height:100dvh}
+.woodland canvas{width:100%;height:100%;display:block;cursor:pointer}
+.woodland .gladeHeader,.gladeKey,.gladeDock,.woodland .monthStop{position:absolute;z-index:1}
+.gladeHeader{left:3.5%;top:3.5%;max-width:78%;text-shadow:0 1px 6px black,0 2px 18px black}
+.gladeHeader strong{font:clamp(24px,3.2vw,43px) Georgia;display:block;margin-bottom:6px}
+.gladeHeader div{max-width:52ch;max-height:13vh;overflow:auto;background:#0a15197d;padding:4px 8px;border-radius:5px}
+.gladeKey{left:3%;bottom:11%;right:3%;text-align:center;pointer-events:none}
+.gladeKey span{display:inline-block;background:#061312ae;backdrop-filter:blur(8px);padding:5px 10px;border-bottom:2px solid var(--ink);margin:2px;font-size:12px}
+.gladeDock{bottom:2.4%;left:3%;right:3%;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.woodland :is(button,select){font:14px system-ui;color:#fff6df;background:#091516e8;border:1px solid #f6d69870;padding:10px 16px;border-radius:30px;max-width:100%;cursor:pointer}
+.woodland select{max-width:35%;text-overflow:ellipsis}
+.woodland button:hover{background:#624726}
+.woodland .monthStop{transform:translate(-50%,-50%);padding:6px 12px;font-size:13px;white-space:nowrap}
+@media(max-width:680px){.woodland :is(button,select){padding:7px}.woodland .monthStop{font-size:11px;padding:4px}.gladeKey{bottom:16%}}
+.observatory.focused>div:first-of-type{max-width:min(390px,65%);font-size:14px}
+.observatory .bearing-status{margin-top:6px;color:#ffe0a0;font-weight:600;font-size:14px;text-wrap:balance}
+.observatory.focused strong{font:12px system-ui;letter-spacing:.17em;text-transform:uppercase;color:#e5bd81}
+.woodland [hidden]{display:none!important}
