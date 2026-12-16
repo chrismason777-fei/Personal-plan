@@ -1,0 +1,31 @@
+.wild{position:relative;overflow:hidden;isolation:isolate;background:#112026;aspect-ratio:1.5;container-type:size}
+.wild.immersive{aspect-ratio:auto;display:grid;place-items:center}
+.wild .plate{position:absolute;inset:0;margin:auto;width:min(100cqw,150cqh);height:min(100cqh,66.66667cqw);transition:transform .64s cubic-bezier(.22,.75,.24,1);touch-action:none;cursor:grab}
+.wild canvas{width:100%;height:100%;display:block}
+.wild .pin{position:absolute;transform:translate(-50%,-50%) scale(var(--counter,1));display:grid;place-items:center;background:#182625ed;color:#fff;border:1px solid var(--ink);border-radius:50%;padding:0;width:2.45cqw;height:2.45cqw;min-height:0;min-width:0;font:700 1.15cqw Georgia;box-shadow:0 2px 6px #0008}
+.wild .pin:is(:hover,:focus-visible){outline:2px solid white;z-index:4}
+.wild .pillar{border-radius:5px;border-bottom:3px solid var(--ink);z-index:1}
+.wild .ethos{background:#26201b;color:#ffe4a1;border:3px double;font-size:2cqw;width:3.6cqw;height:3.6cqw}
+.lighthouse .pin.objective{background:var(--ink);color:#09162a;font:900 1.6cqw system-ui;box-shadow:0 0 0 2px #131924,0 0 12px 4px var(--ink)}
+.lighthouse .objective:after{content:'';position:absolute;top:100%;height:1.2cqw;width:4px;background:linear-gradient(90deg,#201321,#ae7843,#171211)}
+.arbor .pin.action{width:4.1cqw;height:4.1cqw;background:transparent url(growth.png) no-repeat;background-size:300% 100%;background-position:calc(var(--state)*50%) center;border:none;box-shadow:none;filter:drop-shadow(1px 3px 2px #38231450)}
+.arbor .objective{width:1.8cqw;height:1.8cqw;background:#553824;border-color:#ffdf97}
+.terra .action{width:1.15cqw;height:1.15cqw;background:#fff;border:2px solid #27231d}
+.terra .blocked{background:#ffbc32;color:#1c1608;width:2cqw;height:2cqw}
+.terra .ethos{width:5cqw;height:5cqw;font-size:3.4cqw;outline:2px dotted #ffe8af;outline-offset:3px}
+.wild .tools-wild,.wild .field-notes,.wild .compat{position:absolute;bottom:12px;left:12px;border-radius:14px;background:#102121ee;color:#fff;padding:5px;backdrop-filter:blur(12px)}
+.wild .tools-wild{display:flex;gap:2px}
+.wild :is(.tools-wild,.field-notes) button{background:transparent;color:#fff;border:0;font-size:13px;min-height:34px;padding:6px 10px}
+.wild :is(.tools-wild,.field-notes) button:hover{background:#ffffff24}
+.wild .field-notes{top:14%;bottom:auto;left:auto;right:2%;max-height:72%;overflow:auto;width:min(325px,78%);padding:18px;overflow-wrap:anywhere}
+.wild .field-notes.left{left:2%;right:auto}
+.field-notes h3{font:24px Georgia;color:#fff;margin:12px 0}
+.field-notes small,.field-notes strong{color:#ffda94}
+.wild .field-notes button{display:block;text-align:left;border-top:1px solid #ffffff26;width:100%}
+.wild .field-notes button:first-child{text-align:right;border:none}
+.wild .compat{bottom:65px}
+@media(prefers-reduced-motion:reduce){.wild .plate{transition:none}}
+.field-key{background:#162634;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;padding:10px;border-radius:10px;font:600 12px system-ui}
+.wild.immersive .plate{width:min(100vw,150vh);height:min(100vh,66.6667vw)}
+.wild.immersive .studio-exit{position:absolute;top:12px;right:12px;bottom:auto}
+.wild .plate .pin{touch-action:manipulation}
