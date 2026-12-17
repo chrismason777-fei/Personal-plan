@@ -1,0 +1,16 @@
+Personal Plan V9.5  /  Artwork and usage rights
+
+Both new files are original production texture sources generated with OpenAI image generation for this release. The full PNG files are included under bloom94/ and their SHA-256 hashes are in sw.js. No third-party stock media, additional libraries or external runtime services were added.
+
+minerals.png
+A 3 × 3 black-matte sheet of individual natural quartz specimens and rough matrix fragments. Six isolated prismatic points with internal fractures, facets and reflected highlights occupy the first two rows. The last row contains three low rock textures. The browser separates the cells, removes the black matte, and builds the current formation in depth order. The upper texture rows only appear for completed actions.
+
+matrix.png
+A continuous dark druzy and agate ledge with flecks of pyrite. The browser keys out the upper black region and beds the formations into the ledge. This rock and the surrounding cavity are always geological context.
+
+Abyss reuses the V9.4 translucent medusae, ocean light and atmospheric textures. Light masks, branching channels and moving filaments are drawn locally in app.js. Geode retains the original cavity from geode.png. Earlier sources and licence notices remain in ASSETS-V9.4.txt, ASSETS-V9.3.txt and metropolis/.
+
+Commercial use
+OpenAI's applicable user or business terms assign output rights to the user to the extent allowed by law. Commercial use is subject to the generating account's agreement. There is no additional per-copy stock licence. Exclusivity, copyrightability and independent legal clearance have not been verified.
+https://openai.com/policies/terms-of-use/
+https://openai.com/policies/services-agreement/

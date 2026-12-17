@@ -1,0 +1,23 @@
+Personal Plan V9.4   /   Production art inventory
+
+Five original PNG texture atlases were generated for this release using OpenAI image generation. The original sources are the full-resolution files shipped in bloom94/. No reference images, external fonts, third-party marine models, stock photographs, new libraries or remote asset services were used. SHA-256 hashes are in sw.js.
+
+nexus.png       High-angle titanium city ground and two arcology tower cutouts
+equinox.png     Gallery interior and two brass and glass pendants
+abyss.png       Underwater light field and two translucent jellyfish
+geode.png       Agate cavity and two crystal formations
+details.png     Three additional jellyfish, three mineral clusters and three pendants
+
+Each of the first four atlases places the environment above two matte-backed objects. The last uses a three-by-three grid. loadPlate in app.js separates the objects in memory. The app composites individual objects, paths, state marks, light and controls with local Canvas 2D. These atlases are production inputs. The PDF and MP4 files document the running browser.
+
+Rights
+OpenAI's terms assign output rights to the user to the extent permitted by law. Commercial use is subject to the agreement applicable to the generating account. No stock sublicence, exclusivity, copyrightability or independent legal clearance is represented.
+https://openai.com/policies/terms-of-use/
+https://openai.com/policies/services-agreement/
+
+Reference review only
+Aleksandar Rodic's MIT WebGL Jellyfish demonstration uses shader animation and caustics. The Three.js ocean example uses water normals for surface distortion. Neither project's code, mesh, maps nor textures were copied. Original generated marine cutouts keep detailed bell structures separate from plan-driven tentacles and seeds.
+https://github.com/arodic/jellyfish
+https://github.com/mrdoob/three.js/blob/dev/examples/webgl_shaders_ocean.html
+
+Existing assets remain under their original terms. See ASSETS-V9.3.txt and the notices in metropolis/, including THREE-LICENSE.txt.

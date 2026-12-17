@@ -206,7 +206,29 @@ function displayPillar(e){return e.pillarId==='other'?'Whole-life':e.pillar}
 function artSnapshot(){const r=balanceRecords(),signals=driftSignals(r);return {r,signals,areas:pillars().map(n=>({n,attention:attentionInfo(n),m:chartMetrics(r,[n])[0],flags:signals.filter(s=>belongs({id:s.n.id},n)),objectives:n.children.filter(x=>x.type==='objective')}))}}
 const artSymbols={'not assessed':'☁','adequate':'❧','needs attention':'✿','needs less attention':'↓','neglected':'!','intentional pause':'Ⅱ','mixed':'↕'};
 function artPeriodControls(kind){let bar=el('div',null,'art-period');let period=el('select');period.setAttribute('aria-label','Activity evidence period');for(const [v,t] of [['week','Week'],['month','Month'],['quarter','Quarter'],['year','Year']])period.append(new Option(t,v));period.value=balancePeriod;const refresh=()=>view==='graphical'?renderGraphical():artExperiments.includes(kind)?renderGenerativeBalance(kind):renderArtBalance(kind);period.onchange=()=>{balancePeriod=period.value;refresh()};function move(dir){let [a,b]=balanceRange();balanceDate=dir<0?shift(a,-1):b;refresh()}bar.append(period,btn('‹',()=>move(-1)),el('span',balancePeriodLabel()),btn('›',()=>move(1)),btn('Today',()=>{balanceDate=dayKey(new Date());refresh()}));return bar}
-function artDetails(id,kind){let a=artSnapshot().areas.find(x=>x.n.id===id);if(!a)return;let {n,attention,m,flags,objectives}=a,back=()=>artDetails(id,kind),body=inspector('Life area');body.append(el('h2',n.title),attentionBadge(n),el('p',attentionSource(n),'hint'),el('p',balancePeriodLabel(),'hint'),el('p',`${m.pending} planned · ${m.progress} in progress · ${m.done} completed · ${m.original} original intentions`),btn('Review pillar attention',()=>openAttention(id)),carrySummary(artSnapshot().r,id));for(const f of flags){let item=el('div',null,'review');item.append(el('strong',f.title),el('p',f.detail),btn('Review and refocus',f.run));body.append(item)}body.append(el('h3','Objectives'));for(const o of objectives){let row=el('div',null,'review');row.append(el('strong',o.title),attentionBadge(o),el('p','Alignment: '+alignmentInfo(o)[1],'hint'),btn('Review objective and actions',()=>openRefocus(o.id)));body.append(row)}body.append(btn('Open in life plan',()=>{$('actionInspector').close();choose(id)}))}
+function artDetails(id,kind){let a=artSnapshot().areas.find(x=>x.n.id===id);if(!a)return;let {n,attention,m,flags,objectives}=a,back=()=>artDetails(id,kind),body=inspector('Life area');body.append(el('h2',n.title),attentionBadge(n),el('p',attentionSource(n),'hint'),el('p',balancePeriodLabel(),'hint'),el('p',`${m.pending} planned · ${m.progress} in progress · ${m.done} completed · ${m.original} original intentions`),btn('Review pillar attention',()=>openAttention(id)),carrySummary(artSnapshot().r,id));
+if(['nexus','abyss','geode','equinox'].includes(kind)){
+ const r=balanceRecords(),entries=k=>r[k].filter(e=>e.pillarId===id)
+ const actual=entries('actual'), original=entries('original')
+ const groups=[['Completed',actual]]
+ if(kind==='geode'&&m.done>geodeLimit)body.append(el('p',crystalSummary(m.done),'hint'))
+ if(kind==='equinox'){
+  const intended=new Set(original.map(e=>e.id))
+  groups.push(['Original intentions',original],['Additional achievements',actual.filter(e=>!intended.has(e.id))],['Assigned / unfinished',entries('assigned')])
+ }else groups.push(['Underway',entries('progress')],['Planned',entries('pending')])
+ for(const [label,list] of groups){
+  const section=el('details')
+  section.append(el('summary',label+' ('+list.length+')'))
+  section.open=label==='Completed'&&list.length>0&&list.length<=6
+  for(const entry of list){
+   let row=el('div',null,'achievement')
+   row.append(reportLink(entry,back),el('small',entry.completedOn||entry.week))
+   section.append(row)
+  }
+  body.append(section)
+ }
+}
+for(const f of flags){let item=el('div',null,'review');item.append(el('strong',f.title),el('p',f.detail),btn('Review and refocus',f.run));body.append(item)}body.append(el('h3','Objectives'));for(const o of objectives){let row=el('div',null,'review');row.append(el('strong',o.title),attentionBadge(o),el('p','Alignment: '+alignmentInfo(o)[1],'hint'),btn('Review objective and actions',()=>openRefocus(o.id)));body.append(row)}body.append(btn('Open in life plan',()=>{$('actionInspector').close();choose(id)}))}
 function artLegend(){let d=disclosure('Reading the picture');for(const [v,label,symbol,color] of [...attentionOptions,mixedAttention]){let row=el('div',null,'art-legend-item');row.append(el('strong',artSymbols[v]||symbol),el('span',label));row.style.setProperty('--state',color);d.append(row)}d.append(el('p','Attention is your current assessment. Activity and review signals use the selected period. A review signal is evidence to consider, not proof of drift. The painted landscape is symbolic; its weather and scenery are not measurements.','hint'));return d}
 function artSummary(snapshot){let summary=el('div',null,'art-reflection');let counts=new Map();for(const a of snapshot.areas)counts.set(a.attention[0],(counts.get(a.attention[0])||0)+1);summary.append(el('h3','A moment of reflection'),el('p',[...counts].map(([key,n])=>n+' '+([...attentionOptions,mixedAttention].find(x=>x[0]===key)?.[1]||key).toLowerCase()).join(' · ')),el('p',snapshot.signals.length?`${snapshot.signals.length} objective${snapshot.signals.length===1?'':'s'} warrant reflection in this period.`:'No drift patterns flagged in this period; this is not proof of balance.'));if(snapshot.signals.length){let links=el('div',null,'art-refocus');for(const s of snapshot.signals){let b=btn(s.title,()=>openRefocus(s.n.id));b.title=s.detail;links.append(b)}summary.append(links)}const other=chartMetrics(snapshot.r,[{id:'other',title:'Whole-life'}])[0];if(other.total||other.original)summary.append(el('p',`Whole-life · ${other.pending} planned · ${other.progress} in progress · ${other.done} completed`));summary.append(artLegend());return summary}
 function artTile(a,kind){let {n,attention,m,flags}=a;let b=btn('',()=>artDetails(n.id,kind));b.className='art-area';b.style.setProperty('--state',attention[3]);b.style.setProperty('--life',pillarColor(n.id));b.dataset.state=attention[0];let status=el('span',`${artSymbols[attention[0]]||attention[2]} ${attention[1]}`,'art-status');b.append(el('strong',n.title,'art-title'),status,el('span',`${m.pending} planned · ${m.progress} underway · ${m.done} done`,'art-metrics'));if(flags.length)b.append(el('span',`${flags.length} to review`,'art-drift'));b.setAttribute('aria-label',`${n.title}: ${attention[1]}, ${m.pending} planned, ${m.progress} in progress, ${m.done} completed, ${flags.length} objectives to review`);return b}
@@ -270,7 +292,7 @@ const exploreStories=[
 ];
 function exploreSelect(mode){if(!graphicalModes.includes(mode))return;graphicalMode=mode;renderGraphical();$('graphicalPanel').scrollIntoView({block:'start',behavior:'instant'});let heading=$('graphicalPanel').querySelector('h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}
 function exploreHome(shell){let intro=el('div',null,'explore-intro');intro.append(el('span','PERSONAL PLAN / EXPLORE','explore-kicker'),el('h2','What would you like to explore?'),el('p','Choose a question about your life. Each experience offers a different perspective on your actual plan.','explore-lead'),el('p',exploreStories.length+' questions · '+graphicalModes.length+' visual experiences','explore-count'));shell.append(intro);let grid=el('div',null,'explore-grid');exploreStories.forEach((story,i)=>{let card=btn('',()=>exploreSelect(story.modes[0][0]));card.className='explore-card';card.style.setProperty('--story-accent',story.color);let meta=el('div',null,'explore-card-meta');meta.append(el('span',String(i+1).padStart(2,'0')),el('span',story.modes.length===1?'1 experience':story.modes.length+' experiences'));let bottom=el('div',null,'explore-card-footer');bottom.append(el('span',story.modes[0][1]+(story.modes.length>1?' + '+(story.modes.length-1)+(story.modes.length===2?' alternative':' alternatives'):'')),el('span','→','explore-arrow'));card.append(meta,el('strong',story.question,'explore-question'),el('span',story.description,'explore-description'),bottom);grid.append(card)});shell.append(grid,el('p','Your Overview, Weekly planner, Life plan and Balance remain the authoritative planning and assessment views. Explore is an interpretive experience, not a score of your life.','explore-note'))}
-function renderGraphical(){studioStop();gravityFrame=null;let box=$('graphicalPanel');box.replaceChildren();let shell=el('div',null,'graphical-shell');if(!graphicalMode){exploreHome(shell);box.append(shell);return}let story=exploreStories.find(s=>s.modes.some(m=>m[0]===graphicalMode));if(!story){graphicalMode=null;exploreHome(shell);box.append(shell);return}let head=el('div',null,'explore-story-head');let back=btn('← All questions',()=>{graphicalMode=null;renderGraphical();$('graphicalPanel').scrollIntoView({block:'start',behavior:'instant'});let h=$('graphicalPanel').querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})});back.className='explore-back';let title=el('div');title.append(el('span','EXPLORE / '+story.modes.find(m=>m[0]===graphicalMode)[1],'explore-kicker'),el('h2',story.question),el('p',story.description,'subtitle'));head.append(back,title);shell.append(head);if(story.modes.length>1){let picker=el('div',null,'graphical-selector explore-alternatives');picker.setAttribute('aria-label','Visual interpretations of this question');for(const [mode,name,description] of story.modes){let b=btn(name,()=>exploreSelect(mode));b.className='graphical-mode'+(mode===graphicalMode?' active':'');b.setAttribute('aria-pressed',String(mode===graphicalMode));b.title=description;picker.append(b)}shell.append(el('p','Choose a visual interpretation','explore-picker-label'),picker)}shell.append(carrySummary(balanceRecords()));let stage=el('div',null,'graphical-stage');shell.append(graphicalGuide(graphicalMode),stage);box.append(shell); if(graphicalMode==='gravity'){renderGravity(stage);return} if(graphicalMode==='nexus'){renderNexus(stage);return} if(graphicalMode==='equilibrium'){renderProductionArt(stage,'equilibrium');return} if(graphicalMode==='equinox'){renderEquinox(stage);return} if(['terra','arbor','passage','compass','lighthouse'].includes(graphicalMode)){renderProductionArt(stage,graphicalMode);return} if(graphicalMode==='river'){renderRiverOfLights(stage);return} if(graphicalMode==='clockmaker'){renderProductionArt(stage,'clockmaker');return} if(graphicalMode==='abyss'){renderAbyss(stage);return} if(graphicalMode==='metropolis'){renderMetropolisCity(stage);return} if(graphicalMode==='glass'){renderGlassGarden(stage);return} if(meshThemes[graphicalMode]){meshArt(stage,graphicalMode);return} if(artExperiments.includes(graphicalMode)) renderGenerativeBalance(graphicalMode); else renderArtBalance(graphicalMode); let source=$(graphicalMode+'Panel'); let heading=source.querySelector('.art-heading'); if(heading){ let h2=heading.querySelector('h2'); if(h2) h2.textContent=story.modes.find(m=>m[0]===graphicalMode)[1]; let p=heading.querySelector('p'); if(p) p.textContent=story.modes.find(m=>m[0]===graphicalMode)[2]; } stage.append(...Array.from(source.childNodes)); }
+function renderGraphical(){studioStop();gravityFrame=null;let box=$('graphicalPanel');box.replaceChildren();let shell=el('div',null,'graphical-shell');if(!graphicalMode){exploreHome(shell);box.append(shell);return}let story=exploreStories.find(s=>s.modes.some(m=>m[0]===graphicalMode));if(!story){graphicalMode=null;exploreHome(shell);box.append(shell);return}let head=el('div',null,'explore-story-head');let back=btn('← All questions',()=>{graphicalMode=null;renderGraphical();$('graphicalPanel').scrollIntoView({block:'start',behavior:'instant'});let h=$('graphicalPanel').querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})});back.className='explore-back';let title=el('div');title.append(el('span','EXPLORE / '+story.modes.find(m=>m[0]===graphicalMode)[1],'explore-kicker'),el('h2',story.question),el('p',story.description,'subtitle'));head.append(back,title);shell.append(head);if(story.modes.length>1){let picker=el('div',null,'graphical-selector explore-alternatives');picker.setAttribute('aria-label','Visual interpretations of this question');for(const [mode,name,description] of story.modes){let b=btn(name,()=>exploreSelect(mode));b.className='graphical-mode'+(mode===graphicalMode?' active':'');b.setAttribute('aria-pressed',String(mode===graphicalMode));b.title=description;picker.append(b)}shell.append(el('p','Choose a visual interpretation','explore-picker-label'),picker)}shell.append(carrySummary(balanceRecords()));let stage=el('div',null,'graphical-stage');shell.append(graphicalGuide(graphicalMode),stage);box.append(shell); if(graphicalMode==='gravity'){renderGravity(stage);return} if(graphicalMode==='nexus'){renderNexus(stage);return} if(graphicalMode==='equilibrium'){renderProductionArt(stage,'equilibrium');return} if(graphicalMode==='equinox'){gallery(stage,'equinox');return} if(['terra','arbor','passage','compass','lighthouse'].includes(graphicalMode)){renderProductionArt(stage,graphicalMode);return} if(graphicalMode==='river'){renderRiverOfLights(stage);return} if(graphicalMode==='clockmaker'){renderProductionArt(stage,'clockmaker');return} if(graphicalMode==='abyss'){naturalView(stage,'abyss');return} if(graphicalMode==='metropolis'){renderMetropolisCity(stage);return} if(graphicalMode==='glass'){renderGlassGarden(stage);return} if(graphicalMode==='geode'){naturalView(stage,'geode');return} if(meshThemes[graphicalMode]){meshArt(stage,graphicalMode);return} if(artExperiments.includes(graphicalMode)) renderGenerativeBalance(graphicalMode); else renderArtBalance(graphicalMode); let source=$(graphicalMode+'Panel'); let heading=source.querySelector('.art-heading'); if(heading){ let h2=heading.querySelector('h2'); if(h2) h2.textContent=story.modes.find(m=>m[0]===graphicalMode)[1]; let p=heading.querySelector('p'); if(p) p.textContent=story.modes.find(m=>m[0]===graphicalMode)[2]; } stage.append(...Array.from(source.childNodes)); }
 function renderGenerativeBalance(kind){let panel=$(kind+'Panel');panel.replaceChildren();let snap=artSnapshot(),meta=artExperimentsMeta[kind],head=el('div',null,'art-heading');head.append(el('h2',meta[0]),el('p',meta[1]));panel.append(head,artPeriodControls(kind));let scene=el('div',null,'generative-scene gen-'+kind);panel.append(scene);({aurora:artAurora,mosaic:artMosaic,bloom:artBloom,helix:artHelix,prism:artPrism,tide:artTide,eclipse:artEclipse,cathedral:artCathedral})[kind](scene,snap);if(snap.areas.length>5){let extra=el('div',null,'art-extra');for(const a of snap.areas.slice(5))extra.append(artTile(a,kind));panel.append(extra)}let key=el('div',null,'generative-key');key.append(el('span','Select any life area to explore it.'),el('span','Current attention · activity in selected period · review signals'));panel.append(key,artSummary(snap))}
 
 
@@ -302,7 +324,7 @@ function studioRGB(hex){return [1,3,5].map(k=>parseInt(hex.slice(k,k+2),16)/255)
 function studioAlpha(hex,a){return 'rgba('+studioRGB(hex).map(x=>Math.round(x*255)).join(',')+','+a+')'}
 function studioData(){let s=artSnapshot();return {...s,areas:s.areas.map((a,i)=>({...a,color:studioColors[i%5]})),ethos:doc.nodes.find(n=>n.type==='ethos')};}
 function studioOpen(shell,fn){if(shell.classList.contains('immersive')){shell.classList.remove('immersive');shell.querySelector('.studio-exit').hidden=true}fn()}
-function studioLegend(snap,shell,kind){let legend=el('div',null,'studio-legend');for(const a of snap.areas){let b=btn('',()=>studioOpen(shell,()=>artDetails(a.n.id,kind)));b.className='studio-area';b.style.setProperty('--life',a.color);b.append(el('strong',a.n.title),el('span',a.attention[2]+' '+a.attention[1]),el('small',`${a.m.pending} planned · ${a.m.progress} underway · ${a.m.done} done`));if(a.flags.length)b.append(el('small',`${a.flags.length} to review`,'studio-warning'));legend.append(b)}return legend}
+function studioLegend(snap,shell,kind){let legend=el('div',null,'studio-legend');for(const a of snap.areas){let b=btn('',()=>studioOpen(shell,()=>artDetails(a.n.id,kind)));b.className='studio-area';b.style.setProperty('--life',a.color);b.append(el('strong',a.n.title),el('span',a.attention[2]+' '+a.attention[1]),el('small',`${a.m.pending} planned · ${a.m.progress} underway · ${a.m.done} done`));if(kind==='geode'&&a.m.done>geodeLimit)b.append(el('small',crystalSummary(a.m.done)));if(a.flags.length)b.append(el('small',`${a.flags.length} to review`,'studio-warning'));legend.append(b)}return legend}
 let stopStudio=null;
 function studioStop(){if(stopStudio){stopStudio();stopStudio=null}}
 function studioShell(stage,kind){const snap=studioData();if(kind==='river')snap.areas=snap.areas.map((a,i)=>({...a,color:['#ffd07d','#ff9cc5','#8ee5b6','#b8a6ff','#8acbff'][i%5]}));if(typeof meshThemes!=='undefined'&&meshThemes[kind])snap.areas=snap.areas.map((a,i)=>({...a,color:meshThemes[kind].ink[i%meshThemes[kind].ink.length]}));const shell=el('div',null,'studio-shell studio-'+kind),bar=el('div',null,'gravity-controls');bar.append(artPeriodControls(kind));const enter=btn('Immersive view',()=>{shell.classList.add('immersive');exit.hidden=false}),exit=btn('Exit immersive',()=>{shell.classList.remove('immersive');exit.hidden=true});exit.className='studio-exit';exit.hidden=true;bar.append(enter);const world=el('div',null,'studio-world'),canvas=el('canvas');canvas.className='studio-canvas';canvas.setAttribute('aria-label','Interactive '+kind+' visualisation of your life plan');world.append(canvas);let overlay=el('div',null,'studio-overlay'),head=el('div',null,'studio-title');head.append(el('small','PERSONAL PLAN / LIVE ART'),el('h2',kind.toUpperCase()),el('p',balancePeriodLabel()));overlay.append(head);let tools=el('div',null,'studio-tools');overlay.append(tools);world.append(overlay);let caption=el('div',null,'studio-caption');caption.append(el('small','YOUR ETHOS'),el('strong',snap.ethos?.title||doc.title));world.append(caption);shell.append(world,studioLegend(snap,shell,kind),exit);stage.append(bar,shell,artSummary(snap));return {snap,shell,world,canvas,tools,caption}}
@@ -323,16 +345,94 @@ function genesisCPU(canvas,snap,cam){const ctx=canvas.getContext('2d');if(!ctx)t
 for(let i=0;i<N;i++){let z=1-2*(i+.5)/N,a=i*2.399963229728653,r=Math.sqrt(1-z*z),x=r*Math.cos(a),y=r*Math.sin(a),lo=.25,hi=1.4;for(let j=0;j<12;j++){let m=(lo+hi)/2;if(inside(x*m,y*m,z*m))lo=m;else hi=m}pts.push([x*lo,y*lo,z*lo,x,y,z,Math.min(4,Math.floor(((Math.atan2(y,x)+Math.PI)/(Math.PI*2))*Math.min(5,Math.max(1,snap.areas.length))))])}
 return {draw(){let r=canvas.getBoundingClientRect(),W=Math.max(1,Math.round(r.width)),H=Math.max(1,Math.round(r.height));if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}let bg=ctx.createRadialGradient(W*.5,H*.48,0,W*.5,H*.48,H*.8);bg.addColorStop(0,'#152139');bg.addColorStop(1,'#050811');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);let cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch),scale=H*1.75/cam.zoom;let projected=[];for(let p of pts){let X=p[0]*cy-p[2]*sy,Z=p[0]*sy+p[2]*cy,Y=p[1]*cp-Z*sp;Z=p[1]*sp+Z*cp;let k=cam.zoom/(cam.zoom-Z);let a=snap.areas[p[6]],c=a?.color||'#8396ac',m=a?.m||{total:0,pending:0,progress:0,done:0},light=studioClamp(.52+p[3]*-.25+p[4]*.35+Z*.20,.22,1),polish=(m.done+.5*m.progress)/Math.max(1,m.total),sector=((Math.atan2(p[4],p[3])+Math.PI)/(2*Math.PI))*Math.min(5,Math.max(1,snap.areas.length)),seam=Math.min(sector%1,1-sector%1);if(a?.flags.length&&seam<.035)c='#ffb25e';projected.push([X*k*scale+W/2,-Y*k*scale+H/2,Z,c,light*(.78+.22*artIntensity(a||{attention:['not assessed']})),k,polish])}projected.sort((a,b)=>a[2]-b[2]);for(let [x,y,z,c,l,k,polish] of projected){ctx.fillStyle=studioAlpha(c,studioClamp(l*(.85+polish*.3),0,1));ctx.beginPath();ctx.arc(x,y,Math.max(.7,H*.0025*k*(1+.16*polish)),0,Math.PI*2);ctx.fill();if(polish>.5&&l>.82){ctx.fillStyle='rgba(255,245,224,.5)';ctx.fillRect(x,y,1,1)}}},dispose(){}}}
 function renderGenesis(stage){const {snap,shell,world,canvas,tools}=studioShell(stage,'genesis');let active=canvas,cam={yaw:.65,pitch:.22,zoom:4.5,power:7+Math.min(3,Math.floor(snap.areas.reduce((n,a)=>n+a.objectives.length,0)/10))},renderer,dead=false,raf=0,drag=null,spin=false,last=0;let status=el('span','Rendering…','studio-engine');world.append(status);function fallback(){if(dead)return;renderer?.dispose();let c=el('canvas');c.className=active.className;c.setAttribute('aria-label',active.getAttribute('aria-label'));active.replaceWith(c);active=c;try{renderer=genesisCPU(c,snap,cam)}catch(e){status.textContent='Graphics unavailable on this device';renderer={draw(){},dispose(){}};return}status.textContent='CPU · 3D surface points';bind(c);draw(false)}function draw(quick){if(dead||!world.isConnected)return;renderer.draw(quick)}function bind(c){c.onpointerdown=e=>{if(e.button!==0)return;drag={x:e.clientX,y:e.clientY};c.setPointerCapture(e.pointerId);spin=false;spinBtn.textContent='Rotate';cancelAnimationFrame(raf);};c.onpointermove=e=>{if(!drag)return;cam.yaw+=(e.clientX-drag.x)*.009;cam.pitch=studioClamp(cam.pitch+(e.clientY-drag.y)*.009,-1.35,1.35);drag={x:e.clientX,y:e.clientY};requestDraw(true)};c.onpointerup=c.onpointercancel=()=>{drag=null;requestDraw(false)};c.onwheel=e=>{e.preventDefault();cam.zoom=studioClamp(cam.zoom+e.deltaY*.003,2.25,6);requestDraw(false)}}function requestDraw(quick){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>draw(quick))}function loop(t){if(dead||!spin||!world.isConnected)return;if(t-last>90&&!document.hidden){cam.yaw+=.024;last=t;draw(true)}raf=requestAnimationFrame(loop)}let spinBtn=btn('Rotate',()=>{spin=!spin;spinBtn.textContent=spin?'Pause':'Rotate';cancelAnimationFrame(raf);if(spin)raf=requestAnimationFrame(loop);else draw(false)});tools.append(btn('−',()=>{cam.zoom=studioClamp(cam.zoom+.35,2.25,6);draw(false)}),btn('+',()=>{cam.zoom=studioClamp(cam.zoom-.35,2.25,6);draw(false)}),spinBtn,btn('Reset',()=>{spin=false;spinBtn.textContent='Rotate';cam.yaw=.65;cam.pitch=.22;cam.zoom=4.5;draw(false)}));try{renderer=genesisGL(active,snap,cam);status.textContent='WebGL · raymarched fractal';bind(active);active.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!dead)fallback()})}catch(e){fallback()}let resize=new ResizeObserver(()=>requestDraw(false));resize.observe(world);stopStudio=()=>{dead=true;cancelAnimationFrame(raf);resize.disconnect();renderer?.dispose()};draw(false);let help=el('p',`Drag to orbit · +/− to zoom · Fractal power ${cam.power} reflects objective count; surface sectors follow life-area identity, activity and review signals. The sculpture is not a life score.`,'hint');stage.append(help)}
-function renderNexus(stage){const {snap,shell,world,canvas,tools,caption}=studioShell(stage,'nexus'),ctx=canvas.getContext('2d');if(!ctx){world.append(el('p','Canvas unavailable'));return}let rng=artRandom(21407),nodes=[],edges=[],byId=new Map(),state=new Map(),dead=false,raf=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,showDeps=true,focus=null,transform={x:0,y:0,k:1},last=0,drag=null,points=[];for(const [key,value] of [['pending','planned'],['progress','in progress'],['actual','completed']])for(const e of snap.r[key])state.set(e.id,value);let allAreas=snap.areas.slice(0,5),other=(snap.ethos?.children||[]).filter(actionable);if(other.length)allAreas.push({n:{id:'other',title:'Whole-life',children:other},color:'#d6dce8',objectives:[],flags:[],attention:['not assessed','Whole-life','·','#aab7c9']});const root={id:snap.ethos?.id||'root',n:snap.ethos,x:550,y:324,r:20,c:'#fff0ca',type:'ethos'};nodes.push(root);byId.set(root.id,root);const slots=[-2.56,-1.57,-.55,.52,1.55,2.57];function addNode(n,x,y,c,type,area,flag=false){let o={id:n.id,n,x,y,c,type,area,flag,status:state.get(n.id)||'available',r:type==='pillar'?12:type==='objective'?6:3.3};nodes.push(o);byId.set(o.id,o);return o}function connect(a,b,seed){let dx=b.x-a.x,dy=b.y-a.y;let sign=seed>.5?1:-1,curve=(.13+seed*.22)*sign;edges.push({a,b,c:b.c,cp1:[a.x+dx*.24-dy*curve,a.y+dy*.24+dx*curve],cp2:[a.x+dx*.76+dy*curve*.35,a.y+dy*.76-dx*curve*.35],seed})}function loc(theta,rad){return [550+Math.cos(theta)*rad*450,324+Math.sin(theta)*rad*245]}
-for(let i=0;i<allAreas.length;i++){let a=allAreas[i],ang=slots[i],c=a.color,p=addNode(a.n,...loc(ang,.49),c,'pillar',a,a.flags.length>0);connect(root,p,rng());let children=a.n.children||[],width=.85,sorted=children.slice();for(let j=0;j<sorted.length;j++){let n=sorted[j],phi=ang+(j-(sorted.length-1)/2)*width/Math.max(1,sorted.length-1),o=addNode(n,...loc(phi,.76),c,n.type,a,a.flags.some(f=>f.n.id===n.id));connect(p,o,rng());function branches(parent,children,theta,span,level){for(let k=0;k<children.length;k++){let item=children[k],delta=(k-(children.length-1)/2)*span/Math.max(1,children.length-1),r=.94+Math.min(level,2)*.025,base=loc(theta+delta,r),spread=Math.min(18,level*9);let x=studioClamp(base[0]+Math.cos(delta*12+level)*spread,36,1064),y=studioClamp(base[1]+Math.sin(delta*12+level)*spread,64,590);let nn=addNode(item,x,y,c,item.type,a,false);connect(parent,nn,rng());branches(nn,item.children||[],theta+delta,span*.65,level+1)}}branches(o,n.children||[],phi,width/Math.max(1,sorted.length)*.85,0)}}
+function renderNexus(stage){const {snap,shell,world,canvas,tools,caption}=studioShell(stage,'nexus'),ctx=canvas.getContext('2d');if(!ctx){world.append(el('p','Canvas unavailable'));return}const plate=loadPlate('nexus',()=>paint(performance.now()));let route=null;let rng=artRandom(21407),nodes=[],edges=[],byId=new Map(),state=new Map(),dead=false,raf=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,showDeps=true,focus=null,transform={x:0,y:0,k:1},last=0,drag=null,points=[];for(const [key,value] of [['pending','planned'],['progress','in progress'],['actual','completed']])for(const e of snap.r[key])state.set(e.id,value);let allAreas=snap.areas.slice(),other=(snap.ethos?.children||[]).filter(actionable);const root={id:snap.ethos?.id||'root',n:snap.ethos,x:550,y:324,r:20,c:'#fff0ca',type:'ethos'};nodes.push(root);byId.set(root.id,root);const slots=[-2.56,-1.57,-.55,.52,1.55,2.57];function addNode(n,x,y,c,type,area,flag=false){let o={id:n.id,n,x,y,c,type,area,flag,status:state.get(n.id)||'available',r:type==='pillar'?12:type==='objective'?6:3.3};nodes.push(o);byId.set(o.id,o);return o}function connect(a,b,seed){let dx=b.x-a.x,dy=b.y-a.y;let sign=seed>.5?1:-1,curve=(.13+seed*.22)*sign;edges.push({a,b,c:b.c,cp1:[a.x+dx*.24-dy*curve,a.y+dy*.24+dx*curve],cp2:[a.x+dx*.76+dy*curve*.35,a.y+dy*.76-dx*curve*.35],seed})}function loc(theta,rad){return [550+Math.cos(theta)*rad*450,324+Math.sin(theta)*rad*245]}
+for(let i=0;i<allAreas.length;i++){let a=allAreas[i],ang=allAreas.length<=5?slots[i]:i*6.283/(allAreas.length+1)+3.1,c=a.color,p=addNode(a.n,...loc(ang,.49),c,'pillar',a,a.flags.length>0);connect(root,p,rng());let children=a.n.children||[],width=.85,sorted=children.slice();for(let j=0;j<sorted.length;j++){let n=sorted[j],phi=ang+(j-(sorted.length-1)/2)*width/Math.max(1,sorted.length-1),o=addNode(n,...loc(phi,.76),c,n.type,a,a.flags.some(f=>f.n.id===n.id));connect(p,o,rng());function branches(parent,children,theta,span,level){for(let k=0;k<children.length;k++){let item=children[k],delta=(k-(children.length-1)/2)*span/Math.max(1,children.length-1),r=.94+Math.min(level,2)*.025,base=loc(theta+delta,r),spread=Math.min(18,level*9);let x=studioClamp(base[0]+Math.cos(delta*12+level)*spread,36,1064),y=studioClamp(base[1]+Math.sin(delta*12+level)*spread,64,590);let nn=addNode(item,x,y,c,item.type,a,false);connect(parent,nn,rng());branches(nn,item.children||[],theta+delta,span*.65,level+1)}}branches(o,n.children||[],phi,width/Math.max(1,sorted.length)*.85,0)}}
+// Whole-life actions attach directly to the ethos in the stored hierarchy.
+function addDirect(parent,items,angle,level){
+ items.forEach((item,i)=>{
+  const theta=angle+(i-(items.length-1)/2)*.8/Math.max(1,items.length-1)
+  const node=addNode(item,...loc(theta,Math.min(.98,.54+.17*level)),'#d6dce8',item.type,null)
+  connect(parent,node,rng())
+  addDirect(node,item.children||[],theta,level+1)
+ })
+}
+addDirect(root,other,2.57,0)
 const dependencies=[];for(const n of nodes)for(const id of n.n?.dependencies||[]){const a=byId.get(id);if(a)dependencies.push({a,b:n})}
 // Deterministic microscopic texture, independent from task volume.
 const dust=Array.from({length:1150},()=>[rng()*1100,rng()*650,rng()*.95+.15,rng()*.32]);function bez(e,t){let q=1-t;return [q*q*q*e.a.x+3*q*q*t*e.cp1[0]+3*q*t*t*e.cp2[0]+t*t*t*e.b.x,q*q*q*e.a.y+3*q*q*t*e.cp1[1]+3*q*t*t*e.cp2[1]+t*t*t*e.b.y]}
-function trace(e,dx=0,dy=0){ctx.beginPath();ctx.moveTo(e.a.x,e.a.y);ctx.bezierCurveTo(e.cp1[0]+dx,e.cp1[1]+dy,e.cp2[0]-dy,e.cp2[1]+dx,e.b.x,e.b.y)}function glow(x,y,r,c,a){let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,studioAlpha(c,a));g.addColorStop(.25,studioAlpha(c,a*.25));g.addColorStop(1,studioAlpha(c,0));ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}function label(n){let text=n.n?.title||'Ethos';if(n.type==='pillar'){let lines=text.replace(' and ',' & ').split(' '),one='',two='';for(let w of lines){if((one+' '+w).trim().length<=19&&!two)one=(one+' '+w).trim();else two=(two+' '+w).trim()}ctx.font='600 14px system-ui';ctx.textAlign='center';ctx.fillStyle='#f2f8ff';ctx.shadowColor='#07111e';ctx.shadowBlur=7;ctx.fillText(one,n.x,n.y-25);if(two)ctx.fillText(two,n.x,n.y-9);ctx.shadowBlur=0}else if(focus===n.id){ctx.font='600 13px system-ui';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(text.slice(0,70),n.x,n.y-13)}}
-function paint(t){if(dead||!world.isConnected)return;let rect=canvas.getBoundingClientRect(),dpr=Math.min(1.5,devicePixelRatio||1),W=Math.max(1,Math.round(rect.width*dpr)),H=Math.max(1,Math.round(rect.height*dpr));if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}ctx.setTransform(1,0,0,1,0,0);let bg=ctx.createRadialGradient(W*.5,H*.50,0,W*.5,H*.50,Math.max(W,H)*.7);bg.addColorStop(0,'#112a38');bg.addColorStop(.44,'#081b2a');bg.addColorStop(1,'#020711');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);let fit=Math.min(W/1100,H/650),offsetX=(W-1100*fit)/2,offsetY=(H-650*fit)/2;ctx.setTransform(fit*transform.k,0,0,fit*transform.k,offsetX+fit*transform.x,offsetY+fit*transform.y);points=nodes.map(n=>({n,x:(offsetX+fit*(transform.x+n.x*transform.k))/dpr,y:(offsetY+fit*(transform.y+n.y*transform.k))/dpr}));for(const [x,y,r,a] of dust){ctx.fillStyle=studioAlpha('#b5daff',a);ctx.fillRect(x,y,r,r)}ctx.globalCompositeOperation='screen';for(const n of nodes.filter(n=>n.type==='pillar'))glow(n.x,n.y,130,n.c,.11);glow(root.x,root.y,135,'#f6c980',.20);
-for(const e of edges){let b=e.b,active=b.status==='in progress'||b.status==='completed',op=focus&&b.id!==focus&&e.a.id!==focus? .18:1;ctx.lineCap='round';ctx.strokeStyle=studioAlpha(e.c,.06*op);ctx.lineWidth=b.type==='pillar'?25:9;trace(e);ctx.stroke();for(let j=0;j<(b.type==='pillar'?9:5);j++){let shift=(j-2)*5;ctx.strokeStyle=studioAlpha(e.c,(active?.18:.075)*op);ctx.lineWidth=.6+(j%3)*.4;trace(e,shift*Math.cos(e.seed*6),shift*Math.sin(e.seed*6));ctx.stroke()}ctx.strokeStyle=studioAlpha(e.c,(active?.83:b.type==='pillar'?.58:.30)*op);ctx.lineWidth=b.type==='pillar'?1.8:active?1.3:.7;if(b.flag)ctx.setLineDash([4,6]);trace(e);ctx.stroke();ctx.setLineDash([]);if(b.status==='in progress'){for(let j=0;j<3;j++){let u=(t*.00024+e.seed+j/3)%1,[x,y]=bez(e,u);glow(x,y,13,e.c,.8);ctx.fillStyle='#f5fcff';ctx.beginPath();ctx.arc(x,y,1.8,0,Math.PI*2);ctx.fill()}}}
-if(showDeps){ctx.setLineDash([3,5]);for(const e of dependencies){ctx.strokeStyle='#e7d4a080';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(e.a.x,e.a.y);ctx.quadraticCurveTo(550,324,e.b.x,e.b.y);ctx.stroke()}ctx.setLineDash([])}for(const n of nodes){let pillar=n.type==='pillar',objective=n.type==='objective',complete=n.status==='completed',inprogress=n.status==='in progress',planned=n.status==='planned',rad=n.r;glow(n.x,n.y,pillar?47:objective?26:inprogress?22:complete?15:8,n.c,pillar?.66:objective?.37:inprogress?.85:complete?.6:.12);ctx.beginPath();ctx.arc(n.x,n.y,rad,0,Math.PI*2);ctx.fillStyle=complete||pillar||n.type==='ethos'?n.c:inprogress?studioAlpha(n.c,.7):'#071425';ctx.fill();ctx.strokeStyle=planned?'#d5e0f0':n.c;ctx.lineWidth=planned?1.7:1;ctx.stroke();if(n.type==='objective'){let ac=attentionInfo(n.n);ctx.strokeStyle=ac[3];ctx.lineWidth=2;ctx.beginPath();ctx.arc(n.x,n.y,rad+3,0,Math.PI*2);ctx.stroke()}if(n.flag){ctx.setLineDash([2,4]);ctx.strokeStyle='#ffcc86';ctx.lineWidth=2;ctx.beginPath();ctx.arc(n.x,n.y,rad+8,0,Math.PI*2);ctx.stroke();ctx.setLineDash([])}if(complete){ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(n.x,n.y,1.3,0,Math.PI*2);ctx.fill()}if(n.id===focus){ctx.strokeStyle='#fff';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(n.x,n.y,rad+7,0,Math.PI*2);ctx.stroke()}}ctx.globalCompositeOperation='source-over';for(const n of nodes)label(n);ctx.setTransform(1,0,0,1,0,0)}
-function animate(t){if(dead||!world.isConnected)return;if(!paused&&!document.hidden&&t-last>33){paint(t);last=t}raf=requestAnimationFrame(animate)}function reset(){transform={x:0,y:0,k:1};focus=null;paint(performance.now())}function zoom(k){let old=transform.k;transform.k=studioClamp(old*k,.8,2.8);transform.x=550-(550-transform.x)*transform.k/old;transform.y=324-(324-transform.y)*transform.k/old;paint(performance.now())}function openNode(n){focus=n.id;paint(performance.now());studioOpen(shell,()=>{if(n.id==='other'){if(snap.ethos)choose(snap.ethos.id);return}if(n.type==='pillar')artDetails(n.id,'nexus');else if(n.type==='objective')openRefocus(n.id);else if(actionable(n.n))openAction(n.id,[...snap.r.actual,...snap.r.progress,...snap.r.pending].find(e=>e.id===n.id)?.week||weekKey);else if(n.n)choose(n.id)})}canvas.onpointerdown=e=>{if(e.button!==0)return;drag={x:e.clientX,y:e.clientY,ox:transform.x,oy:transform.y,moved:false};canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>5)drag.moved=true;if(drag.moved){let r=canvas.getBoundingClientRect(),f=Math.min(r.width/1100,r.height/650);transform.x=drag.ox+dx/f;transform.y=drag.oy+dy/f;paint(performance.now())}};canvas.onpointerup=e=>{if(!drag)return;let moved=drag.moved;drag=null;if(moved)return;let r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,near=points.map(p=>({...p,d:Math.hypot(p.x-x,p.y-y)})).sort((a,b)=>a.d-b.d)[0];if(near&&near.d<22)openNode(near.n)};canvas.onpointercancel=()=>drag=null;canvas.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12)};let motion=btn(paused?'Animate':'Pause',()=>{paused=!paused;motion.textContent=paused?'Animate':'Pause';paint(performance.now())}),deps=btn('Dependencies on',()=>{showDeps=!showDeps;deps.textContent='Dependencies '+(showDeps?'on':'off');paint(performance.now())});tools.append(btn('−',()=>zoom(1/1.2)),btn('+',()=>zoom(1.2)),motion,deps,btn('Reset',reset));let chooser=el('select');chooser.setAttribute('aria-label','Explore any network node');chooser.append(new Option('Explore an objective or action…',''));for(const n of nodes.filter(n=>n.id!=='other'&&n.type!=='ethos'))chooser.append(new Option(n.n.title,n.id));chooser.onchange=()=>{let n=byId.get(chooser.value);if(n)openNode(n);chooser.value=''};tools.append(chooser);world.append(el('span',`${nodes.length} nodes · ${dependencies.length} dependencies`,'studio-engine'));let resize=new ResizeObserver(()=>paint(performance.now()));resize.observe(world);stopStudio=()=>{dead=true;cancelAnimationFrame(raf);resize.disconnect()};paint(performance.now());raf=requestAnimationFrame(animate);stage.append(el('p','Tap a node to explore. Drag to pan; +/− zoom. Hollow nodes = available; pale outline = planned; objective rings show attention; moving pulses = in progress; solid luminous nodes = completed; amber dashed halos = review signals. Dashed gold links = explicit dependencies. The network shows recorded activities, not personal worth.','hint'))}
+function trace(e,dx=0,dy=0){ctx.beginPath();ctx.moveTo(e.a.x,e.a.y);ctx.bezierCurveTo(e.cp1[0]+dx,e.cp1[1]+dy,e.cp2[0]-dy,e.cp2[1]+dx,e.b.x,e.b.y)}function glow(x,y,r,c,a){let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,studioAlpha(c,a));g.addColorStop(.25,studioAlpha(c,a*.25));g.addColorStop(1,studioAlpha(c,0));ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}function label(n){let text=n.n?.title||'Ethos';if(n.type==='pillar'){let lines=text.replace(' and ',' & ').split(' '),one='',two='';for(let w of lines){if((one+' '+w).trim().length<=19&&!two)one=(one+' '+w).trim();else two=(two+' '+w).trim()}ctx.font='600 14px system-ui';ctx.textAlign='center';ctx.fillStyle='#f2f8ff';ctx.shadowColor='#07111e';ctx.shadowBlur=7;ctx.fillText(one,n.x,n.y+38);if(two)ctx.fillText(two,n.x,n.y+54);ctx.shadowBlur=0}else if(focus===n.id){ctx.font='600 13px system-ui';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(text.slice(0,70),n.x,n.y-13)}}
+function paint(t){if(dead||!world.isConnected)return;let rect=canvas.getBoundingClientRect(),dpr=Math.min(1.5,devicePixelRatio||1),W=Math.max(1,Math.round(rect.width*dpr)),H=Math.max(1,Math.round(rect.height*dpr));if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}ctx.setTransform(1,0,0,1,0,0);let bg=ctx.createRadialGradient(W*.5,H*.50,0,W*.5,H*.50,Math.max(W,H)*.7);bg.addColorStop(0,'#112a38');bg.addColorStop(.44,'#081b2a');bg.addColorStop(1,'#020711');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);plate.back(ctx,W,H);ctx.fillStyle='#03102355';ctx.fillRect(0,0,W,H);let fit=Math.min(W/1100,H/650),offsetX=(W-1100*fit)/2,offsetY=(H-650*fit)/2;ctx.setTransform(fit*transform.k,0,0,fit*transform.k,offsetX+fit*transform.x,offsetY+fit*transform.y);if(route){
+ const dep=dependencies.includes(route)
+ const roles=dep?['Prerequisite','Dependent']:['Parent','Child']
+ const pair=[route.a,route.b]
+ ctx.lineCap='round'
+ for(const [width,ink] of [[34,'#050911'],[24,'#8293a3'],[20,'#12232e'],[4,dep?'#ffd97b':route.b.c]]){
+  ctx.setLineDash(dep&&width===4?[12,11]:[])
+  ctx.lineWidth=width
+  ctx.strokeStyle=ink
+  ctx.beginPath()
+  ctx.moveTo(280,335)
+  ctx.bezierCurveTo(495,225,605,445,820,335)
+  ctx.stroke()
+ }
+ ctx.setLineDash([])
+ points=pair.map((n,i)=>{
+  const x=280+540*i,y=335
+  glow(x,y,210,n.c,.34)
+  plate.object(ctx,i,x,y-36,144)
+  ctx.fillStyle='#02101cdd'
+  ctx.beginPath();ctx.roundRect(x-204,468,408,96,14);ctx.fill()
+  ctx.textAlign='center'
+  ctx.fillStyle=dep?'#ffd693':'#aae7fa'
+  ctx.font='600 15px system-ui'
+  ctx.fillText(roles[i].toUpperCase(),x,494)
+  ctx.fillStyle='white'
+  ctx.font='600 19px system-ui'
+  ctx.fillText(n.n?.title||'Ethos',x,522,386)
+  ctx.font='15px system-ui'
+  ctx.fillText(actionable(n.n)?n.status:n.type,x,546)
+  return {n,x:(offsetX+fit*(transform.x+x*transform.k))/dpr,y:(offsetY+fit*(transform.y+y*transform.k))/dpr}
+ })
+ ctx.setTransform(1,0,0,1,0,0)
+ return
+}
+points=nodes.map(n=>({n,x:(offsetX+fit*(transform.x+n.x*transform.k))/dpr,y:(offsetY+fit*(transform.y+n.y*transform.k))/dpr}));for(const [x,y,r,a] of dust){ctx.fillStyle=studioAlpha('#b5daff',a);ctx.fillRect(x,y,r,r)}ctx.globalCompositeOperation='screen';for(const n of nodes.filter(n=>n.type==='pillar'))glow(n.x,n.y,130,n.c,.11);glow(root.x,root.y,135,'#f6c980',.20);
+for(const e of edges){
+ 
+ let b=e.b,active=b.status==='in progress'||b.status==='completed',op=focus&&b.id!==focus&&e.a.id!==focus? .18:1;ctx.lineCap='round';
+ctx.globalCompositeOperation='source-over';
+ctx.globalAlpha=op;
+for(const [color,width] of [['#080e16',12],['#849099',8],['#182631',6],[e.c,1.5]]){
+ ctx.strokeStyle=color;ctx.lineWidth=width*(b.type==='pillar'?1:b.type==='objective'?.59:.32);trace(e);ctx.stroke()
+}
+ctx.globalAlpha=1;ctx.globalCompositeOperation='screen';ctx.strokeStyle=studioAlpha(e.c,.06*op);ctx.lineWidth=b.type==='pillar'?25:9;trace(e);ctx.stroke();for(let j=0;j<(b.type==='pillar'?9:5);j++){let shift=(j-2)*5;ctx.strokeStyle=studioAlpha(e.c,(active?.18:.075)*op);ctx.lineWidth=.6+(j%3)*.4;trace(e,shift*Math.cos(e.seed*6),shift*Math.sin(e.seed*6));ctx.stroke()}ctx.strokeStyle=studioAlpha(e.c,(active?.83:b.type==='pillar'?.58:.30)*op);ctx.lineWidth=b.type==='pillar'?1.8:active?1.3:.7;if(b.flag)ctx.setLineDash([4,6]);trace(e);ctx.stroke();ctx.setLineDash([]);if(b.status==='in progress'){for(let j=0;j<3;j++){let u=(t*.00024+e.seed+j/3)%1,[x,y]=bez(e,u);glow(x,y,13,e.c,.8);ctx.fillStyle='#f5fcff';ctx.beginPath();ctx.arc(x,y,1.8,0,Math.PI*2);ctx.fill()}}}
+if(showDeps){ctx.setLineDash([3,5]);for(const e of dependencies){if(focus&&e.a.id!==focus&&e.b.id!==focus)continue;ctx.strokeStyle='#ffd483';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(e.a.x,e.a.y);ctx.quadraticCurveTo((e.a.x+e.b.x)/2,(e.a.y+e.b.y)/2-48,e.b.x,e.b.y);ctx.stroke()}ctx.setLineDash([])}for(const n of nodes){if(!n.n)continue;let pillar=n.type==='pillar',objective=n.type==='objective',complete=n.status==='completed',inprogress=n.status==='in progress',planned=n.status==='planned',rad=n.r;
+ctx.globalCompositeOperation='source-over'
+let span=pillar?56:objective?26:n.type==='ethos'?90:10
+ctx.globalAlpha=1
+plate.object(ctx,pillar||n.type==='ethos'?0:1,n.x,n.y-span*.33,span)
+ctx.globalAlpha=1;ctx.globalCompositeOperation='screen'
+if(pillar||n.type==='ethos'){if(n.flag){ctx.setLineDash([3,5]);atelierCircle(ctx,n.x,n.y-12,span,null,'#ffce8a',1);ctx.setLineDash([])}glow(n.x,n.y,span,n.c,.22);continue}
+glow(n.x,n.y,pillar?47:objective?26:inprogress?22:complete?15:8,n.c,pillar?.66:objective?.37:inprogress?.85:complete?.6:.12);ctx.beginPath();ctx.arc(n.x,n.y,rad,0,Math.PI*2);ctx.fillStyle=complete||pillar||n.type==='ethos'?n.c:inprogress?studioAlpha(n.c,.7):'#071425';ctx.fill();ctx.strokeStyle=planned?'#d5e0f0':n.c;ctx.lineWidth=planned?1.7:1;ctx.stroke();if(n.type==='objective'){let ac=attentionInfo(n.n);ctx.strokeStyle=ac[3];ctx.lineWidth=2;ctx.beginPath();ctx.arc(n.x,n.y,rad+3,0,Math.PI*2);ctx.stroke()}if(n.flag){ctx.setLineDash([2,4]);ctx.strokeStyle='#ffcc86';ctx.lineWidth=2;ctx.beginPath();ctx.arc(n.x,n.y,rad+8,0,Math.PI*2);ctx.stroke();ctx.setLineDash([])}if(complete){ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(n.x,n.y,1.3,0,Math.PI*2);ctx.fill()}if(n.id===focus){ctx.strokeStyle='#fff';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(n.x,n.y,rad+7,0,Math.PI*2);ctx.stroke()}}ctx.globalCompositeOperation='source-over';for(const n of nodes)label(n);ctx.setTransform(1,0,0,1,0,0)}
+function animate(t){if(dead||!world.isConnected)return;if(!paused&&!document.hidden&&t-last>33){paint(t);last=t}raf=requestAnimationFrame(animate)}function reset(){route=null;links.value='';endpoints.replaceChildren();transform={x:0,y:0,k:1};focus=null;paint(performance.now())}function zoom(k){let old=transform.k;transform.k=studioClamp(old*k,.8,6);transform.x=550-(550-transform.x)*transform.k/old;transform.y=324-(324-transform.y)*transform.k/old;paint(performance.now())}function openNode(n){if(route&&n!==route.a&&n!==route.b)reset();focus=n.id;paint(performance.now());studioOpen(shell,()=>{if(n.id==='other'){if(snap.ethos)choose(snap.ethos.id);return}if(n.type==='pillar')artDetails(n.id,'nexus');else if(n.type==='objective')openRefocus(n.id);else if(actionable(n.n))openAction(n.id,[...snap.r.actual,...snap.r.progress,...snap.r.pending].find(e=>e.id===n.id)?.week||weekKey);else if(n.n)choose(n.id)})}canvas.onpointerdown=e=>{if(e.button!==0)return;drag={x:e.clientX,y:e.clientY,ox:transform.x,oy:transform.y,moved:false};canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>5)drag.moved=true;if(drag.moved){let r=canvas.getBoundingClientRect(),f=Math.min(r.width/1100,r.height/650);transform.x=drag.ox+dx/f;transform.y=drag.oy+dy/f;paint(performance.now())}};canvas.onpointerup=e=>{if(!drag)return;let moved=drag.moved;drag=null;if(moved)return;let r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,near=points.map(p=>({...p,d:Math.hypot(p.x-x,p.y-y)})).sort((a,b)=>a.d-b.d)[0];if(near&&near.d<(route?110*transform.k:22)){if(route&&near.n!==route.a&&near.n!==route.b)reset();openNode(near.n)}};canvas.onpointercancel=()=>drag=null;canvas.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12)};let motion=btn(paused?'Animate':'Pause',()=>{paused=!paused;motion.textContent=paused?'Animate':'Pause';paint(performance.now())}),deps=btn('Dependencies on',()=>{if(route)reset();showDeps=!showDeps;deps.textContent='Dependencies '+(showDeps?'on':'off');paint(performance.now())});tools.append(btn('−',()=>zoom(1/1.2)),btn('+',()=>zoom(1.2)),motion,deps,btn('Reset',reset));let chooser=el('select');chooser.setAttribute('aria-label','Explore any network node');chooser.append(new Option('Explore an objective or action…',''));for(const n of nodes.filter(n=>n.id!=='other'&&n.type!=='ethos'))chooser.append(new Option(n.n.title,n.id));chooser.onchange=()=>{let n=byId.get(chooser.value);if(n)openNode(n);chooser.value=''};tools.append(chooser);
+const links=el('select'), paths=[...dependencies,...edges]
+links.setAttribute('aria-label','Trace a relationship')
+links.append(new Option('Trace a relationship…',''))
+paths.forEach((e,i)=>links.append(new Option((i<dependencies.length?'Prerequisite → dependent · ':'Parent · ')+e.a.n?.title+' → '+e.b.n.title,i)))
+const endpoints=el('div')
+links.onchange=()=>{
+ endpoints.replaceChildren()
+ if(!links.value){reset();return}
+ route=paths[Number(links.value)]
+ let {a,b}=route
+ showDeps=true;deps.textContent='Dependencies on'
+ focus=b.id
+ let k=1
+ transform={k,x:0,y:0}
+ endpoints.append(btn(dependencies.includes(route)?'Prerequisite':'Parent',()=>openNode(a)),btn(dependencies.includes(route)?'Dependent':'Child',()=>openNode(b)))
+ paint(performance.now())
+}
+tools.append(links,endpoints);world.append(el('span',`${nodes.length} nodes · ${dependencies.length} dependencies`,'studio-engine'));let resize=new ResizeObserver(()=>paint(performance.now()));resize.observe(world);stopStudio=()=>{dead=true;cancelAnimationFrame(raf);resize.disconnect()};paint(performance.now());raf=requestAnimationFrame(animate);stage.append(el('p','Tap a node to explore. Drag to pan; +/− zoom. Hollow nodes = available; pale outline = planned; objective rings show attention; moving pulses = in progress; solid luminous nodes = completed; amber dashed halos = review signals. Dashed gold links = explicit dependencies. The network shows recorded activities, not personal worth.','hint'))}
 
 // V6.3: three locally rendered, data-driven installations. No schema changes.
 function artLoop(stage,kind,draw,options={}){
@@ -341,6 +441,7 @@ function artLoop(stage,kind,draw,options={}){
  const cam={yaw:options.yaw??.38,pitch:options.pitch??.57,zoom:1};let drag=null,dead=false,raf=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,last=0,clock=0,dirty=true,points=[],size=[0,0],reset=()=>{},selected=null;const interactiveView=options.enableDrag!==false;
  const status=el('span','Interactive Canvas · local rendering','studio-engine');world.append(status);
  const pause=btn(paused?'Play':'Pause',()=>{paused=!paused;pause.textContent=paused?'Play':'Pause';dirty=true});
+ if(kind==='geode'){paused=true;pause.hidden=true}
  tools.append(pause,btn('−',()=>{cam.zoom=studioClamp(cam.zoom/1.15,.65,2.3);dirty=true}),btn('+',()=>{cam.zoom=studioClamp(cam.zoom*1.15,.65,2.3);dirty=true}),btn('Reset',()=>{cam.yaw=options.yaw??.38;cam.pitch=options.pitch??.57;cam.zoom=1;clock=0;reset();dirty=true}));
  let description=el('p',options.help,'hint');stage.append(description);
  function tick(t){if(dead||!world.isConnected)return;if(!dirty&&t-last<33){raf=requestAnimationFrame(tick);return}let dt=last?Math.min(.05,(t-last)/1000):0;last=t;if(!document.hidden&&(!paused||dirty)){if(!paused)clock+=dt;let W=world.clientWidth,H=world.clientHeight,dpr=Math.min(devicePixelRatio||1,1.5);if(W&&H){let nw=Math.round(W*dpr),nh=Math.round(H*dpr);if(canvas.width!==nw||canvas.height!==nh){canvas.width=nw;canvas.height=nh;size=[W,H];reset()}ctx.setTransform(dpr,0,0,dpr,0,0);points=[];draw({ctx,W,H,cam,t:clock,dt:paused?0:dt,snap,points,selected});dirty=false}}raf=requestAnimationFrame(tick)}
@@ -359,7 +460,6 @@ function renderEquilibrium(stage){let rng=artRandom(6373),particles=[],W0=0,H0=0
  // Each stream has the same baseline presence; recorded states alter its local flow, not its worth.
  let trails=Array.from({length:n},()=>[]);for(let p of particles){let q=anchors[p.k],a=q.a,dx=p.x-q.x,dy=p.y-q.y,r=Math.max(12,Math.hypot(dx,dy)),angle=Math.atan2(dy,dx),flow=.85+Math.min(2,a.m.progress*.25),twist=(a.m.done-a.m.original)*.07,oldX=p.x,oldY=p.y;let target=64+25*Math.sin(angle*3+p.phase+t*.3)+Math.min(34,a.m.pending*4);if(dt){let f=(target-r)*.22,sw=(42+22*Math.sin(r*.03+t*.7+p.phase))*flow,cx=0,cy=0;for(let q2 of anchors){if(q2===q)continue;let ax=p.x-q2.x,ay=p.y-q2.y,dist=Math.max(28,Math.hypot(ax,ay)),coupling=2800/(dist*dist);cx-=ay/dist*coupling;cy+=ax/dist*coupling}p.vx=(p.vx+(dx/r*f-dy/r*sw+12*Math.sin(p.y*.017+t+twist)+cx)*dt)*.985;p.vy=(p.vy+(dy/r*f+dx/r*sw+12*Math.cos(p.x*.015-t)+cy)*dt)*.985;p.x+=p.vx*dt;p.y+=p.vy*dt;if(Math.hypot(p.x-q.x,p.y-q.y)>Math.max(W,H)*.65){p.x=q.x+Math.cos(p.phase)*30;p.y=q.y+Math.sin(p.phase)*30;p.vx=p.vy=0}}trails[p.k].push([p.x,p.y,oldX,oldY])}
  for(let i=0;i<n;i++){ctx.strokeStyle=studioAlpha(areas[i].color,.45);ctx.lineWidth=1.05;ctx.beginPath();for(let [x,y,ox,oy] of trails[i]){ctx.moveTo(x,y);ctx.lineTo(x+(ox-x)*9+.6,y+(oy-y)*9+.6)}ctx.stroke();ctx.fillStyle=studioAlpha(areas[i].color,.38);for(let j=0;j<trails[i].length;j+=7){let [x,y]=trails[i][j];ctx.fillRect(x,y,1.4,1.4)}}ctx.globalCompositeOperation='source-over';for(let {x,y,a} of anchors){artSphere(ctx,x,y,11,a.color,false);if(a.flags.length){ctx.strokeStyle='#ffce86';ctx.setLineDash([4,5]);ctx.beginPath();ctx.arc(x,y,29,0,6.283);ctx.stroke();ctx.setLineDash([])}artMark(ctx,x,y,a,points,25)}artHalo(ctx,W*.5,H*.51,85,'#f9e2b5',.17);artSphere(ctx,W*.5,H*.51,14,'#e9d5b4');}, {help:'Drag to rotate the stream arrangement · motion reflects work underway, circulation radius reflects planned activities, and differences between completed and original intentions affect flow. Equal baseline presence is not an activity quota.'});}
-function renderEquinox(stage){artLoop(stage,'equinox',({ctx,W,H,cam,t,snap,points})=>{artDark(ctx,W,H,'#25313b','#05080d');let proj=artOrbit({...cam,yaw:cam.yaw+t*.09},W,H,.39),areas=snap.areas,n=areas.length;if(!n)return;const top=proj(0,.97,0),joint=proj(0,.49,0),base=proj(0,-.98,0);let platform=ctx.createRadialGradient(base.x,base.y,0,base.x,base.y,Math.min(W,H)*.39);platform.addColorStop(0,'#a6b6c229');platform.addColorStop(1,'#00000000');ctx.fillStyle=platform;ctx.fillRect(0,0,W,H);ctx.strokeStyle='#c5d5e05a';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(top.x,top.y-90);ctx.lineTo(top.x,top.y);ctx.lineTo(joint.x,joint.y);ctx.stroke();let items=[];for(let i=0;i<n;i++){let a=areas[i],phi=i/n*Math.PI*2,delta=studioClamp(a.m.done-a.m.original,-8,8),tilt=delta*.038,rad=.92,arm=proj(Math.cos(phi)*rad,.45+tilt,Math.sin(phi)*rad),lower=proj(Math.cos(phi)*rad,-.18+tilt+Math.sin(t*(.55+Math.min(1,a.m.progress*.12))+i)*.048,Math.sin(phi)*rad);items.push({a,arm,lower,phi})}items.sort((a,b)=>a.lower.z-b.lower.z);for(let {a,arm,lower} of items){ctx.lineWidth=2;let g=ctx.createLinearGradient(joint.x,joint.y,arm.x,arm.y);g.addColorStop(0,'#77818c');g.addColorStop(.4,'#f6dfae');g.addColorStop(1,a.color);ctx.strokeStyle=g;ctx.beginPath();ctx.moveTo(joint.x,joint.y);ctx.quadraticCurveTo((joint.x+arm.x)/2,(joint.y+arm.y)/2-9,arm.x,arm.y);ctx.stroke();ctx.strokeStyle='#dce6ef99';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(arm.x,arm.y);ctx.lineTo(lower.x,lower.y);ctx.stroke();let r=Math.min(W,H)*.085*lower.k*cam.zoom;artSphere(ctx,lower.x,lower.y,r,a.color);let count=Math.min(10,a.m.total),start=-Math.PI/2;for(let j=0;j<count;j++){let state=j<a.m.done?1:j<a.m.done+a.m.progress?.65:.25;ctx.strokeStyle=studioAlpha(a.color,state);ctx.lineWidth=2.3;ctx.beginPath();ctx.arc(lower.x,lower.y,r*1.16,start+j*6.283/Math.max(count,1),start+(j+.72)*6.283/Math.max(count,1));ctx.stroke()}if(a.flags.length){ctx.strokeStyle='#ffd7a2';ctx.lineWidth=1.3;ctx.setLineDash([3,5]);ctx.beginPath();ctx.arc(lower.x,lower.y,r*1.3,0,6.283);ctx.stroke();ctx.setLineDash([])}artMark(ctx,lower.x,lower.y,a,points,r)}artSphere(ctx,joint.x,joint.y,13,'#e9d3a2');artSphere(ctx,top.x,top.y,9,'#e9d3a2');},{pitch:.39,help:'Drag to orbit the sculpture · suspend equal-sized life-area forms from the ethos. Differences between completions and original intentions tilt the arms; rings indicate activity states. Tilt is an invitation to reflect, not a balance score.'});}
 function renderTerra(stage){let mesh=null,signature='',rng=artRandom(501),stars=Array.from({length:430},()=>[rng(),rng(),rng()]);artLoop(stage,'terra',({ctx,W,H,cam,t,snap,points})=>{const areas=snap.areas,n=areas.length;artDark(ctx,W,H,'#10213c','#02060e');for(let [x,y,r] of stars){ctx.fillStyle='rgba(210,234,255,'+(r*.32)+')';ctx.fillRect(x*W,y*H*.66,r*1.5+.2,r*1.5+.2)}if(!n)return;const sites=areas.map((a,i)=>{let p=i/n*Math.PI*2-Math.PI/2;return {a,x:Math.cos(p)*.76,z:Math.sin(p)*.76}});let sig=areas.map(a=>[a.n.id,a.objectives.length,a.m.pending,a.m.done,a.m.progress,a.flags.length].join(':')).join('|');if(!mesh||signature!==sig){signature=sig;const N=57,grid=[];for(let j=0;j<N;j++){let row=[];for(let i=0;i<N;i++){let x=(i/(N-1)-.5)*3.3,z=(j/(N-1)-.5)*3.3,d=Math.hypot(x,z);let terrain=.09*Math.sin(x*10+Math.sin(z*4))*Math.cos(z*10)+.05*Math.sin(x*23+z*17),best=1e9,site=sites[0];for(let s of sites){let dd=(x-s.x)**2+(z-s.z)**2;if(dd<best){best=dd;site=s}let height=.32+Math.min(.27,s.a.objectives.length*.025)+Math.min(.22,s.a.m.total*.026);terrain+=height*Math.exp(-dd*5.2)}let fade=studioClamp((1.62-d)*3.8,0,1);row.push({x,z,y:Math.max(-.12,(terrain-.11)*fade-.14),c:site.a.color,edge:fade,review:site.a.flags.length>0&&best<.07})}grid.push(row)}mesh={N,grid}}
  const proj=artOrbit({...cam,yaw:cam.yaw+t*.035},W,H,.38),{N,grid}=mesh,trans=grid.map(row=>row.map(p=>({...proj(p.x,p.y,p.z),p}))),faces=[];for(let j=0;j<N-1;j++)for(let i=0;i<N-1;i++){let q=[trans[j][i],trans[j][i+1],trans[j+1][i+1],trans[j+1][i]],p=q[0].p;if(p.edge<.02&&q.every(x=>x.p.edge<.02))continue;let light=studioClamp(.62+(q[0].p.y-q[1].p.y)*5+(q[3].p.y-q[0].p.y)*3,.24,1);faces.push({q,p,depth:q.reduce((a,b)=>a+b.z,0)/4,light})}faces.sort((a,b)=>a.depth-b.depth);ctx.lineJoin='round';for(let {q,p,light} of faces){let rgb=studioRGB(p.c),height=studioClamp((p.y+.16)*1.4,0,1),f=.17+height*.43;ctx.fillStyle=`rgb(${rgb.map(c=>Math.round(8+c*255*f*light)).join(',')})`;ctx.beginPath();ctx.moveTo(q[0].x,q[0].y);for(let k=1;k<4;k++)ctx.lineTo(q[k].x,q[k].y);ctx.closePath();ctx.fill();ctx.strokeStyle=studioAlpha(p.review?'#ffd79e':p.c,.11+height*.17);ctx.lineWidth=.48;ctx.stroke();if(Math.floor((p.y+.15)*20)!==Math.floor((q[1].p.y+.15)*20)||Math.floor((p.y+.15)*20)!==Math.floor((q[3].p.y+.15)*20)){ctx.strokeStyle=studioAlpha(p.c,.28+height*.25);ctx.lineWidth=.65;ctx.stroke()}}
  let center=proj(0,.53,0);artHalo(ctx,center.x,center.y,65,'#f6e3b5',.18);artSphere(ctx,center.x,center.y,8,'#f6e3b5');let marks=sites.map(s=>{let i=Math.round((s.x/3.3+.5)*(N-1)),j=Math.round((s.z/3.3+.5)*(N-1)),p=grid[j][i],pos=proj(s.x,p.y+.025,s.z);return {...s,pos}}).sort((a,b)=>a.pos.z-b.pos.z);for(let {a,pos} of marks){let endY=pos.y-30;ctx.strokeStyle=studioAlpha(a.color,.85);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pos.x,pos.y);ctx.lineTo(pos.x,endY);ctx.stroke();artHalo(ctx,pos.x,pos.y,35,a.color,.6);artSphere(ctx,pos.x,endY,6,a.color,false);if(a.flags.length){ctx.strokeStyle='#ffdba2';ctx.setLineDash([2,4]);ctx.beginPath();ctx.ellipse(pos.x,pos.y,24,10,0,0,6.283);ctx.stroke();ctx.setLineDash([])}artMark(ctx,pos.x,endY,a,points,10)}},{yaw:.56,pitch:.65,help:'Drag to fly around the terrain · zoom with +/−. Terrain relief depicts objective and recorded activity counts, not wellbeing or importance. Review signals are marked with amber contours and beacons; select a life area to investigate.'});}
@@ -453,20 +553,8 @@ function renderClockmaker(stage){const sprites=new Map();function sprite(teeth,m
  atelierCircle(ctx,0,0,.145,'#151b20','#e7c992',.01);atelierCircle(ctx,0,0,.121,null,'#94784c',.003);for(let i=0;i<12;i++){let p=i*atelierTAU/12;ctx.beginPath();ctx.moveTo(Math.cos(p)*.102,Math.sin(p)*.102);ctx.lineTo(Math.cos(p)*.116,Math.sin(p)*.116);ctx.strokeStyle='#d9c298';ctx.lineWidth=.004;ctx.stroke()}ctx.save();ctx.rotate(t*.12);ctx.strokeStyle='#f0dca6';ctx.lineWidth=.006;ctx.beginPath();ctx.moveTo(0,.018);ctx.lineTo(0,-.092);ctx.stroke();ctx.restore();atelierCircle(ctx,0,0,.021,'#bd4562','#f4cbaa',.005);ctx.restore();
  for(const g of areaPositions){let [x,y]=screen(g.x,g.y),[lx,ly]=screen(g.x*1.87,g.y*1.58);let maxW=Math.min(155,W*.27);if(W/H>1.5&&cam.zoom<=1.05){if(Math.abs(g.x)<.08){lx=cx+S*.83;ly=H*.16}else{lx=cx+Math.sign(g.x)*S*1.40;ly=cy+(y-cy)*1.13}}lx=studioClamp(lx,maxW*.5+3,W-maxW*.5-3);ly=studioClamp(ly,96,H-92);ctx.strokeStyle='#e5c69a55';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(x+(lx-x)*.50,y+(ly-y)*.50);ctx.lineTo(lx+(x<lx?-1:1)*maxW*.40,ly+7);ctx.stroke();atelierLabel(ctx,g.a,lx,ly,maxW);points.push({id:g.a.n.id,x,y,r:Math.max(23,g.r*S*.88)});points.push({id:g.a.n.id,x:lx,y:ly,r:20})}
  },{yaw:.12,pitch:.35,help:'A mechanical movement with equal life-area assemblies. Objective wheels show attention; motion indicates recorded work underway, illuminated studs mark completions (up to twelve per area), and fine dashed bridges indicate explicit dependencies between represented assemblies. This is artistic clockwork, not a physical simulation or a productivity score. Tap an assembly or its legend to explore; drag to tilt and zoom to inspect.'});}
-function renderAbyss(stage){let rnd=artRandom(72810),dust=Array.from({length:490},()=>[rnd(),rnd(),rnd(),rnd()]);artLoop(stage,'abyss',({ctx,W,H,cam,t,snap,points})=>{artDark(ctx,W,H,'#0b3349','#010511');const n=snap.areas.length;if(!n)return;const turn=cam.yaw*.45,base=Math.min(W,H),s=base*.11*cam.zoom;for(let i=0;i<6;i++){let x=W*(i/5),dx=Math.sin(i*1.1+t*.12)*W*.045;ctx.save();ctx.translate(x,0);ctx.transform(1,0,(dx+W*.055)/(H*.70),1,0,0);let shafts=ctx.createLinearGradient(-W*.10,0,W*.10,0);shafts.addColorStop(0,'#69d3e000');shafts.addColorStop(.5,'#69d3e012');shafts.addColorStop(1,'#69d3e000');ctx.fillStyle=shafts;ctx.fillRect(-W*.10,0,W*.20,H*.70);ctx.restore()}
- for(let [u,v,r,p] of dust){let x=((u+Math.sin(p*9+t*.13)*.013+1)%1)*W,y=((v-t*(.003+r*.007)+1)%1+1)%1*H;ctx.fillStyle=`rgba(161,227,246,${(.06+r*.34)*(.6+.4*Math.sin(p*16+t*.7)**2)})`;ctx.fillRect(x,y,.5+r*1.8,.5+r*1.8)}
- let creatures=snap.areas.map((a,i)=>{let p=i/n*atelierTAU+turn,x=W*.5+Math.cos(p)*W*.30,y=H*.44+Math.sin(p)*H*.13+Math.sin(t*.42+i*2)*7,z=Math.sin(p),r=s*(.87+z*.11);return {a,x,y,r,z,i}}).sort((a,b)=>a.z-b.z);
- for(const {a,x,y,r,i} of creatures){let col=a.color,beat=.74+Math.min(1.2,a.m.progress*.16),pulse=1+.07*Math.sin(t*beat+i*1.8),rx=r*pulse,ry=r*.69/pulse;artHalo(ctx,x,y,r*2.3,col,.20);ctx.save();ctx.translate(x,y);ctx.globalCompositeOperation='screen';
- // Long, tapering translucent tentacles, with drifting luminous beads.
- let tentacles=13+Math.min(8,a.objectives.length);for(let k=0;k<tentacles;k++){let f=k/(tentacles-1),xx=(f-.5)*rx*1.48,len=r*(1.25+.76*Math.sin(k*2.71+i)**2),phase=k*.81+i,curve=(u)=>xx+Math.sin(u*5.9-t*.55+phase)*r*.24*u+Math.sin(u*12.8+t*.27+phase)*r*.068*u;ctx.beginPath();for(let j=0;j<=23;j++){let u=j/23,px=curve(u),py=ry*.16+u*len;j?ctx.lineTo(px,py):ctx.moveTo(px,py)}let g=ctx.createLinearGradient(0,0,0,len);g.addColorStop(0,studioAlpha(col,.75));g.addColorStop(.55,studioAlpha(col,.28));g.addColorStop(1,studioAlpha(col,.02));ctx.strokeStyle=g;ctx.lineWidth=k%3===0?1.55:.68;ctx.stroke();if(k<a.m.progress){let u=(t*.18+k*.27)%1;atelierCircle(ctx,curve(u),ry*.16+u*len,1.6,'#eeffff')}}
- // A refractive bell with layered tissue, luminous veins and scalloped edge.
- let body=ctx.createRadialGradient(-rx*.18,-ry*.45,0,0,0,rx*1.16);body.addColorStop(0,'#effdffb5');body.addColorStop(.26,studioAlpha(col,.51));body.addColorStop(.71,studioAlpha(col,.15));body.addColorStop(1,studioAlpha(col,.04));ctx.beginPath();ctx.moveTo(-rx,0);ctx.bezierCurveTo(-rx,-ry*1.34,rx,-ry*1.34,rx,0);for(let k=0;k<12;k++){let xx=rx-(k+1)*rx/6;ctx.quadraticCurveTo(xx+rx/12,ry*(.20+.035*Math.sin(k*2+t)),xx,ry*.08)}ctx.closePath();ctx.fillStyle=body;ctx.fill();ctx.strokeStyle=studioAlpha(col,.83);ctx.lineWidth=1.2;ctx.stroke();for(let j=0;j<13;j++){let p=j/12,xx=(p-.5)*rx*1.85;ctx.beginPath();ctx.moveTo(0,-ry*.92);ctx.bezierCurveTo(xx*.53,-ry*.74,xx,-ry*.35,xx,ry*.05);ctx.strokeStyle=studioAlpha(col,.20+j%2*.14);ctx.lineWidth=.65;ctx.stroke()}
- for(let j=0;j<6;j++){ctx.beginPath();ctx.ellipse(0,-ry*.13,rx*(.20+j*.11),ry*(.12+j*.05),0,Math.PI*.06,Math.PI*.94);ctx.strokeStyle=studioAlpha(col,.11+j*.025);ctx.lineWidth=.75;ctx.stroke()}
- for(let j=0;j<Math.min(12,a.m.done);j++){let p=j*2.399,xx=Math.cos(p)*rx*.46,yy=-ry*.35+Math.sin(p)*ry*.25;artHalo(ctx,xx,yy,8,col,.6);atelierCircle(ctx,xx,yy,1.9,'#fffaff')}
- for(let j=0;j<Math.min(12,a.m.pending);j++){let p=j*2.399;atelierCircle(ctx,Math.cos(p)*rx*.76,-ry*.20+Math.sin(p)*ry*.22,1.9,null,'#e8fcffb0',.8)}ctx.globalCompositeOperation='source-over';if(a.flags.length){ctx.setLineDash([3,5]);ctx.strokeStyle='#ffce8a';ctx.beginPath();ctx.ellipse(0,-ry*.12,rx*1.12,ry*1.12,0,0,atelierTAU);ctx.stroke();ctx.setLineDash([])}ctx.restore();let ly=studioClamp(y-r*1.10,75,H-100);atelierLabel(ctx,a,x,ly,Math.min(175,W*.26));points.push({id:a.n.id,x,y:y-ry*.35,r:Math.max(28,r)})}
- },{yaw:.2,pitch:.4,help:'A deep-ocean living installation. Equal baseline jellyfish represent life areas; bell pulses and travelling beads reflect work underway, luminous seeds mark completions, hollow seeds mark planned work (up to twelve of each). Tentacle detail follows objective count. Amber rings indicate review signals, not a wellbeing judgement. Exact totals and attention are in the legend. Drag horizontally to change the view, zoom to explore.'});}
 // V7.5: a small independent triangle-mesh studio, not SVG charts.
-const meshThemes={silk:{title:'Silk',bg:['#39313d','#100d1a'],ink:['#e8a8bb','#a5b8f0','#ffe1ab','#a9dfcc','#b4a5e2'],help:'Five equally important silk forms weave through a common space. Ribbon width responds to planned work; moving highlights respond to work underway and polishing responds to completed work. Select a form or the legend to explore the underlying record.'},geode:{title:'Geode',bg:['#152a37','#03080f'],ink:['#78e3e8','#b19dff','#ffb567','#74f5b4','#ff95c7'],help:'Each mineral formation is a life area. Crystal geometry is decorative; its glow and small inclusions reflect the selected period’s recorded activity, not the value of the life area. Select a formation or its legend.'},ferrofluid:{title:'Ferrofluid',bg:['#393735','#0c0c10'],ink:['#ffac72','#78cfea','#d2b4fc','#b4dba3','#e9c9a9'],help:'Five liquid-metal forms move independently, each with equal baseline presence. The sculptures are decorative; small inclusions represent the recorded activity states. Choose a sculpture or its legend to inspect the actual counts.'}};
+const meshThemes={silk:{title:'Silk',bg:['#39313d','#100d1a'],ink:['#e8a8bb','#a5b8f0','#ffe1ab','#a9dfcc','#b4a5e2'],help:'Five equally important silk forms weave through a common space. Ribbon width responds to planned work; moving highlights respond to work underway and polishing responds to completed work. Select a form or the legend to explore the underlying record.'},geode:{title:'Geode',bg:['#152a37','#03080f'],ink:['#78e3e8','#b19dff','#ffb567','#74f5b4','#ff95c7'],help:'Completions grow crystal points. Select the rock or its legend for all records.'},ferrofluid:{title:'Ferrofluid',bg:['#393735','#0c0c10'],ink:['#ffac72','#78cfea','#d2b4fc','#b4dba3','#e9c9a9'],help:'Five liquid-metal forms move independently, each with equal baseline presence. The sculptures are decorative; small inclusions represent the recorded activity states. Choose a sculpture or its legend to inspect the actual counts.'}};
 const meshV=(x=0,y=0,z=0)=>[x,y,z],meshAdd=(a,b)=>a.map((v,i)=>v+b[i]),meshSub=(a,b)=>a.map((v,i)=>v-b[i]),meshMul=(a,s)=>a.map(v=>v*s),meshDot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),meshCross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],meshUnit=a=>meshMul(a,1/(Math.hypot(...a)||1)),meshMix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
 function meshSurface(fn,U,V,ink,id,metal=.7,glow=0){let grid=[],faces=[];for(let j=0;j<=V;j++){let row=[];for(let i=0;i<=U;i++)row.push(fn(i/U,j/V));grid.push(row)}let normals=grid.map((row,j)=>row.map((p,i)=>meshUnit(meshCross(meshSub(grid[j][Math.min(U,i+1)],grid[j][Math.max(0,i-1)]),meshSub(grid[Math.min(V,j+1)][i],grid[Math.max(0,j-1)][i])))));for(let j=0;j<V;j++)for(let i=0;i<U;i++)for(let tri of [[[j,i],[j,i+1],[j+1,i+1]],[[j,i],[j+1,i+1],[j+1,i]]])faces.push({p:tri.map(([y,x])=>grid[y][x]),n:tri.map(([y,x])=>normals[y][x]),ink,id,metal,glow});return faces}
 function meshFlat(out,p,ink,id,metal=.65,glow=0){let n=meshUnit(meshCross(meshSub(p[1],p[0]),meshSub(p[2],p[0])));out.push({p,n:[n,n,n],ink,id,metal,glow})}
@@ -551,7 +639,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 // Update management is separate from the data store.
 
-const graphicalGuides={"gravity": ["The ethos is the centre; each planet is an equally important pillar. Dashed links represent original intentions; luminous links represent completed actions, and moving particles include work underway. Planet glow responds to completions. Amber rings or review labels flag an objective worth reviewing.", "Compare intention with achievement, not planetary brightness between pillars. The exact counts are shown beneath each pillar."], "nexus": ["The centre is the ethos; branches connect pillars, objectives and actions. Hollow nodes are available, pale outlines planned, moving pulses underway, solid luminous nodes completed. Objective rings show attention; amber dashed halos mark review signals. Gold dashed links are explicit dependencies.", "Use this view to trace why an action exists, its parent objective and its dependencies. Choose any node or use the selector."], "equilibrium": ["Each coloured particle stream belongs to one pillar. More work underway increases flow; more planned actions expand its circulation radius. Completed minus original intentions affects flow and the dashed orbit. Amber rings flag reviews.", "The fluid motion is a metaphor, not a count or a judgement. Compare the legend before interpreting differences."], "equinox": ["Each equally sized sphere is a pillar suspended from the central ethos. Arms tilt according to completed minus original intentions; the ring segments represent completed (solid), underway (medium) and planned (faint), up to ten. More underway work affects oscillation.", "A tilted arm is not a failure. It shows a difference from recorded intentions, not whether the life area deserves more attention."], "terra": ["The coloured regions are pillars. Height is a combined, capped response to the number of objectives and recorded activities. Amber contours and beacons mark review signals.", "High terrain means more recorded structure/activity, not higher importance or better wellbeing. Use the legend for the actual numbers."], "river": ["Equal main krathongs represent pillars. Smaller dashed outlines are original intentions; unlit offerings are planned; dimly lit offerings are underway; brighter lit offerings are completed (up to seven per state). Amber rings flag reviews.", "The river, gentle drift and temple are atmospheric. Look at the small offerings and their legend, rather than the water movement."], "clockmaker": ["Equal mechanical assemblies represent pillars; objective wheels reflect attention. Work underway influences the movement, completed work lights studs (up to twelve per area), and dashed bridges show explicit dependencies between represented assemblies.", "Decorative gears are not individual actions. A quiet assembly can be entirely intentional."], "abyss": ["Each jellyfish represents a pillar. Tentacle detail follows objective count. Pulses and travelling beads respond to work underway, luminous seeds mark completions and hollow seeds planned work (up to twelve per state). Amber rings flag reviews.", "The ocean and background particles are atmospheric; use the legend to read exact counts."], "metropolis": ["The central tower is the ethos. Equal landmarks are pillars; nearby buildings represent objectives (up to nine per area). Rooftop lights represent completed work (up to eight); glowing beacons represent underway work. Amber rings flag reviews.", "Traffic is decorative, not a count. A larger cluster means more objectives, not a more important life area."], "silk": ["Each coloured silk form represents a pillar. Ribbon width responds to planned work (capped at five); highlights respond to underway work and metallic polish to completions (each capped at five).", "The shape and folds are artistic, not a direct measure of balance. Read planned, underway, completed and attention in the legend."], "geode": ["Each crystal formation is a pillar. The crystal cluster geometry is decorative and fixed; its glow responds to underway and completed work. Small dark, luminous and brighter inclusions represent planned, underway and completed work (up to five per state).", "Crystal size and sparkle are not a score. Use the exact counts and attention in the legend."], "ferrofluid": ["Each liquid-metal form is a pillar with equal baseline presence. Small dark, luminous and brighter inclusions represent planned, underway and completed work (up to five per state). The main shape and motion are atmospheric.", "The sculptural motion is qualitative rather than a precise indicator of counts; consult the legend."], "glass": ["Each equal glass flower represents a pillar. Hollow rings on its pedestal represent planned work, pulsing amber beads underway work, solid coloured lights completed work (up to seven per state). Completed work adds a subtle halo. The central sculpture represents the ethos.", "Flower shape, colour and gentle movement are artistic identities, not scores. The legend shows exact counts, current attention and review signals. Select a flower or legend to inspect it."], "constellation": ["Each star-like area tile represents a pillar and the centre represents the ethos. Connections use attention colours; dashed connections mark review signals.", "The positions and star background are decorative. Read the attention label and activity counts on the tiles."], "aurora": ["Five luminous currents connect the ethos with the pillars. Ribbon intensity responds to attention status; three small beacons show whether planned, underway and completed work exists. A dashed amber arc marks review signals.", "Brightness is not a balance score, and beacons are presence indicators rather than counts. Read the annotated counts."], "bloom": ["Each branch represents a pillar growing from a shared base. Branch opacity responds to attention status; decorative foliage and flowers form the artwork.", "The tree is not a measure of personal growth. Use the annotations for attention and exact activity counts."], "prism": ["The central prism represents the ethos; the coloured light paths distinguish pillars. An amber chevron marks review signals.", "The beam widths and decorative geometry do not measure activity. The annotations are the quantitative part of this view."]};
+const graphicalGuides={"gravity": ["The ethos is the centre; each planet is an equally important pillar. Dashed links represent original intentions; luminous links represent completed actions, and moving particles include work underway. Planet glow responds to completions. Amber rings or review labels flag an objective worth reviewing.", "Compare intention with achievement, not planetary brightness between pillars. The exact counts are shown beneath each pillar."], "nexus": ["The centre is the ethos; branches connect pillars, objectives and actions. Hollow nodes are available, pale outlines planned, moving pulses underway, solid luminous nodes completed. Objective rings show attention; amber dashed halos mark review signals. Gold dashed links are explicit dependencies.", "Use this view to trace why an action exists, its parent objective and its dependencies. Choose a structure or trace one relationship and inspect either endpoint. Position and density do not measure value."], "equilibrium": ["Each coloured particle stream belongs to one pillar. More work underway increases flow; more planned actions expand its circulation radius. Completed minus original intentions affects flow and the dashed orbit. Amber rings flag reviews.", "The fluid motion is a metaphor, not a count or a judgement. Compare the legend before interpreting differences."], "equinox": ["Each equally sized pendant is a pillar suspended from the central ethos. Arms tilt according to completed minus original intentions; the ring segments represent completed (solid), underway (medium) and planned (faint), up to ten. More underway work affects oscillation.", "The numbers below each pendant compare original intentions and completions. A tilted arm is not a failure. It shows a difference from recorded intentions, not whether the life area deserves more attention."], "terra": ["The coloured regions are pillars. Height is a combined, capped response to the number of objectives and recorded activities. Amber contours and beacons mark review signals.", "High terrain means more recorded structure/activity, not higher importance or better wellbeing. Use the legend for the actual numbers."], "river": ["Equal main krathongs represent pillars. Smaller dashed outlines are original intentions; unlit offerings are planned; dimly lit offerings are underway; brighter lit offerings are completed (up to seven per state). Amber rings flag reviews.", "The river, gentle drift and temple are atmospheric. Look at the small offerings and their legend, rather than the water movement."], "clockmaker": ["Equal mechanical assemblies represent pillars; objective wheels reflect attention. Work underway influences the movement, completed work lights studs (up to twelve per area), and dashed bridges show explicit dependencies between represented assemblies.", "Decorative gears are not individual actions. A quiet assembly can be entirely intentional."], "abyss": ["Each jellyfish is a pillar. Open silver channels show planned actions. Turquoise light travels down filaments for work underway. Completed actions fill branching canals with gold. Up to twelve open or filled canals are drawn per state. Light intensity and reach continue to respond to larger totals.", "Objective count adds tentacle detail. Underway work changes the bell rhythm. Amber rings flag reviews. Drift, breathing and ocean light are ambient. Read exact counts in the legend and select a pillar for records. Counts describe activity only."], "metropolis": ["The central tower is the ethos. Equal landmarks are pillars; nearby buildings represent objectives (up to nine per area). Rooftop lights represent completed work (up to eight); glowing beacons represent underway work. Amber rings flag reviews.", "Traffic is decorative, not a count. A larger cluster means more objectives, not a more important life area."], "silk": ["Each coloured silk form represents a pillar. Ribbon width responds to planned work (capped at five); highlights respond to underway work and metallic polish to completions (each capped at five).", "The shape and folds are artistic, not a direct measure of balance. Read planned, underway, completed and attention in the legend."], "geode": ["Each site in the rock is a pillar. Only completions grow crystal points. Up to 64 completions per pillar grow one point each. Points overlap in depth. Above 64, the points represent groups as evenly as possible and the total shapes the width and height of the formation.", "Dark seams are planned actions. Luminous blue seams are underway work. Up to five seams appear per state. The legend gives exact totals. Select a site for every record. Crystal size and colour carry no judgement."], "ferrofluid": ["Each liquid-metal form is a pillar with equal baseline presence. Small dark, luminous and brighter inclusions represent planned, underway and completed work (up to five per state). The main shape and motion are atmospheric.", "The sculptural motion is qualitative rather than a precise indicator of counts; consult the legend."], "glass": ["Each equal glass flower represents a pillar. Hollow rings on its pedestal represent planned work, pulsing amber beads underway work, solid coloured lights completed work (up to seven per state). Completed work adds a subtle halo. The central sculpture represents the ethos.", "Flower shape, colour and gentle movement are artistic identities, not scores. The legend shows exact counts, current attention and review signals. Select a flower or legend to inspect it."], "constellation": ["Each star-like area tile represents a pillar and the centre represents the ethos. Connections use attention colours; dashed connections mark review signals.", "The positions and star background are decorative. Read the attention label and activity counts on the tiles."], "aurora": ["Five luminous currents connect the ethos with the pillars. Ribbon intensity responds to attention status; three small beacons show whether planned, underway and completed work exists. A dashed amber arc marks review signals.", "Brightness is not a balance score, and beacons are presence indicators rather than counts. Read the annotated counts."], "bloom": ["Each branch represents a pillar growing from a shared base. Branch opacity responds to attention status; decorative foliage and flowers form the artwork.", "The tree is not a measure of personal growth. Use the annotations for attention and exact activity counts."], "prism": ["The central prism represents the ethos; the coloured light paths distinguish pillars. An amber chevron marks review signals.", "The beam widths and decorative geometry do not measure activity. The annotations are the quantitative part of this view."]};
 
 function graphicalGuide(kind){let d=el('details',null,'art-interpretation');d.append(el('summary','How to read this visual'));let guide=graphicalGuides[kind];if(guide){d.append(el('p',guide[0]),el('p',guide[1]))}d.append(el('p','The chosen period controls recorded activity; attention is the current assessment. Review signals are prompts for reflection, not scores. Pillars retain equal standing. Whole-life actions are reported separately where applicable.','hint'));return d}
 const glassPalette=['#edba69','#83bfff','#c49eff','#ff8bb2','#7ed8b2'];
@@ -569,7 +657,7 @@ async function setupUpdates(){
   const sw=navigator.serviceWorker;
   const notice=$('updateNotice'), apply=$('applyUpdate'), later=$('laterUpdate'), check=$('checkUpdate'), feedback=$('updateCheckStatus');
   let reg, pending=null, mode='', applying=false, checking=false, manualRequested=false, controller=sw.controller, watched=new WeakSet(), activationTimer;
-  const release='v9.3';
+  const release='v9.5';
   function reportCheck(message){feedback.textContent=message}
   function show(next,worker=null){
     mode=next;pending=worker;reportCheck(next==='waiting'?'Update available.':'Update installed. Reload to use it.');
@@ -623,4 +711,443 @@ function atelier(stage,kind){
  stopStudio=()=>{life.abort();shell.remove()}
  import('./atelier/view.js').then(m=>{if(!life.signal.aborted)m.open(shell,data,kind,life.signal)})
  .catch(e=>shell.append(el('p',e.message)))
+}
+
+function loadPlate(kind,ready){
+ const img=new Image(), parts=[]
+ const extra=new Image()
+ const prepare=()=>{
+  if(kind==='geode'){ready();return}
+  if(!img.complete||kind!=='nexus'&&!extra.complete||!img.naturalWidth||kind!=='nexus'&&!extra.naturalWidth||parts.length)return
+  const s=Math.floor(img.width/2)
+  for(let i=0;i<(kind==="nexus"?2:5);i++){
+   const tile=document.createElement('canvas')
+   tile.width=tile.height=s
+   const c=tile.getContext('2d')
+   if(i<2)c.drawImage(img,-i*s,-s)
+   else{
+    const row=['abyss','geode','equinox'].indexOf(kind),u=extra.width/3
+    c.drawImage(extra,(i-2)*u+2,row*u+3,u-4,u-6,0,0,s,s)
+   }
+   const pixels=c.getImageData(0,0,s,s),d=pixels.data
+   // Remove the atlas matte in linear coverage steps, preserving translucent edges.
+   for(let j=0;j<d.length;j+=4){
+    let white=i<2&&kind==='equinox',base=white?255:0
+    const contrast=white?255-Math.min(d[j],d[j+1],d[j+2]):Math.max(d[j],d[j+1],d[j+2])
+    let alpha=Math.min(1,Math.max(0,(contrast-5)/(white?30:60)))
+    if(alpha)for(let k=j;k<j+3;k++)d[k]=base+(d[k]-base)/alpha
+    d[j+3]=j<s*4*4?0:255*alpha
+   }
+   c.putImageData(pixels,0,0)
+   parts.push(tile)
+  }
+  ready()
+ }
+ img.onload=extra.onload=prepare
+ if(kind!=='nexus'&&kind!=='geode')extra.src='bloom94/details.png'
+ img.src='bloom94/'+kind+'.png'
+ return {
+  parts,
+  back(c,w,h){
+   c.fillStyle='#081623';c.fillRect(0,0,w,h)
+   if(parts.length||kind==='geode'&&img.complete&&img.naturalWidth)c.drawImage(img,0,0,img.width,img.height/2-3,0,0,w,h)
+  },
+  object(c,i,x,y,r){
+   if(parts.length)c.drawImage(parts[i%parts.length],x-r,y-r,2*r,2*r)
+  }
+ }
+}
+function gallery(stage,kind){
+ const sea=kind==='abyss',stone=kind==='geode'
+ const plate=loadPlate(kind,()=>loop.invalidate())
+ const random=artRandom(612), snow=Array.from({length:280},()=>[random(),random(),random()])
+ const loop=artLoop(stage,kind,({ctx:c,W,H,cam,t,snap,points})=>{
+  plate.back(c,W,H)
+  const areas=snap.areas,n=areas.length,unit=Math.min(H,W*.64)
+  if(sea)for(const [x,y,z] of snow){
+   c.fillStyle='rgba(215,255,255,'+(.1+z*.38)+')'
+   c.fillRect((x+.01*Math.sin(t*.23+y*24))*W,((y+1-t*.007*z%1)%1)*H,z*2,z*2)
+  }
+  c.save()
+  c.translate(W/2,H/2)
+  c.scale(cam.zoom,cam.zoom)
+  c.translate(-W/2+cam.yaw*W*.22,-H/2+(cam.pitch-.57)*H*.54)
+  const hub=[W*.5,H*.163]
+  function wire(x,y,X,Y,width){
+   const g=c.createLinearGradient(x,y,X,Y)
+   ;['#3e2314','#ffdf90','#8b531b','#fff1bd','#583315'].forEach((v,i)=>g.addColorStop(i/4,v))
+   c.strokeStyle=g;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()
+  }
+  if(!sea&&!stone&&n)wire(hub[0],-H,...hub,4)
+  const objects=areas.map((a,i)=>{
+   let f=(i+.5)/n,x=W*(.04+.92*f),r=Math.min(unit*.214,W*.63/n),y
+   const m=a.m,tilt=studioClamp(m.done-m.original,-8,8)*.038
+   if(sea){
+    x+=Math.sin(t*.19+i)*r*.08
+    y=H*(.54+.10*Math.sin(i*2.5+.5)) + Math.sin(t*.42+i*2)*7
+    r*=1.25
+   }else if(stone){
+    y=H*(.49+.10*Math.cos(i*2.2))
+    r*=1.18
+   }else{
+    r*=.69
+    let arm=H*.21-unit*tilt*.39
+    y=arm+unit*(.29+.048*Math.sin(t*(.55+Math.min(1,m.progress*.12))+i))
+    wire(...hub,x,arm,3)
+    wire(x,arm,x,y-r*.9,1)
+    atelierCircle(c,x,arm,4,'#54331a','#ffde99',1)
+   }
+   return {x,y,r,a,i,m}
+  }).sort((a,b)=>a.y-b.y)
+  for(const {x,y,r,a,i,m} of objects){
+   c.save();c.translate(x,y)
+   let col=a.color
+   if(sea){
+    const beat=.74+Math.min(1.2,m.progress*.16),pulse=1+.055*Math.sin(t*beat+i*1.8)
+    c.scale(pulse,1/pulse)
+    c.rotate(.17*Math.sin(i*3+t*.22))
+    artHalo(c,0,-r*.36,r*1.45,col,.15)
+    plate.object(c,i,0,0,r)
+    const count=13+Math.min(8,a.objectives.length)
+    for(let k=0;k<count;k++){
+     const curve=u=>[(k/(count-1)-.5)*r*1.12+r*u*(.19*Math.sin(6*u-t*.55+k)+.06*Math.sin(14*u+t+k)),r*(-.29+u*(1.3+.55*Math.sin(k*2+i)**2))]
+     c.beginPath()
+     for(let j=0;j<=40;j++)c.lineTo(...curve(j/40))
+     c.strokeStyle=studioAlpha(col,.34);c.lineWidth=.8;c.stroke()
+     if(k<m.progress)atelierCircle(c,...curve((t*.18+k*.27)%1),2,'white')
+    }
+    if(a.flags.length){
+     c.setLineDash([3,5]);c.strokeStyle='#ffce8a';c.beginPath();c.ellipse(0,-r*.38,r*.81,r*.58,0,0,Math.PI*2);c.stroke();c.setLineDash([])
+    }
+   }else if(stone){
+    c.shadowBlur=18;c.shadowColor='#01050d';c.shadowOffsetY=r*.08
+    c.scale(i%3===0?-1:1,1)
+    plate.object(c,i,0,0,r)
+    c.shadowBlur=c.shadowOffsetY=0
+    c.globalCompositeOperation='screen'
+    const glow=.03+.10*Math.min(1,m.done/5)+.045*Math.min(1,m.progress/5)
+    artHalo(c,r*.28*Math.sin(t*.27+i),0,r,col,glow*3)
+    c.globalCompositeOperation='source-over'
+   }else{
+    plate.object(c,i,0,0,r)
+    for(let j=0;j<Math.min(10,m.total);j++){
+     let step=2*Math.PI/Math.min(10,m.total),start=j*step-Math.PI/2
+     c.beginPath();c.arc(0,0,r*1.04,start,start+.72*step)
+     c.strokeStyle='#382311';c.lineWidth=5;c.stroke()
+     c.strokeStyle=studioAlpha(col,j<m.done?1:j<m.done+m.progress?.65:.25);c.lineWidth=3;c.stroke()
+    }
+    if(a.flags.length){c.setLineDash([3,5]);atelierCircle(c,0,0,r*1.13,null,'#a55b13',1);c.setLineDash([])}
+   }
+   if(stone||sea){
+    let j=0
+    for(const state of ['pending','progress','done']){
+     if(sea&&state==='progress')continue
+     for(let k=0;k<Math.min(sea?12:5,m[state]);k++,j++){
+      const q=j*2.399963,d=r*Math.sqrt((j+1)/(sea?24:15))*(sea?.51:.68)
+      const u=Math.cos(q)*d,v=Math.sin(q)*d*(sea?.49:.8)-(sea?r*.42:0)
+      let size=Math.max(2,r*(state==='done'?.031:.022))
+      if(state!=='pending')artHalo(c,u,v,size*4,col,.92)
+      atelierCircle(c,u,v,size,state==='pending'?(sea?null:'#101425'):state==='progress'?col:'#fff',state==='pending'?'#fff':'#123044',1)
+     }
+    }
+   }
+   c.restore()
+   const labelY=sea?Math.max(H*.20,y-.99*r):y+1.04*r
+   c.font='600 12px system-ui'
+   c.fillStyle=sea||stone?'#021322b8':'#fff2d6ca'
+   let width=Math.min(W*.90/n,Math.max(c.measureText(a.n.title).width+14,sea||stone?80:145))
+   c.beginPath();c.roundRect(x-width/2,labelY-14,width,sea||stone?21:38,6);c.fill();c.textAlign='center'
+   c.shadowColor=sea||stone?'black':'white';c.shadowBlur=5
+   c.fillStyle=sea||stone?'white':'#281707'
+   c.fillText(a.n.title,x,labelY,Math.min(W*.86/n,190))
+   if(!sea&&!stone)c.fillText(m.original+' intended  /  '+m.done+' done',x,labelY+17,W*.86/n)
+   c.shadowBlur=0
+   c.fillStyle=col;c.fillRect(x-12,labelY+5,24,2)
+   points.push({id:a.n.id,x:W/2+(x-W/2+cam.yaw*W*.22)*cam.zoom,y:H/2+(y-H/2+(cam.pitch-.57)*H*.54)*cam.zoom,r:r*cam.zoom})
+  }
+  c.restore()
+ },{yaw:0,help:'Drag to pan · Zoom with + and − · Select a pillar for its records. Position and perspective carry no weight.'})
+}
+
+// Natural-history views. State is read once from the same period snapshot as the legend.
+function specimenCanvas(w,h=w){
+ const canvas=document.createElement('canvas')
+ canvas.width=w;canvas.height=h
+ return canvas.getContext('2d')
+}
+function mineralTiles(image){
+ const size=image.width/3
+ return Array.from({length:9},(_,i)=>{
+  const c=specimenCanvas(400)
+  c.drawImage(image,i%3*size+2,Math.floor(i/3)*size+2,size-4,size-4,0,0,400,400)
+  const pixels=c.getImageData(0,0,400,400),p=pixels.data
+  // Remove black matte, retaining interior shadow and fine edge highlights.
+  for(let j=0;j<p.length;j+=4){
+   const a=studioClamp((Math.max(p[j],p[j+1],p[j+2])-6)/23,0,1)
+   if(a)for(let k=j;k<j+3;k++)p[k]/=a
+   p[j+3]=255*a
+  }
+  c.putImageData(pixels,0,0)
+  return c.canvas
+ })
+}
+const geodeLimit=64
+function crystalSummary(total){
+ const each=Math.floor(total/geodeLimit)
+ return geodeLimit+' groups of '+each+(total%geodeLimit?' or '+(each+1):'')+' completions'
+}
+function crystalBed(tiles,i,m){
+ const c=specimenCanvas(800,1050),rand=artRandom(901+i*53)
+ c.translate(400,790)
+ function mineral(tile,x,y,w,h,angle,light=1){
+  c.save();c.translate(x,y);c.rotate(angle)
+  c.scale(rand()<.5?-1:1,1)
+  c.globalAlpha=light
+  c.drawImage(tiles[tile],-w/2,-h,w,h)
+  c.restore()
+ }
+ c.shadowColor='#000c';c.shadowBlur=28;c.shadowOffsetY=18
+ // Feather the matrix into the cavity using a shallow elliptical shadow.
+ c.save()
+ c.scale(1,.36)
+ const occlusion=c.createRadialGradient(0,0,0,0,0,311)
+ occlusion.addColorStop(0,'#08061590');occlusion.addColorStop(.6,'#110b0952');occlusion.addColorStop(1,'#160b0800')
+ c.fillStyle=occlusion;c.fillRect(-399,-390,798,780)
+ c.restore()
+
+ c.shadowBlur=c.shadowOffsetY=0
+ // Only completed records create prismatic points. Above the limit the
+ // same number of visible spires partitions all completions evenly.
+ const count=Math.min(geodeLimit,m.done)
+ const log=Math.log1p(m.done)
+ const scale=1-Math.exp(-log/4)
+ const peak=266+450*scale
+ const radius=68+220*scale
+ const spires=[]
+ for(let j=0;j<count;j++){
+  const phi=j*2.399963+i*.51
+  const dist=j?Math.sqrt(j/count)*(.58+.42*scale):0
+  const u=dist*Math.cos(phi),v=dist*Math.sin(phi)
+  const height=peak*(1-dist*.46)*(j?.60+.39*rand():1)
+  const load=Math.floor((j+1)*m.done/count)-Math.floor(j*m.done/count)
+  const width=height*(.65+rand()*.42)*(1+.32*(1-1/load))/(1+Math.min(log,4)*.095)
+  spires.push({x:u*radius*.94,y:v*93,h:height,w:width,angle:u*.74+(rand()-.5)*.33+[.23,-.21,.01,.22,-.27][i%5],depth:v,tile:j&&j%6===0?5:i%5})
+ }
+ spires.sort((a,b)=>a.depth-b.depth)
+ for(const blade of spires){
+  const {x,y,w,h,angle,tile}=blade
+  c.shadowColor='#070311ac';c.shadowBlur=14;c.shadowOffsetX=-6;c.shadowOffsetY=8
+  mineral(tile,x,y,w,h,angle)
+ }
+ c.shadowBlur=c.shadowOffsetX=c.shadowOffsetY=0
+ // Blend diffuse reflections from the roots into the adjacent facets.
+ if(count){
+  c.save()
+  c.globalCompositeOperation='source-atop'
+  const tone=['#68ebff','#b38fff','#ffac44','#3effb8','#ff658b'][i%5]
+  artHalo(c,0,-68,peak*.66,tone,.12+.24*scale)
+  c.restore()
+ }
+ // Low matrix lips hide the cut ends. Bands are confined to the host rock.
+ mineral(6+(i+1)%3,-73,79,235,91,.18,.68)
+ mineral(6+(i+2)%3,82,85,197,106,-.26,.66)
+ for(const state of ['pending','progress']){
+  const active=state==='progress'
+  for(let k=0;k<Math.min(m[state],5);k++){
+   const x=(active?20:-190)+k*38,y=13+28*rand()
+   c.beginPath();c.moveTo(x-16,y+22)
+   c.lineTo(x-3,y+4);c.lineTo(x-5,y-7);c.lineTo(x+16,y-28)
+   c.lineWidth=10;c.strokeStyle=active?'#0087a0':'#17121b';c.stroke()
+   c.lineWidth=3;c.strokeStyle=active?'#a6fffb':'#775a42'
+   c.shadowColor='#36eaff';c.shadowBlur=active?12:0;c.stroke();c.shadowBlur=0
+  }
+ }
+ // Soft rock boundary below the hard refractive tips.
+ c.globalCompositeOperation='destination-in'
+ const fade=c.createLinearGradient(0,-30,0,123)
+ fade.addColorStop(0,'#fff');fade.addColorStop(1,'#fff0')
+ c.fillStyle=fade;c.fillRect(-400,-790,800,1050)
+ return c.canvas
+}
+// Transmitted light is weighted by the actual bell and oral-arm texture.
+// Precompute the tissue and luminous canals once per period, outside the frame loop.
+function tissue(source,i,m){
+ const c=specimenCanvas(640),seed=artRandom(234+i)
+ c.drawImage(source,0,0,640,640)
+ const pixels=c.getImageData(0,0,640,640),p=pixels.data
+ const power=n=>n? .31+.69*(1-Math.exp(-Math.log1p(n)/2.4)):0
+ const gold=power(m.done),ice=power(m.pending),flow=power(m.progress)
+ const neck=[.355,.352,.34,.35,.35][i%5]
+ for(let j=0;j<p.length;j+=4){
+  const x=(j/4%640)/640-.5,y=Math.floor(j/2560)/640
+  const l=Math.max(p[j],p[j+1],p[j+2])/255
+  const bell=Math.exp(-x*x*10-((y-neck+.06)**2)*45)
+  const core=Math.exp(-x*x*29-((y-.49)**2)*11)
+  const mix=Math.max(1,(gold+ice+flow)*.74)
+  const warm=gold*(bell+core*(.22+.54*m.done/(m.done+10)))/mix
+  const cool=ice*(bell+.58*core*m.pending/(m.pending+15))/mix,stream=flow*(core+bell*.33)/mix
+  const intensity=(.3+Math.sqrt(l))*l**.36
+  const light=[warm*385+cool*46+stream*25,warm*165+cool*130+stream*202,warm*14+cool*215+stream*155]
+  for(let k=0;k<3;k++){
+   const base=p[j+k]*(.76-(k===2?.32*warm:0))
+   p[j+k]=base+(255-base)*(1-Math.exp(-light[k]*intensity/171))
+  }
+ }
+ // Branching capillaries follow the dome. The emissive mask is multiplied
+ // by the specimen's own optical density before compositing.
+ const veins=specimenCanvas(640)
+ veins.translate(320,640*neck)
+ function capillary(x,y,dx,dy,level,plan){
+  const n=18,phase=seed()*6.28
+  const angle=Math.atan2(dy,dx),nx=-Math.sin(angle),ny=Math.cos(angle)
+  const at=u=>{
+   const bend=(Math.sin(u*5+phase)*6+Math.sin(u*18+phase)*1.8)*Math.sin(u*Math.PI)
+   return [x+dx*u+nx*bend,y+dy*u+ny*bend-19*Math.sin(u*Math.PI)*(level+1)]
+  }
+  veins.beginPath()
+  for(let j=0;j<=n;j++)veins.lineTo(...at(j/n))
+  veins.strokeStyle=plan?'#83dfffab':'#ff9c21de'
+  veins.shadowBlur=level*4;veins.shadowColor=plan?'#53e8ff':'#ff9012'
+  veins.lineWidth=level*1.15+.69;veins.stroke()
+  if(plan&&level){
+   veins.globalCompositeOperation='destination-out'
+   veins.shadowBlur=0;veins.lineWidth=level*.68;veins.stroke()
+   veins.globalCompositeOperation='source-over'
+  }
+  if(level)for(let j=0;j<4;j++){
+   const side=j%2?-1:1,v=.15+.19*j
+   const [a,b]=at(v)
+   capillary(a,b,dx*.22+side*nx*(12+seed()*27),dy*.21+side*ny*19,level-1,plan)
+  }
+ }
+ for(const plan of [true,false]){
+  const n=Math.min(12,plan?m.pending:m.done)
+  for(let j=0;j<n;j++){
+   const a=(j*2.39996+i*.72+(plan?.7:0))
+   const x=Math.cos(a)*(157+seed()*57),y=Math.sin(a)*57-57
+   capillary(x*.15+(seed()-.5)*56,-20-seed()*24,x*.83,y,2,plan)
+  }
+ }
+ const mask=veins.getImageData(0,0,640,640).data
+ for(let j=0;j<p.length;j+=4){
+  const a=mask[j+3]/255*(.15+.85*Math.max(p[j],p[j+1],p[j+2])/255)
+  if(!a)continue
+  const warm=mask[j]>mask[j+2]
+  const tint=warm?[255,186,51]:[132,225,255]
+  for(let k=0;k<3;k++)p[j+k]+=a*(tint[k]-p[j+k]*.72)
+ }
+ c.putImageData(pixels,0,0)
+ return c.canvas
+}
+function medusa(c,body,a,i,r,t){
+ const m=a.m
+ const beat=.74+Math.min(1.2,m.progress*.16),pulse=1+.055*Math.sin(t*beat+i*1.8)
+ c.scale(pulse,1/pulse);c.rotate(.17*Math.sin(i*3+t*.22))
+ const n=13+Math.min(8,a.objectives.length)
+ const moving=Math.min(n,m.progress)
+ const power=Math.log1p(m.done)
+ if(m.done)artHalo(c,0,-r*.34,r*1.27,'#ffad48',.12+.24*(1-Math.exp(-power*.5)))
+ if(m.progress)artHalo(c,0,r*.18,r*1.18,'#13ffd5',.19)
+ c.drawImage(body,-r,-r,2*r,2*r)
+ c.globalCompositeOperation='screen'
+ for(let k=0;k<n;k++){
+  const f=(k%2?-1:1)*Math.ceil(k/2)/(n-1)
+  const current=k<moving
+  const length=1.33+.53*Math.sin(k*2+i)**2
+  const origin=-.39+.075*Math.cos(k*3.25)
+  function path(from,to){
+   c.beginPath()
+   for(let j=0;j<=36;j++){
+    const u=from+(to-from)*j/36
+    const x=f*(.93+.18*u)+.04*Math.sin(8*u+k)+u*(.20*Math.sin(6*u-t*.61+k)+.06*Math.sin(14*u+t+k))
+    c.lineTo(x*r,(origin+u*length)*r)
+   }
+  }
+  path(0,1)
+  c.strokeStyle=current?'#55eedba6':studioAlpha(a.color,.27)
+  c.lineWidth=current?1+1.5*m.progress/(m.progress+18):.72;c.stroke()
+  // A longer field of light spreads along the filaments as records accumulate.
+  if(!current&&m.done){
+   const reach=m.done/(m.done+19)
+   const end=reach*(.7+.28*Math.sin(k*7+i))
+   path(0,end)
+   const ember=c.createLinearGradient(0,origin*r,0,(origin+end*length)*r)
+   ember.addColorStop(0,'#ffb84500');ember.addColorStop(.23,'#ffb845cb');ember.addColorStop(.67,'#ffc854b3');ember.addColorStop(1,'#ff611000')
+   c.strokeStyle=ember;c.lineWidth=r*(.004+.009*reach);c.stroke()
+  }
+  if(current){
+   const phase=(t*.153+k*.381)%1
+   const grad=c.createLinearGradient(0,(origin+(phase-.24)*length)*r,0,(origin+(phase+.06)*length)*r)
+   grad.addColorStop(0,'#0fffc800');grad.addColorStop(.77,'#9bfff5ed');grad.addColorStop(1,'#0fffc800')
+   c.strokeStyle=grad
+   c.lineWidth=r*.018;c.shadowColor='#00ffc3';c.shadowBlur=9;c.stroke();c.shadowBlur=0
+  }
+ }
+ c.globalCompositeOperation='source-over'
+ if(a.flags.length){c.setLineDash([3,5]);c.strokeStyle='#ffce8a';c.beginPath();c.ellipse(0,-r*.38,r*.81,r*.58,0,0,Math.PI*2);c.stroke();c.setLineDash([])}
+}
+function naturalView(stage,kind){
+ const sea=kind==='abyss', layers=[],rnd=artRandom(612)
+ const snow=Array.from({length:280},()=>[rnd(),rnd(),rnd()])
+ let tiles,ledge
+ const plate=loadPlate(kind,()=>loop.invalidate())
+ if(!sea){
+  const rock=new Image()
+  rock.onload=()=>{
+   const c=specimenCanvas(rock.width,rock.height)
+   c.drawImage(rock,0,0)
+   const data=c.getImageData(0,0,rock.width,rock.height)
+   for(let j=0;j<data.data.length;j+=4){
+    const p=data.data
+    p[j+3]=Math.min(255,Math.max(0,(Math.max(p[j],p[j+1],p[j+2])-6)*12))
+   }
+   c.putImageData(data,0,0)
+   ledge=c.canvas
+   loop.invalidate()
+  }
+  rock.src='bloom94/matrix.png'
+  const img=new Image()
+  img.onload=()=>{tiles=mineralTiles(img);loop.invalidate()}
+  img.src='bloom94/minerals.png'
+ }
+ const loop=artLoop(stage,kind,({ctx:c,W,H,cam,t,snap,points})=>{
+  plate.back(c,W,H)
+  const n=snap.areas.length
+  if(sea)for(const [x,y,z] of snow){
+   c.fillStyle='rgba(215,255,255,'+(.1+z*.38)+')'
+   c.fillRect((x+.01*Math.sin(t*.23+y*24))*W,((y+1-t*.007*z%1)%1)*H,z*2,z*2)
+  }
+  if(!(sea?plate.parts.length:tiles))return
+  c.save()
+  c.translate(W/2,H/2);c.scale(cam.zoom,cam.zoom)
+  c.translate(-W/2+cam.yaw*W*.22,-H/2+(cam.pitch-.57)*H*.54)
+  const r=Math.min(H*.26,W*.78/Math.max(1,n))
+  if(!sea&&ledge){
+   plate.back(c,W,H)
+   c.drawImage(ledge,-W*.02,H*.421,W*1.04,H*.60)
+  }
+  const objects=snap.areas.map((a,i)=>{
+   const x=W*(.04+.92*(i+.5)/n)+(sea?Math.sin(t*.19+i)*r*.08:0)
+   const y=sea?H*(.54+.10*Math.sin(i*2.5+.5))+Math.sin(t*.42+i*2)*7:H*([.775,.667,.566,.701,.62][i%5])
+   layers[i]??=sea?tissue(plate.parts[i%5],i,a.m):crystalBed(tiles,i,a.m)
+   return {x,y,a,i}
+  }).sort((a,b)=>a.y-b.y)
+  for(const {x,y,a,i} of objects){
+   c.save();c.translate(x,y)
+   if(sea)medusa(c,layers[i],a,i,r,t)
+   else c.drawImage(layers[i],-r,-r*790/400,r*2,r*1050/400)
+   c.restore()
+   const cy=sea?y:y-r*.29
+   points.push({id:a.n.id,x:W/2+(x-W/2+cam.yaw*W*.22)*cam.zoom,y:H/2+(cy-H/2+(cam.pitch-.57)*H*.54)*cam.zoom,r:r*cam.zoom})
+  }
+  for(const {x,y,a} of objects){
+   const ly=sea?Math.max(H*.20,y-.99*r):y+.29*r
+   c.font='600 12px system-ui';c.textAlign='center'
+   const width=Math.min(W*.90/n,c.measureText(a.n.title).width+14)
+   c.fillStyle='#021322c7';c.beginPath();c.roundRect(x-width/2,ly-14,width,21,6);c.fill()
+   c.fillStyle='#fff';c.fillText(a.n.title,x,ly,width-10)
+   c.fillStyle=a.color;c.fillRect(x-12,ly+5,24,2)
+  }
+  c.restore()
+ },{yaw:0,help:'Drag to pan · Zoom with + and − · Select a pillar for its records.'})
 }
