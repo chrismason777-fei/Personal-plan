@@ -1,0 +1,17 @@
+Personal Plan V9.6  /  Artwork and runtime inventory
+
+The baseline is chrismason777-fei/Personal-plan at 945da33cff6735c717f80d7ca439fdd092052be2. Existing credits in ASSETS-V9.3 through ASSETS-V9.5 and metropolis/ remain in force.
+
+lumen/lotus.png and lumen/dust.png
+Original 1536 by 1024 OpenAI image generation outputs made for this project. The former is the botanical cutout with an unlit wick. The latter is fictional interstellar dust, not telescope data. No stock photograph, external model or reference upload was used. The river background remains the AI-generated Wat Arun-inspired plate embedded in V9.5 app.js. Its original generation account and chain of rights were not independently verified. Temple architecture is fictionalised.
+
+The applicable OpenAI agreement assigns rights in output to the user to the extent allowed by law. Commercial use is subject to that account agreement. No separate stock royalty is known. This is not clearance of exclusivity, copyrightability, trademarks or the pre-existing artwork.
+https://openai.com/policies/terms-of-use/
+https://openai.com/policies/services-agreement/
+
+lumen/three.core.js, three.module.js, three.webgpu.js
+Unmodified build modules extracted from https://registry.npmjs.org/three/-/three-0.180.0.tgz
+Three.js r180, copyright 2010-2025 three.js authors. MIT licence, commercial use permitted with notice retained. The package licence is included as lumen/LICENSE. This is the same release requested by the earlier Glass Garden loader.
+
+lumen/view.js and lumen/metal.js
+Project rendering code including the inherited V9.5 water displacement. The shaders and star optics are procedural. No other external shader, font, simulation library or model was added. sw.js contains SHA-256 digests for all new runtime files.
