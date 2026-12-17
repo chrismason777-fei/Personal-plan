@@ -442,13 +442,30 @@ function artLoop(stage,kind,draw,options={}){
  const cam={yaw:options.yaw??.38,pitch:options.pitch??.57,zoom:1};let drag=null,dead=false,raf=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,last=0,clock=0,dirty=true,points=[],size=[0,0],reset=()=>{},selected=null;const interactiveView=options.enableDrag!==false;
  const status=el('span','Interactive Canvas · local rendering','studio-engine');world.append(status);
  const pause=btn(paused?'Play':'Pause',()=>{paused=!paused;pause.textContent=paused?'Play':'Pause';dirty=true});
- if(kind==='geode'){paused=true;pause.hidden=true}
- tools.append(pause,btn('−',()=>{cam.zoom=studioClamp(cam.zoom/1.15,.65,2.3);dirty=true}),btn('+',()=>{cam.zoom=studioClamp(cam.zoom*1.15,.65,2.3);dirty=true}),btn('Reset',()=>{cam.yaw=options.yaw??.38;cam.pitch=options.pitch??.57;cam.zoom=1;clock=0;reset();dirty=true}));
+ const geode=kind==='geode'
+ if(geode){paused=true;pause.hidden=true}
+ // Store pan in scene fractions so resizing and immersive mode stay in bounds.
+ function limitGeode(){
+  const edge=(1-1/cam.zoom)/2
+  cam.yaw=studioClamp(cam.yaw,-edge/.22,edge/.22)
+  cam.pitch=.57+studioClamp(cam.pitch-.57,-edge/.54,edge/.54)
+ }
+ function zoomTo(z){
+  cam.zoom=studioClamp(z,geode?1:.65,2.3)
+  if(geode)limitGeode()
+  dirty=true
+ }
+ tools.append(pause,btn('−',()=>{zoomTo(cam.zoom/1.15)}),btn('+',()=>{zoomTo(cam.zoom*1.15)}),btn('Reset',()=>{cam.yaw=options.yaw??.38;cam.pitch=options.pitch??.57;cam.zoom=1;clock=0;reset();dirty=true}));
  let description=el('p',options.help,'hint');stage.append(description);
  function tick(t){if(dead||!world.isConnected)return;if(!dirty&&t-last<33){raf=requestAnimationFrame(tick);return}let dt=last?Math.min(.05,(t-last)/1000):0;last=t;if(!document.hidden&&(!paused||dirty)){if(!paused)clock+=dt;let W=world.clientWidth,H=world.clientHeight,dpr=Math.min(devicePixelRatio||1,1.5);if(W&&H){let nw=Math.round(W*dpr),nh=Math.round(H*dpr);if(canvas.width!==nw||canvas.height!==nh){canvas.width=nw;canvas.height=nh;size=[W,H];reset()}ctx.setTransform(dpr,0,0,dpr,0,0);points=[];draw({ctx,W,H,cam,t:clock,dt:paused?0:dt,snap,points,selected});dirty=false}}raf=requestAnimationFrame(tick)}
  canvas.onpointerdown=e=>{if(e.button!==0)return;drag={x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY};canvas.setPointerCapture(e.pointerId)};
- canvas.onpointermove=e=>{if(!drag)return;if(!interactiveView)return;cam.yaw+=(e.clientX-drag.x)*.007;cam.pitch=studioClamp(cam.pitch+(e.clientY-drag.y)*.006,.17,1.25);drag.x=e.clientX;drag.y=e.clientY;dirty=true};
- canvas.onpointerup=e=>{if(!drag)return;let d=drag;drag=null;if(Math.hypot(e.clientX-d.startX,e.clientY-d.startY)<9){let r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let hit=points.filter(p=>Math.hypot(x-p.x,y-p.y)<=p.r).sort((a,b)=>Math.hypot(x-a.x,y-a.y)-Math.hypot(x-b.x,y-b.y))[0];if(hit){selected=hit.id;studioOpen(shell,()=>artDetails(hit.id,kind));dirty=true}}};canvas.onpointercancel=()=>{drag=null};canvas.onwheel=e=>{e.preventDefault();cam.zoom=studioClamp(cam.zoom*Math.exp(-e.deltaY*.001),.65,2.3);dirty=true};
+ canvas.onpointermove=e=>{if(!drag)return;if(!interactiveView)return;if(geode){
+   cam.yaw+=(e.clientX-drag.x)/(world.clientWidth*.22*cam.zoom)
+   cam.pitch+=(e.clientY-drag.y)/(world.clientHeight*.54*cam.zoom)
+   limitGeode()
+  }else{
+   cam.yaw+=(e.clientX-drag.x)*.007;cam.pitch=studioClamp(cam.pitch+(e.clientY-drag.y)*.006,.17,1.25)}drag.x=e.clientX;drag.y=e.clientY;dirty=true};
+ canvas.onpointerup=e=>{if(!drag)return;let d=drag;drag=null;if(Math.hypot(e.clientX-d.startX,e.clientY-d.startY)<9){let r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let hit=points.filter(p=>Math.hypot(x-p.x,y-p.y)<=p.r).sort((a,b)=>Math.hypot(x-a.x,y-a.y)-Math.hypot(x-b.x,y-b.y))[0];if(hit){selected=hit.id;studioOpen(shell,()=>artDetails(hit.id,kind));dirty=true}}};canvas.onpointercancel=()=>{drag=null};canvas.onwheel=e=>{e.preventDefault();zoomTo(cam.zoom*Math.exp(-e.deltaY*.001))};
  let resize=new ResizeObserver(()=>dirty=true);resize.observe(world);stopStudio=()=>{dead=true;cancelAnimationFrame(raf);resize.disconnect()};raf=requestAnimationFrame(tick);return {setReset:f=>reset=f,invalidate:()=>dirty=true};
 }
 function artDark(ctx,W,H,a='#11263a',b='#02050e'){let g=ctx.createRadialGradient(W*.5,H*.42,0,W*.5,H*.5,Math.max(W,H)*.7);g.addColorStop(0,a);g.addColorStop(1,b);ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
@@ -658,7 +675,7 @@ async function setupUpdates(){
   const sw=navigator.serviceWorker;
   const notice=$('updateNotice'), apply=$('applyUpdate'), later=$('laterUpdate'), check=$('checkUpdate'), feedback=$('updateCheckStatus');
   let reg, pending=null, mode='', applying=false, checking=false, manualRequested=false, controller=sw.controller, watched=new WeakSet(), activationTimer;
-  const release='v9.9';
+  const release='v9.9.1';
   function reportCheck(message){feedback.textContent=message}
   function show(next,worker=null){
     mode=next;pending=worker;reportCheck(next==='waiting'?'Update available.':'Update installed. Reload to use it.');
@@ -1112,7 +1129,7 @@ function naturalView(stage,kind){
   img.src='bloom94/minerals.png'
  }
  const loop=artLoop(stage,kind,({ctx:c,W,H,cam,t,snap,points})=>{
-  plate.back(c,W,H)
+  if(sea||!tiles)plate.back(c,W,H)
   const n=snap.areas.length
   if(sea)for(const [x,y,z] of snow){
    c.fillStyle='rgba(215,255,255,'+(.1+z*.38)+')'
@@ -1123,9 +1140,9 @@ function naturalView(stage,kind){
   c.translate(W/2,H/2);c.scale(cam.zoom,cam.zoom)
   c.translate(-W/2+cam.yaw*W*.22,-H/2+(cam.pitch-.57)*H*.54)
   const r=Math.min(H*.26,W*.78/Math.max(1,n))
-  if(!sea&&ledge){
+  if(!sea){
    plate.back(c,W,H)
-   c.drawImage(ledge,-W*.02,H*.421,W*1.04,H*.60)
+   if(ledge)c.drawImage(ledge,-W*.02,H*.421,W*1.04,H*.60)
   }
   const objects=snap.areas.map((a,i)=>{
    const x=W*(.04+.92*(i+.5)/n)+(sea?Math.sin(t*.19+i)*r*.08:0)
@@ -1150,5 +1167,5 @@ function naturalView(stage,kind){
    c.fillStyle=a.color;c.fillRect(x-12,ly+5,24,2)
   }
   c.restore()
- },{yaw:0,help:'Drag to pan · Zoom with + and − · Select a pillar for its records.'})
+ },{yaw:0,help:sea?'Drag to pan · Zoom with + and − · Select a pillar for its records.':'Zoom in with +, then drag to pan. Use − or Reset to return to the full view. Select a pillar for its records.'})
 }
