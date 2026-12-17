@@ -1,0 +1,17 @@
+#galleryPanel{scroll-margin-top:90px}
+.salon{background:radial-gradient(ellipse at top right,#263447,transparent 60%),#10141c;border-radius:22px;color:#fff7e7;padding:clamp(16px,2.6vw,40px)}
+.salon small{letter-spacing:.23em;color:#dec29b;font-size:10px}
+.salon h2{font:normal 46px Georgia,serif;margin:10px 0 0;color:inherit}
+.salon p{color:#c6cfdb;margin:6px 0 24px}
+.salon-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 16px}
+.salon-grid button{background:#ffffff06;border:1px solid #ffffff20;padding:0 0 16px;overflow:hidden;display:block;text-align:left;white-space:normal;color:inherit;height:auto;border-radius:12px;transition:.22s}
+.salon-grid button:is(:hover,:focus-visible){transform:translateY(-3px);border-color:#deb87a;background:#ffffff12}
+.salon-grid img{width:100%;display:block;aspect-ratio:1.62;object-fit:cover}
+.salon-grid strong,.salon-grid span{display:block;margin:10px 14px 0}
+.salon-grid strong{font:normal 21px Georgia,serif}
+.salon-grid span{font:normal 13px/1.4 system-ui;color:#bdc9d8}
+.salon-frame.salon-full{position:fixed;inset:0;background:#080b11;display:grid;align-content:center;overflow:auto;z-index:1500}
+.salon-full>:first-child{width:min(100vw,151vh);margin:auto}
+.salon-full>button{position:fixed;right:14px;bottom:16px;z-index:5}
+@media(max-width:940px){.salon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:490px){.salon-grid{grid-template-columns:1fr}}
