@@ -40,6 +40,12 @@ function luminousView(stage,kind){
    stage.append(el('p','Trace cycles through individual ethos links. Reset restores the full sky. Only the large diffraction stars represent your plan. P, I and C mean planned, in progress and completed.','hint'));
  }
  stage.append(el('p','Drag to pan, use + for detail and tap a pillar to inspect. Counts in the list are exact, including records beyond the visual limits.','hint'));
+ if(!sky){
+   const key=river?'Dashed outline · intention     /     Unlit · planned     /     Dim · underway     /     Bright · completed':
+      silk?'Width · planned     /     Travelling light · underway     /     Polish · completed':
+      'Dark buds · planned     /     Moving blue crests · underway     /     Gold spires · completed';
+   tools.closest('.studio-shell').after(el('p',key,'hint'));
+ }
  if(river)shell.querySelectorAll('.studio-area').forEach((b,i)=>b.append(el('small',areas[i].m.original+' original intentions')));
  let water;
  if(river){water=new Image();water.onload=()=>dirty=true;water.src=riverSceneImage}
@@ -107,52 +113,113 @@ function luminousView(stage,kind){
    }
    ctx.globalAlpha=1;
  }
+ // Use one botanical source at several resolutions for distant flotillas.
+ let distant;
  function basket(x,y,r,state,t,p){
-   const lit=state==='pending'?0:state==='progress'?.47:1;
+   const lit=state==='pending'?0:state==='progress'?.42:1;
    ctx.save();ctx.translate(x+Math.sin(t*.42+p)*r*.025,y+Math.cos(t*.36+p)*r*.018);
    ctx.rotate(Math.sin(t*.21+p)*.025);
    if(state==='original'){
-     ctx.strokeStyle='#ffe6bb';ctx.lineWidth=1.1;ctx.setLineDash([3,2]);ctx.beginPath();ctx.ellipse(0,0,r,r*.38,0,0,tau);ctx.stroke();ctx.restore();return;
+     ctx.shadowColor='#070f1e';ctx.shadowBlur=3;ctx.strokeStyle='#fff0ca';ctx.lineWidth=1.35;ctx.setLineDash([3,2]);ctx.beginPath();ctx.ellipse(0,0,r,r*.38,0,0,tau);ctx.stroke();ctx.restore();return;
    }
    // Reflect thin bands of the actual leaves and break the candle path at capillary ripples.
-   for(let j=0;j<26;j++){
-     const f=j/26,wave=Math.sin(j*2.41+p+t*1.3),xx=wave*r*(.025+f*.19);
+   const near=state==='pillar'||r*zoom>34;
+   if(!near&&!distant){
+     distant=document.createElement('canvas');distant.width=144;distant.height=96;
+     distant.getContext('2d').drawImage(texture,0,0,144,96);
+   }
+   const source=near?texture:distant, bands=near?26:7;
+   for(let j=0;j<bands;j++){
+     const f=j/bands,wave=Math.sin(j*2.41+p+t*1.3),xx=wave*r*(.025+f*.19);
      ctx.globalAlpha=.51*(1-f);
-     ctx.drawImage(texture,0,texture.height*(.96-f*.9),texture.width,texture.height*.04,xx-r,f*r*1.25,r*2,r*.055);
+     ctx.drawImage(source,0,source.height*(1-f-.99/bands),source.width,source.height/bands,xx-r,f*r*1.25,r*2,r*1.43/bands);
      ctx.fillStyle='#ffbc53';ctx.globalAlpha=lit*(1-f)*(.46+.42*wave);
      ctx.fillRect(xx*2-r*.12,r*(.19+f*1.76),r*(.21+.12*wave),r*.04);
    }
    ctx.globalAlpha=1;halo(0,0,r*1.36,'#010615',.94);
-   ctx.drawImage(texture,-r,-r*1.29,r*2,r*1.333);
+   ctx.drawImage(source,-r,-r*1.29,r*2,r*1.333);
    if(lit){
      ctx.globalCompositeOperation='lighter';
      ctx.globalAlpha=lit;
      halo(0,-r*1.3,r*1.15,'#ff861b',.58);
      halo(0,-r*1.39,r*.46,'#ffab32',.79);
-     ctx.translate(0,-r*1.25);ctx.scale(r,r*(1+.04*Math.sin(t*4+p)));
+     if(state!=='pillar'){
+       halo(0,-r*1.38,r*1.85,'#ff972a',.66);
+       halo(0,-r*1.44,r*.58,'#ffdf86',1);
+     }
+     ctx.translate(0,-r*1.25);
+     if(state==='done')ctx.scale(1.44,1.38);
+     ctx.scale(r,r*(1+.04*Math.sin(t*4+p)));
      ctx.rotate(.045*Math.sin(2*t+p));ctx.fillStyle='#ffdc87';
      ctx.beginPath();ctx.moveTo(0,-.36);ctx.bezierCurveTo(-.24,.12,.16,.1,0,-.36);ctx.fill();
      halo(0,-.095,.14,'#fff6bd',1);
    }
    ctx.restore();
  }
+ // Stable, evenly spaced samples with irregular banks. Cache geometry
+ // per viewport to keep placement independent of time and other pillars.
+ const banks=new Map();
+ function scatter(key,width,depth,total,outline,limit){
+   const prior=banks.get(key);
+   if(prior&&prior.width===width&&prior.depth===depth)return prior.slots;
+   const rng=artRandom(431+key*7919), aspect=outline?.46:.91;
+   const rows=Math.max(1,Math.round(Math.sqrt(total*depth/(width*aspect))));
+   const r=Math.min(width/Math.ceil(total/rows)*.44,depth/rows/(2*aspect),limit);
+   const slots=[];
+   for(let k=0;k<total;k++){
+     let best=-1,slot;
+     for(let j=0;j<30;j++){
+       const x=(rng()-.5)*(width-2*r), y=r*aspect+rng()*(depth-2*r*aspect);
+       let nearest=5*r*r;
+       for(const b of slots)nearest=Math.min(nearest,(x-b.x)**2+((y-b.y)/aspect)**2);
+       if(nearest>best){best=nearest;slot={x,y,phase:rng()*tau}}
+     }
+     slots.push(slot);
+   }
+   // Resolve close pairs in projected water coordinates. The result
+   // is independent of state, so lighting a wick does not move its basket.
+   for(let pass=0;pass<10;pass++){
+     for(let j=1;j<slots.length;j++)for(let k=0;k<j;k++){
+       const a=slots[j],b=slots[k],dx=a.x-b.x,dy=(a.y-b.y)/aspect;
+       const d=Math.hypot(dx,dy),min=r*(1.77+.38*(a.y+b.y)/(2*depth));
+       if(d>=min||!d)continue;
+       const push=.5*(min/d-1);
+       a.x+=dx*push;b.x-=dx*push;
+       a.y+=dy*aspect*push;b.y-=dy*aspect*push;
+     }
+     for(const a of slots){
+       a.x=studioClamp(a.x,r-width/2,width/2-r);
+       a.y=studioClamp(a.y,r*aspect,depth-r*aspect);
+     }
+   }
+   slots.sort((a,b)=>a.y-b.y);
+   slots.forEach(b=>b.r=r*(.79+.32*b.y/depth));
+   banks.set(key,{width,depth,slots});
+   return slots;
+ }
  function bank(W,H,t){
    riverWater(ctx,W,H,t,water);
    const step=W/Math.max(1,areas.length),r=Math.min(step*.35,H*.081);
    areas.forEach((a,i)=>{
      const x=step*(i+.5)+Math.sin(.24*t+i)*2,y=H*(.855+.022*Math.cos(i*2.74+.64))+2*Math.sin(t*.43+i);
-     const states=['original','pending','progress','done'];
-     const size=Math.min(step*.061,H*.014);
-     states.forEach((state,j)=>{
-       const count=Math.min(7,a.m[state]);
-       for(let k=0;k<count;k++){
-         const phase=i*37+k*5+j;
-         const xx=x+step*((k-(count-1)/2)*.13+.016*Math.sin(phase+t*.29));
-         const yy=H*(.591+j*.035+.006*Math.sin(phase+t*.34));
-         basket(xx,yy,size*(.82+.058*j),state,t,phase);
-         points.push({x:xx,y:yy,r:size,id:a.n.id});
-       }
-     });
+     // Intentions occupy a separate, fixed channel regardless of execution.
+     // The other three populations share the same perspective plane.
+     const groups=n=>n<=10?n:10+Math.ceil(4*Math.log2(n/10));
+     const stream=(states,top,bottom,outline)=>{
+       const fleet=states.flatMap(state=>Array(groups(a.m[state])).fill(state));
+       const total=fleet.length;
+       if(!total)return;
+       const width=step*.95,depth=bottom-top;
+       const slots=scatter(i*2+Number(outline),width,depth,total,outline,H*(outline?.017:.035));
+       slots.forEach(({x:offset,y:distance,r:rr,phase:p},j)=>{
+         const xx=x+offset+rr*.09*Math.sin(p+t*.24);
+         const yy=top+distance+rr*((outline?0:.58)+.083*Math.sin(p+t*.27));
+         basket(xx,yy,rr,fleet[j],t,p);
+         points.push({x:xx,y:yy-rr*.55,r:rr,id:a.n.id});
+       });
+     };
+     stream(['original'],H*.568,H*.607,true);
+     stream(['pending','progress','done'],H*.612,H*(.855+.022*Math.cos(i*2.74+.64))-r*1.78,false);
      if(a.flags.length){ctx.strokeStyle='#ffbe63';ctx.setLineDash([4,5]);ctx.beginPath();ctx.ellipse(x,y,r*1.2,r*.26,0,0,tau);ctx.stroke();ctx.setLineDash([])}
      basket(x,y,r,'pillar',t,i*1.9);
      label(x,y+r*.21+12,step*.95,a.n.title);
@@ -170,7 +237,7 @@ function luminousView(stage,kind){
    if(canvas.width!==Math.round(W*d)||canvas.height!==Math.round(H*d)){
      canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);
    }
-   const X=W*(.5+zoom*(dx-.5)),Y=H*(.5+zoom*(dy-(river?.5+.33*(1-1/zoom):kind==="ferrofluid"?.5-.145*(1-1/zoom):.5)));
+   const X=W*(.5+zoom*(dx-.5)),Y=H*(.5+zoom*(dy-(river?.5+.33*(1-1/zoom):kind==="ferrofluid"?.5-.292*(1-1/zoom):.5)));
    ctx.setTransform(d,0,0,d,0,0);ctx.fillStyle='#060912';ctx.fillRect(0,0,W,H);
    points=[];
    ctx.save();ctx.translate(X,Y);ctx.scale(zoom,zoom);
@@ -179,7 +246,7 @@ function luminousView(stage,kind){
      ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(result.image,0,0,canvas.width,canvas.height);ctx.restore();
      for(const item of result.items){
        points.push(item);
-       if(!silk)inclusions(item);
+
      }
    }else if(texture.naturalWidth){
      if(sky)heavens(W,H,time);
@@ -187,18 +254,6 @@ function luminousView(stage,kind){
    }
    ctx.restore();
    points=points.map(p=>({...p,x:X+p.x*zoom,y:Y+p.y*zoom,r:p.r*zoom}));
- }
- function inclusions({x,y,r,m,color}){
-   [m.pending,m.progress,m.done].forEach((count,j)=>{
-     for(let k=0;k<Math.min(5,count);k++){
-       const angle=(k-2)*.32,px=x+Math.sin(angle)*r*(.73+j*.12),py=y+r*(.25+j*.115)*Math.cos(angle);
-       const radius=r*.043;
-       if(j)halo(px,py,radius*(j===2?5:2.6),color,j===2?.88:.52);
-       const grad=ctx.createRadialGradient(px-radius*.28,py-radius*.38,0,px,py,radius);
-       grad.addColorStop(0,'white');grad.addColorStop(.38,['#141924',color,'#ffffdd'][j]);grad.addColorStop(.86,['#02020a','#57495d',color][j]);grad.addColorStop(1,'#fff5df');
-       ctx.fillStyle=grad;ctx.beginPath();ctx.arc(px,py,radius,0,tau);ctx.fill();
-     }
-   });
  }
  canvas.style.touchAction='none';
  canvas.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,dx,dy};canvas.setPointerCapture(e.pointerId)};
@@ -217,7 +272,7 @@ function luminousView(stage,kind){
    const rect=canvas.getBoundingClientRect();
    const dist=p=>Math.hypot(e.clientX-rect.left-p.x,e.clientY-rect.top-p.y);
    let hit=points.filter(p=>dist(p)<=Math.max(24,p.r)).sort((a,b)=>dist(a)-dist(b))[0];
-   if(silk&&surface)hit={id:surface.pick((e.clientX-rect.left)/rect.width,(e.clientY-rect.top)/rect.height)};
+   if(glScene&&surface)hit={id:surface.pick((e.clientX-rect.left)/rect.width,(e.clientY-rect.top)/rect.height)};
    if(hit?.ethos&&snap.ethos)studioOpen(shell,()=>choose(snap.ethos.id));
    if(hit?.id)studioOpen(shell,()=>artDetails(hit.id,kind));
  };
