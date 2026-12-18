@@ -1,0 +1,17 @@
+Action Plan V10.5 — iPad launch and saving
+
+Use Safari to open the private V10.5 review link supplied with this release. Tap Launch V10.5. No Python, terminal commands, installation or account/API key is required on your iPad. The first visit downloads the locally packaged artwork; keep the connection open until the home page says Offline assets ready. Reopen the same URL for the same isolated sandbox. Safari may evict browser data, so save backups.
+
+An empty personal sandbox opens by default. Choose Build, Grow or Connect. Optional starting suggestions and the separate demonstration can be found on the chooser. Demonstration and personal records use different storage keys. Nothing here reads or changes your live production application's records.
+
+To save the PDF or MP4: open its download link, then Safari Share → Save to Files. For the ZIP, use Download and find it in Files → Downloads. Keep the ZIP as a portable source/hosting archive. Opening index.html directly inside Files does not run a WebGL module application reliably; use the supplied Safari launch link. This is a development preview, not permanent distribution.
+
+My foundations is available on the chooser and under View & tools. A selected foundation also exposes its name/colour/description. Review changes before confirming. Historical foundations are protected from deletion. New foundations without history can reassign intentions or explicitly remove records with dependency guards. Undo is session-local. Drafts and thoughts persist separately.
+
+Export planning JSON saves a schema-1-compatible copy of confirmed planning structure; thoughts and drafts are excluded. Save sandbox backup includes both separately. Imported backups are validated copies; the live app stays untouched. Advanced/unusual imported hierarchies and prerequisites involving non-action records require the structured editor until integration. Keep the original backup. Historical execution/scheduling edits need the existing weekly-command adapter before production integration.
+
+Explore is a read-only confirmed-plan copy using the accepted reporting semantics. New unscheduled actions do not become period activity just by being created. Return to Capture with the visible top button. Larger collections use labelled foundation windows, not hidden records.
+
+For a developer or hosting administrator later: serve the extracted archive from its own HTTPS folder. Keep paths intact, serve .js as JavaScript and .glb/.hdr/.bin as binary, and allow the folder-scoped offline.js. Do not place this prototype over the live production folder or register its worker at the production root. Publication and production integration require separate approval. V10.4 remains the rollback baseline.
+
+Physical iPad performance, touch ergonomics and storage retention remain unverified. Cloud recordings use software rendering; their cadence is not a hardware performance measurement.

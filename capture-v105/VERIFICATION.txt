@@ -1,0 +1,24 @@
+Action Plan V10.5 — focused verification
+
+Implemented in /workspace/capture105, separate from V10.4 and the accepted production checkout. No live IndexedDB, production schema, service worker, application version, records or public deployment changed. No commit or push. V10.4's 37 runtime-manifest files remain byte-identical; the accepted production worktree remains clean.
+
+Passed domain checks
+Reused V10.4 model regressions plus foundation tests: stable IDs; 0/1/3/5/8/16 foundations; create/name/description/colour/order; objective moves; reassignment/deletion; protected history; no dependency orphans; cancellation/individual rejection/undo; exclusive states; cycle validation; duplicate prevention; failed-save recovery; draft/confirmed persistence; separate namespaces; original-intention, carry-forward and explicit-assessment preservation. Schema-1 imports use the accepted production validator. Unchanged imports export exactly; unknown fields/history persist through supported edits. Clearing descriptions and rejecting empty ethos edits are checked.
+
+Passed offline checks
+The coherent folder-scoped integrity cache installs, persists a thought, reloads offline, opens all three Capture environments and the twenty-question catalogue, and returns to Capture without opening production IndexedDB.
+
+Passed actual browser interactions
+Empty plan → foundation → intention → action; direct selection/creation in Garden, Metropolis and Nexus on one dataset; progress confirmation; foundation rename/description/colour/reorder; cancellation; deletion with reassignment; undo; retained thoughts after reload. Imperfect rule splitting is corrected and an unwanted suggestion rejected before confirmation. Rapid asynchronous scene switching leaves one active canvas. Read-only Capture → Explore → Capture preserves confirmed JSON and avoids production IndexedDB access.
+
+Variable layout checks cover all three Capture environments at 0/1/3/5/8/16 foundations (18 cases). Final checks exercise dynamically sized Garden lighting, colour/order identity, 1024×768 touch-capable Chromium layout, city continuity during a district change, replacement cleanup and cancellation. No external runtime requests were observed in the affected final journey.
+
+Catalogue compatibility checks cover the twenty approved Explore modes and eight Gallery works: empty initialization, inventory, window boundaries for eight foundations, exact record/snapshot preservation. The legacy landscape's fixed-ID positions are adapted in the isolated copy. This is focused compatibility checking, not renewed artistic acceptance of all twenty-eight works. Both Glass Garden editions and all accepted assets remain bundled.
+
+Rendering and recording limits
+Backend: Chromium WebGL 2 via ANGLE Vulkan SwiftShader Device (Subzero). Garden/Nexus use the retained Three.js r180 glass language; Metropolis uses its retained r187 architectural renderer and construction crane. Some legacy Explore/Gallery works use their existing Canvas/SVG/hybrid or embedded WebGL techniques; no engine migration is claimed.
+The continuous first-use film contains 188 actual source frames over 376.285 seconds, retimed to 120 seconds. The foundation-management film contains 53 source frames over 33.882 seconds, with original timing. Both are 1280×850, H.264/yuv420p, encoded at 30 fps with fast-start metadata. Repeated encoded frames are not a hardware frame-rate measurement; no generated/interpolated visual effects or simulated data operations are used. Fast animation is enabled and reduced motion disabled in the films. Existing Skip controls are used for slow software construction. Metropolis's inherited per-frame time clamp can greatly stretch a short animation under SwiftShader. Hardware timing is unverified.
+
+Outstanding decisions/limitations
+Historical foundation deletion remains protected pending an approved retirement/deletion policy. Production colour metadata, inbox/draft backup format and weekly-command integration require V10.6 approval. Imported non-action prerequisites/unusual hierarchies are rejected safely for the structured editor; no records are silently dropped. Unscheduled prototype actions do not fabricate weekly assignments, baselines or assessments. Some construction views benefit from the existing Focus control. Quick thought capture requires finishing an open proposal, as in V10.4. Undo is session-local.
+First-use walkthroughs are developer-led. Independent unfamiliar-user testing, real iPad touch ergonomics, sustained hardware frame rates, Safari storage retention and native-platform acceptance remain unverified. Inherited commercial asset clearance remains outstanding. See V10.6-INTEGRATION.txt.

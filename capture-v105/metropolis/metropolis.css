@@ -1,0 +1,66 @@
+.metropolis-shell{background:#19303b}
+.metropolis-world{position:relative;isolation:isolate;width:100%;height:clamp(540px,77svh,860px);min-height:0;overflow:hidden;color:#f6eee0;background:#315360}
+.metropolis-shell.immersive .metropolis-world{height:auto;flex:1}
+.metropolis-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.metropolis-canvas:active{cursor:grabbing}
+.metropolis-world::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:140px;pointer-events:none;background:linear-gradient(180deg,#0c212bdf,transparent)}
+.metropolis-title,.metropolis-tools,.metropolis-map-key,.metropolis-markers,.metropolis-hint,.metropolis-status,.metropolis-districts,.metropolis-empty,.metropolis-detail{position:absolute;z-index:2}
+.metropolis-title{left:clamp(18px,3.2vw,46px);top:clamp(19px,3vw,35px);pointer-events:none;text-shadow:0 2px 12px #101f28}
+.metropolis-title h3{margin:0 0 5px;color:#fff4e3;font:normal clamp(36px,6vw,76px)/.96 Georgia,serif;letter-spacing:-.052em}
+.metropolis-title span{font-size:12px;font-weight:550;letter-spacing:.07em;color:#f0d9bd}
+.metropolis-tools{top:clamp(17px,3vw,36px);right:clamp(14px,3vw,40px);display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:46%}
+.metropolis-world button,.metropolis-shell .metropolis-exit{color:#fff2df;background:#142833e8;border:1px solid #c6d5d657;box-shadow:0 2px 10px #0c1e2926;border-radius:6px;font-size:12px;font-weight:650;min-height:36px;padding:6px 10px;line-height:1.35;text-align:center}
+.metropolis-world button:hover,.metropolis-world button[aria-pressed=true],.metropolis-shell .metropolis-exit:hover{background:#29434e;border-color:#f3dbc8}
+.metropolis-world button:focus-visible,.metropolis-shell .metropolis-exit:focus-visible{outline:2px solid #f4be81;outline-offset:2px}
+.metropolis-shell .metropolis-exit{top:84px;right:clamp(14px,3vw,40px);bottom:auto;min-height:40px;z-index:6}
+.metropolis-map-key{left:clamp(14px,3vw,40px);bottom:62px;display:flex;gap:13px;align-items:center;padding:8px 10px;border-radius:6px;background:#172e3ad9;color:#fff1e1;font-size:11px;pointer-events:none}
+.metropolis-map-key span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.metropolis-map-key span::before{content:"";width:9px;height:8px;border:1px solid var(--key);border-radius:2px}
+.metropolis-map-key span:nth-child(2)::before{background:repeating-linear-gradient(135deg,transparent 0 2px,var(--key) 2px 3px)}
+.metropolis-map-key span:last-child::before{background:var(--key)}
+.metropolis-hint{right:clamp(14px,3vw,40px);bottom:65px;color:#f8eadb;text-shadow:0 1px 4px #10232d;font-size:11px;pointer-events:none}
+.metropolis-markers{inset:0;pointer-events:none}
+.metropolis-markers .metropolis-marker{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;max-width:min(16%,170px);min-height:29px;padding:5px 9px;border-color:var(--district);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#18313deb;font-size:11px}
+.metropolis-districts{display:flex;align-items:stretch;gap:6px;bottom:0;left:0;right:0;overflow:auto;padding:9px clamp(10px,3vw,38px) max(9px,env(safe-area-inset-bottom));background:#142b36e8;border-top:1px solid #a2c0c13b;scrollbar-width:thin}
+.metropolis-districts button{flex:1 0 110px;border-top:2px solid var(--district);padding-inline:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.metropolis-status,.metropolis-empty{left:24px;max-width:calc(100% - 48px);padding:9px 12px;border-radius:6px;background:#122b37e8}
+.metropolis-status{top:120px}
+.metropolis-empty{bottom:1px;font-size:12px}
+.metropolis-detail{top:clamp(108px,17%,150px);right:clamp(10px,2.6vw,32px);bottom:114px;z-index:4;width:min(340px,42%);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;color:#f6eee0;background:#142b36f7;border:1px solid #92adad;box-shadow:0 12px 40px #10202a80;border-radius:9px;padding:13px 15px;overflow-wrap:anywhere}
+.metropolis-detail-head{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#f2caa2}
+.metropolis-detail-head small{font-size:11px;font-weight:700;letter-spacing:.09em}
+.metropolis-world .metropolis-close{font-size:21px;line-height:1;min-width:35px;padding:5px}
+.metropolis-detail h4{font:normal clamp(21px,3vw,33px)/1.12 Georgia,serif;color:#fff0dc;margin:7px 0}
+.metropolis-detail h4:focus{outline:none}
+.metropolis-detail p{font-size:13px;margin:8px 0 14px}
+.metropolis-world .metropolis-link{text-align:left;color:#f2caa2;margin:3px 0 8px}
+.metropolis-records{margin:8px 0;padding:0;display:grid;gap:6px;list-style:none}
+.metropolis-records button{display:grid;gap:4px;text-align:left;width:100%;overflow-wrap:anywhere}
+.metropolis-records small{color:#cadadb;font-size:10px}
+.metropolis-state{display:block;font-size:11px;color:var(--state)!important}
+@media(max-width:680px){
+  .metropolis-world{height:clamp(520px,77svh,700px)}
+  .metropolis-title h3{font-size:42px}
+  .metropolis-world button{min-height:40px}
+  .metropolis-world .metropolis-marker{display:none}
+  .metropolis-hint{display:none}
+  .metropolis-detail{top:auto;bottom:108px;left:9px;right:9px;width:auto;max-height:53%}
+  .metropolis-shell .metropolis-exit{top:104px}
+}
+.metropolis-modes{position:absolute;z-index:3;left:clamp(18px,3.2vw,46px);top:clamp(108px,13.5vw,139px);display:flex;gap:2px;padding:2px;border:1px solid #c6d5d657;border-radius:8px;background:#142833e8}
+.metropolis-world .metropolis-modes button{border-color:transparent;background:transparent;box-shadow:none;min-height:32px}
+.metropolis-world .metropolis-modes button[aria-pressed=true]{background:#29434e;border-color:#dfc8af}
+.metropolis-world .metropolis-modes button:hover{background:#29434e}
+.metropolis-caption{position:absolute;z-index:2;left:clamp(14px,3vw,40px);bottom:97px;margin:0;padding:5px 9px;border-radius:5px;background:#172e3ae8;color:#fff1e1;font-size:12px;pointer-events:none}
+.metropolis-world [hidden]{display:none}
+.metropolis-world:has(.metropolis-map-key[hidden]) .metropolis-caption{bottom:62px}
+.metropolis-world:has(.metropolis-districts[hidden]) .metropolis-caption{bottom:19px}
+.metropolis-world:has(.metropolis-districts[hidden]) .metropolis-hint{bottom:24px}
+@media(max-width:680px){
+  .metropolis-modes{top:114px}
+  .metropolis-world .metropolis-modes button{min-height:38px;padding-inline:7px}
+  .metropolis-caption{font-size:11px}
+}
+@media(max-width:480px){
+  .metropolis-shell .metropolis-exit{top:164px}
+}

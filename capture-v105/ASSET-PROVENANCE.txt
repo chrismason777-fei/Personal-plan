@@ -1,0 +1,9 @@
+Action Plan V10.5 — inherited assets and changes
+
+No new third-party artwork, textures, models, fonts or runtime libraries introduced. UI and foundation operations are original application code. New foundation layouts reuse existing geometry, materials and engines.
+
+Metropolis: retained V10.3/V10.4 buildings, procedural assembly/crane, waterfront, models and source builders. See metropolis/ASSET-CREDITS.txt, ABBEY-LICENSE.txt, THREE-LICENSE.txt, build-pavilion.py and build-harbour.py. Only district-count/name/colour handling changes in the isolated city copy. Construction and architectural geometry are retained.
+Glass Garden/Nexus: retained V10.4 glass shaders, botanical sheet geometry, crystalline vessels and braided pathways. Three.js r180 is locally bundled with vendor/LICENSE; Metropolis uses its existing r187 bundle/licence. No engine migration.
+Read-only Explore/Gallery: accepted V9.9.1 assets copied locally with existing ASSETS-V9.3 through ASSETS-V9.8 notices. Originals remain in the baseline. Two Glass Garden editions remain available. No scene artwork regenerated.
+
+Commercial clearance of inherited imagery remains outstanding as already recorded in the V9.9 baseline. This release neither resolves nor expands that licensing review. Preserve source assets and existing notices; no claim of new commercial clearance is made.
