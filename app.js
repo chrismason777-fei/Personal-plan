@@ -79,10 +79,11 @@ function render(){
   if(view!=='graphical')studioStop();
   if(view!=='graphical'){$('graphicalPanel').replaceChildren();gravityFrame=null;}
   refreshCarryover();
-  const topViews=['focus','plan','balance','dashboard','graphical','gallery'];
+  const topViews=['focus','plan','balance','dashboard','graphical','gallery','capture'];
   const hiddenPanels=['landscape','constellation','aurora','mosaic','bloom','helix','prism','tide','eclipse','cathedral'];
   for(const v of topViews){let panel=$(v+'Panel'); if(panel) panel.hidden=view!==v; let tab=$('tab-'+v); if(tab) tab.setAttribute('aria-pressed',String(view===v))}
   for(const v of hiddenPanels){let panel=$(v+'Panel'); if(panel) panel.hidden=true}
+  if(view==='capture')renderCapture();else $('capturePanel').replaceChildren();
   if(view==='gallery')renderCollection();else $('galleryPanel').replaceChildren();
   renderTree();
   if(view==='plan')renderEditor();
@@ -107,7 +108,7 @@ async function replace(next,reason){
   }catch(e){alert('Replacement failed: '+e.message)}
   finally{busy=false;main.inert=false}
 }
-async function init(){try{db=await openDB();doc=await get('current');if(!doc){doc=validate(await (await fetch('initial.json')).json());await put({current:doc})}validate(doc);migrateWeeks();selected=doc.nodes[0]?.id;expanded=new Set(selected?[selected]:[]);for(const v of ['focus','plan','balance','dashboard','graphical','gallery'])$('tab-'+v).onclick=()=>{if(!busy)setView(v)};$('root').onclick=()=>{if(!busy)newNode(null)};$('expand').onclick=()=>{if(!busy){if(all().filter(n=>n.children.length).every(n=>expanded.has(n.id)))expanded.clear();else expanded=new Set(all().map(n=>n.id));renderTree()}};$('export').onclick=()=>{if(busy)return;let url=URL.createObjectURL(new Blob([JSON.stringify(doc,null,2)],{type:'application/json'}));let a=el('a');a.href=url;a.download='personal-plan-r'+doc.revision+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)};$('import').onclick=()=>{if(!busy)$('file').click()};$('file').onchange=async()=>{let f=$('file').files[0];$('file').value='';if(!f||busy)return;try{let next=validate(JSON.parse(await f.text()));let count=0;walk(next.nodes,()=>count++);await replace(next,`Import ${next.title} (revision ${next.revision}, ${count} items)?`)}catch(e){alert('Import rejected: '+e.message)}};$('recover').onclick=async()=>{if(busy)return;try{let b=await get('backup');if(!b)return alert('No recovery backup yet.');await replace(b,'Undo last import and restore the previous local data?')}catch(e){alert(e.message)}};try{render();msg('Saved on this device')}catch(e){console.error(e);msg('View failed: '+e.message+' · Try another view or export your data.')}}catch(e){msg('Unable to open local data: '+e.message)}finally{if('serviceWorker'in navigator){setupUpdates().catch(e=>console.error('Offline setup failed',e))}}}
+async function init(){try{db=await openDB();doc=await get('current');if(!doc){doc=validate(await (await fetch('initial.json')).json());await put({current:doc})}validate(doc);migrateWeeks();selected=doc.nodes[0]?.id;expanded=new Set(selected?[selected]:[]);for(const v of ['focus','plan','balance','dashboard','graphical','gallery','capture'])$('tab-'+v).onclick=()=>{if(!busy)setView(v)};$('root').onclick=()=>{if(!busy)newNode(null)};$('expand').onclick=()=>{if(!busy){if(all().filter(n=>n.children.length).every(n=>expanded.has(n.id)))expanded.clear();else expanded=new Set(all().map(n=>n.id));renderTree()}};$('export').onclick=()=>{if(busy)return;let url=URL.createObjectURL(new Blob([JSON.stringify(doc,null,2)],{type:'application/json'}));let a=el('a');a.href=url;a.download='personal-plan-r'+doc.revision+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)};$('import').onclick=()=>{if(!busy)$('file').click()};$('file').onchange=async()=>{let f=$('file').files[0];$('file').value='';if(!f||busy)return;try{let next=validate(JSON.parse(await f.text()));let count=0;walk(next.nodes,()=>count++);await replace(next,`Import ${next.title} (revision ${next.revision}, ${count} items)?`)}catch(e){alert('Import rejected: '+e.message)}};$('recover').onclick=async()=>{if(busy)return;try{let b=await get('backup');if(!b)return alert('No recovery backup yet.');await replace(b,'Undo last import and restore the previous local data?')}catch(e){alert(e.message)}};try{render();msg('Saved on this device')}catch(e){console.error(e);msg('View failed: '+e.message+' · Try another view or export your data.')}}catch(e){msg('Unable to open local data: '+e.message)}finally{if('serviceWorker'in navigator){setupUpdates().catch(e=>console.error('Offline setup failed',e))}}}
 // Weekly records are independent of the tree and travel with JSON backups.
 function dayKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function dateOf(k){return new Date(k+'T12:00:00')}
@@ -675,7 +676,7 @@ async function setupUpdates(){
   const sw=navigator.serviceWorker;
   const notice=$('updateNotice'), apply=$('applyUpdate'), later=$('laterUpdate'), check=$('checkUpdate'), feedback=$('updateCheckStatus');
   let reg, pending=null, mode='', applying=false, checking=false, manualRequested=false, controller=sw.controller, watched=new WeakSet(), activationTimer;
-  const release='v9.9.1';
+  const release='v10.5';
   function reportCheck(message){feedback.textContent=message}
   function show(next,worker=null){
     mode=next;pending=worker;reportCheck(next==='waiting'?'Update available.':'Update installed. Reload to use it.');
@@ -1168,4 +1169,13 @@ function naturalView(stage,kind){
   }
   c.restore()
  },{yaw:0,help:sea?'Drag to pan · Zoom with + and − · Select a pillar for its records.':'Zoom in with +, then drag to pan. Use − or Reset to return to the full view. Select a pillar for its records.'})
+}
+
+// V10.5 is installed through the existing app worker; prototype storage stays isolated.
+function renderCapture(){
+ const panel=$('capturePanel');if(panel.firstChild)return;
+ const host=el('section',null,'capture-host'),tools=el('div',null,'capture-toolbar');
+ const full=btn('Immersive Capture',()=>{host.classList.toggle('capture-immersive');full.textContent=host.classList.contains('capture-immersive')?'Exit immersive':'Immersive Capture'});
+ tools.append(el('strong','Capture · V10.5'),el('span','Separate prototype workspace · your live planning records are unchanged'),full,btn('Back to planning',()=>setView('plan')));
+ const frame=el('iframe');frame.title='Action Plan V10.5 graphical capture';frame.src='capture-v105/index.html';host.append(tools,frame);panel.append(host);
 }

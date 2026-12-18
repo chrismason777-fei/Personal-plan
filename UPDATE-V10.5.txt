@@ -1,0 +1,7 @@
+Personal Plan V10.5 — in-place update
+
+In the existing app choose Data → Check for updates. Wait for Update available, choose Update now, then allow the app to reload. The package includes the graphical assets, so the first update can take longer.
+
+The app now shows v10.5 and includes Capture. Existing planning, Explore, Gallery, JSON backups and IndexedDB records remain unchanged. Capture uses separate prototype storage; it does not automatically import or modify the live plan. Full shared-data integration remains a subsequent release.
+
+Offline installation uses the established integrity-checked service-worker update mechanism. No storage reset, schema migration or app removal is needed. Physical iPad performance remains unverified.
