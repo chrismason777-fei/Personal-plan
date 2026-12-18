@@ -1,0 +1,31 @@
+Action Plan V10.4 — isolated Graphical Capture
+
+For iPad review
+Open the deployed fictional prototype in Safari:
+https://chrismason777-fei.github.io/Personal-plan/capture-v104/
+
+No Python, terminal, computer or ZIP extraction is required. Use landscape orientation. On the first online visit, allow the bundled offline files to finish installing; the selection page reports when they are ready. Bookmark the link for future visits. Physical iPad compatibility, performance and storage-retention behaviour still require device testing.
+
+This address runs the isolated fictional prototype alongside the existing application. Production records, the accepted production application and production deployment remain unchanged. Download the source ZIP for backup or separate hosting, and the PDF/MP4 files for offline review in Files.
+
+One Capture page offers Build / Metropolis, Grow / Glass Garden and Connect / Nexus. Quick Capture keeps an unprocessed thought without entering a graphical environment. All three share one fictional plan in this Safari browser. They do not read production planning data.
+
+Build
+Choose a district, then Place a foundation. Express the intention, materialise it and add action storeys. Select a building/storey or use Find a record. Blue frames are planned, amber construction is underway, enclosed warm façades are completed. The crane illustrates editing the plan; it is not a planning record or a percentage-complete indicator.
+
+Grow
+Capture a thought; its glass seed remains separate from planning activity. Select it and Develop an intention, choose a pillar, then grow the proposal. Add actions to unfold individual elements. Select an element to inspect/edit it or change its execution state. Confirm is required before the fictional plan changes.
+
+Connect
+Materialise thoughts separated by semicolons or new lines. Select several and use Move ideas to arrange them. Position alone never changes the plan. Develop a proposed group or associate thoughts with an existing intention. Select an action and Must happen before… to choose the dependent action. Gold arrowed paths are explicit prerequisites. Inspect a dependent action to remove a prerequisite. Invalid/circular proposals are rejected.
+
+Shared controls
+Tap selects. Focus inspects. Drag the background to orbit. Pinch or +/− zoom. In Nexus, Move ideas explicitly separates manipulation from camera navigation. Lists and search are accessible alternatives. Review shows meaningful changes; edit or reject record changes, Confirm, or Cancel. Undo reverses supported confirmed operations in the current session. Full/Fast/Off, Skip and operating-system reduced motion control animation. Data saves immediately when confirmed. Drafts survive separately and may be continued in another environment.
+
+Storage and offline
+The isolated namespace is action-plan-graphical-capture-v104, plus a separate animation preference. Unprocessed thoughts and drafts do not count as planning activity. Graphical coordinates are not saved as planning semantics. The folder-scoped prototype service worker caches local application assets with SHA-256 checks. It cannot control the production app or its service worker. Browser eviction, private browsing and actual iPad offline support require physical-device testing. Keep the preview link for a fresh online visit when needed.
+
+Source package and rollback
+The ZIP contains all runtime libraries/assets, editable model builders and concise notes. It can be served by a static HTTP/HTTPS host without a build step or external CDN. Opening index.html directly from Files is unsupported. The retained V10.3 rollback ZIP is in rollback/ and uses its original separate namespace. Earlier V10.0/V10.1 prototypes remain archived separately for reference.
+
+This release is a fictional prototype, not production integration. The accepted production application, records, structured editing, Explore, Gallery and both Glass Garden editions remain unchanged. V10.5 integration requires explicit approval.

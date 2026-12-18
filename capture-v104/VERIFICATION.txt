@@ -1,0 +1,51 @@
+Deployment addendum
+Published as a separate fictional prototype at https://chrismason777-fei.github.io/Personal-plan/capture-v104/ after the user requested deployment. The main V9.9.1 application and its service worker remain byte-identical. The prototype offline-readiness check now waits specifically for its own folder-scoped worker when the planning app worker already controls the first visit. The original development verification follows.
+
+Action Plan V10.4 — verification and limitations
+
+Implemented and exercised
+The three environments share one CaptureStore and one isolated fictional document. Browser journeys passed: Garden thought capture, objective growth, three actions, confirmation, progress, cancellation and undo; Nexus multiple thoughts, grouping, direct manipulation, objective/action creation, prerequisites, cycle rejection, prerequisite removal/revision and sub-actions. Metropolis confirmed a change that Garden then displayed using the same stable ID.
+
+Trust and lifecycle
+Passed: atomic proposal validation, exclusive states, stable IDs, duplicate prevention, valid parent relationships, cycles, saved drafts, reopening without construction replay, confirmed persistence, original-intention/carry-forward preservation, explicit attention/alignment preservation and failed-save protection. Read-only inspection left fictional JSON unchanged. Reduced motion, Full/Fast/Off, interruption, Skip, active-renderer disposal and rapid asynchronous navigation were exercised. Touch-enabled Chromium verified object picking and multi-object manipulation; this is not physical iPad testing.
+
+Preservation
+All 26 files in the V10.3 metropolis folder are byte-identical. The production checkout remains clean. No production source, schema, IndexedDB, service worker, navigation, Explore or Gallery was changed. Earlier prototypes remain separate. No commit, push or production integration/deployment occurred.
+
+Offline
+The isolated worker installed 37 local assets with SHA-256 verification, plus its manifest. Offline reload and all three environments passed with unchanged fictional data. A production-storage sentinel remained unchanged and window IndexedDB.open was never called. Cache scope and prefix are restricted to the prototype. This does not establish physical iPad offline retention or resistance to browser eviction.
+
+Rendering technology
+Metropolis retains its bundled Three.js r187 implementation, original architectural assets and construction module. Garden/Nexus use the accepted local Three.js r180 modules. Garden reuses the accepted curved-petal and caustic shaders, plus individual record shoots. Nexus uses folded double-wall glass geometry, braided three-dimensional tubes and directed prerequisite paths. The exercised backend reported WebGL 2.0 through ANGLE Vulkan / SwiftShader Device (Subzero), SwiftShader driver. No WebGPU implementation is claimed.
+
+Recordings and playback
+All videos are actual continuous functioning browser sessions with reduced motion disabled. Resolution is 1280 x 850; H.264 High profile, yuv420p, constant 30 encoded frames/s, explicit limited-range BT.709 output, fast-start MP4, no audio. Actual captured frames are held/duplicated to encode CFR; no optical-flow interpolation, generated frames, composited graphics or simulated interactions were added. Captured cadence includes compositor and input timing and is not application or hardware FPS.
+
+Glass-Garden-Capture-V10.4.mp4
+135 actual captured frames over 128.628 seconds; mean captured cadence 1.050 frames/s. Encoded length about 65.000 seconds; animation mode Full.
+Uniform timestamp scale 0.505332; Nexus retains its recorded timing (rounding to CFR only), rather than being slowed to an arbitrary target.
+
+Nexus-Capture-V10.4.mp4
+161 actual captured frames over 51.031 seconds; mean captured cadence 3.155 frames/s. Encoded length about 51.031 seconds; animation mode Full.
+Uniform timestamp scale 0.999994; Nexus retains its recorded timing (rounding to CFR only), rather than being slowed to an arbitrary target.
+
+Capture-Together-V10.4.mp4
+106 actual captured frames over 294.910 seconds; mean captured cadence 0.359 frames/s. Encoded length about 53.666 seconds; animation mode Fast.
+The combined session retains every captured frame in order, with time compressed separately per environment for a balanced short review:
+  Metropolis: 238.445s source → 25.000s output. Time scale 0.104846.
+  Glass Garden: 47.798s source → 20.000s output. Time scale 0.418427.
+  Nexus: 8.666s source → 8.666s output. Time scale 1.000000.
+
+Performance distinctions
+Actual physical application performance is unmeasured. SwiftShader software rendering is substantially slower, particularly the city. The capture rates above describe these recordings; 30 encoded frames/s is a playback format, not a rendering achievement. The cause of the previously reported V10.3 iPad video slowness has not been established. Hardware decoding, Safari/touch compatibility, memory pressure and sustained frame timing require device testing.
+
+Other limits
+This is a fictional prototype projection, not the production schema or a production record migration. It shows all fictional commitments; authoritative production reporting-period integration remains V10.5 work. Interpretation is small disclosed local rules and can split or match incorrectly; users review and correct proposals. Undo is session-local and snapshot based in this isolated prototype. Production needs revision-aware inverse operations. Very dense graphs, extreme datasets and physical-device accessibility/performance are not commercially accepted by these checks. Inherited asset licensing clearance and native platform strategy remain outstanding. See PORTABILITY-AND-V10.5.txt.
+
+Commercial and artistic acceptance remains with the product owner.
+
+Final release checks
+Asset manifest release 04ac766d1a901fcb206e passed integrity installation and offline reopening with rapid asynchronous switching. Original thought inspection and individual rejection after a proposed conversion passed. Rejecting a new group removes only its dependent draft links and restores source/order; model tests cover this explicitly. The six-page PDF is built entirely from actual screenshots and captured frames. The 53-file ZIP includes the byte-preserved V10.3 rollback archive. V10.4 is provided only through an owner-only workspace development preview for iPad review; production deployment remains unchanged.
+
+Deployment coexistence check
+Passed against the unchanged planning application: the parent worker controlled the first Capture visit, the Capture indicator waited for its own complete cache, both folder scopes reopened offline, and production JSON exports were byte-for-byte identical before and after confirming a fictional Capture change. Garden and Nexus shared the new fictional record, with no browser page errors.

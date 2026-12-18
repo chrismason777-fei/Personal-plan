@@ -1,0 +1,153 @@
+{
+  "release": "a30fadf63180f34e4ea0",
+  "files": [
+    {
+      "path": "capture.css",
+      "sha256": "2472200b4420219d32bc851c35d9816e9b5a7685834e02160f7fb205a134121e"
+    },
+    {
+      "path": "capture.js",
+      "sha256": "e64ffdd8b6c5b3e3df4d1d1de4637edc60fa390f645ff1fec16880c854a82eb2"
+    },
+    {
+      "path": "collection.css",
+      "sha256": "13b18b8f9a9acc2918879721d63b0dc94df08aa04377abe93c53975fe9253998"
+    },
+    {
+      "path": "enable-offline.js",
+      "sha256": "e82959de4b5cf176cfbbd0a9031f2102fca1ee0d51f292a1e9cc7bd3cc97b6a4"
+    },
+    {
+      "path": "index.html",
+      "sha256": "e41e39b45cdd2dd6f13e34199fd9bc9bf2d90b82aa62fa162dd35c0a5e6b369d"
+    },
+    {
+      "path": "interpretation.js",
+      "sha256": "dccd864c98fe9974cfe1eb70d080e97404c554f864a12a5fe12a7c6ba3b67f24"
+    },
+    {
+      "path": "metropolis/abbey.glb",
+      "sha256": "8a69dcb32e914acca8a6229776cba81eceadf9271b009411e337d1309a835cc8"
+    },
+    {
+      "path": "metropolis/ashlar.jpg",
+      "sha256": "b1e4a36adaf9f5852c6b0acdbed9329fe8e1c12ca5c4ea70831f21337c3d9f2a"
+    },
+    {
+      "path": "metropolis/atmosphere.js",
+      "sha256": "8c39eee61c6b03d4f31469108b525737b4c7c663f548b57a35ad5b21f699dcbe"
+    },
+    {
+      "path": "metropolis/belfast.hdr",
+      "sha256": "273003109ca1cfb798ce6b96e09ac8440f763d0ef0c376bbe77492613540b4a3"
+    },
+    {
+      "path": "metropolis/bough.png",
+      "sha256": "647d434287e51e8d3434fafbea862cc15d47690cb59710b6fee7c021b2ff8869"
+    },
+    {
+      "path": "metropolis/city.js",
+      "sha256": "821d269109b9182c12b03805ba5129516400dcedc98c7097ffc614aaaf272e7c"
+    },
+    {
+      "path": "metropolis/construction.js",
+      "sha256": "77dba0c06e9b44f73dc711af4b0ad1a1bb7b14327565644c31451a40a60b342f"
+    },
+    {
+      "path": "metropolis/drapes.jpg",
+      "sha256": "73a8ae14eabf80cd9ff569394a5dbb105a1c3f68f6440ce50ba567190c8d3926"
+    },
+    {
+      "path": "metropolis/engine-entry.js",
+      "sha256": "fc737f61413ea5f3b710e209c53dc51c3e7b3f62655fae62e8faba4fe3161b65"
+    },
+    {
+      "path": "metropolis/engine.js",
+      "sha256": "2008ddedd81c18ca687e12aaffd244a35dfabc4d97cba9c650005d4bcff71e48"
+    },
+    {
+      "path": "metropolis/harbour.glb",
+      "sha256": "8ea620f745edbb1a37e28e248034d927c0c2cdd387c22687e900e525c8e0ee43"
+    },
+    {
+      "path": "metropolis/iron.png",
+      "sha256": "cb2fdea16a9751adac506a10a52009bb752cbcab7499a0bb389f1996740e346d"
+    },
+    {
+      "path": "metropolis/marina.hdr",
+      "sha256": "dd33fa737855ef2272f872d5fc33f76de74c7c1a829dd95b81e22b364d58b631"
+    },
+    {
+      "path": "metropolis/metropolis.css",
+      "sha256": "b7f92497e81fa5bed37bedfddf077accc4e19ba46e0a9867d82e342260907145"
+    },
+    {
+      "path": "metropolis/pavilion.glb",
+      "sha256": "900572783897b6c6cca1478e67aa3c5a815db2f039e6e6bf76568cd6a78e6c77"
+    },
+    {
+      "path": "metropolis/salon.jpg",
+      "sha256": "a2d39a394d28739ad6e00cecffec9731ba5c79a75cc8f40c1bc34c47aac7097d"
+    },
+    {
+      "path": "metropolis/setts.jpg",
+      "sha256": "3a6e59a68096717c5d80e1fdcb3100cc29d9a5dc2b9ee6ad22ba6866c0f32aea"
+    },
+    {
+      "path": "metropolis/slate.jpg",
+      "sha256": "cbf01bd66d42d5dc020872151f366109643b0a94aab97b3a304b1d88cce3a1f2"
+    },
+    {
+      "path": "metropolis/venice_sunset_1k.hdr",
+      "sha256": "0e72ed46b5316cb5fb67fc81ff85b024a09146fd89ef3811a8d2299647ada118"
+    },
+    {
+      "path": "metropolis/view.js",
+      "sha256": "6a67a2371c709f30c195c4216610f0bd3a42009325df67c51305d35032133e07"
+    },
+    {
+      "path": "metropolis-adapter.js",
+      "sha256": "e2925a74165fd873e5925683b8633b25b2d6b26c387c4b124335d61291442598"
+    },
+    {
+      "path": "model.js",
+      "sha256": "c27fd85790d33ed48ce612af4fd46821bac8f38e7d0c6e8c382536aec30766dc"
+    },
+    {
+      "path": "scenes/garden.js",
+      "sha256": "ecffb93a931ad8e3a097b99251e76eeb7092a6ceaa1252392f0f528c53938faf"
+    },
+    {
+      "path": "scenes/glass-language.js",
+      "sha256": "d57c4c848c59030f56ee86d7f2969901e0d69662332d098ad43b6b462fb04c41"
+    },
+    {
+      "path": "scenes/nexus.js",
+      "sha256": "54c0ec4055b98f3dd419a8d661d3a7edd8fcb21cd0f4532e10fbd914134a64f7"
+    },
+    {
+      "path": "scenes/stage.js",
+      "sha256": "8321b94e756cf502511aed5cde28fcf2df75e396bea5f1d5152b3def6cbb1a35"
+    },
+    {
+      "path": "thumbnails/garden.jpg",
+      "sha256": "26f98005b3a1f4da37e3debd87a9d1adf7c771f99e713b3cd27c51254df676bf"
+    },
+    {
+      "path": "thumbnails/metropolis.jpg",
+      "sha256": "06033cd7dc7c26b1fec493f8ed7631c3835ad1466e248973a9b1ead147ecf285"
+    },
+    {
+      "path": "thumbnails/nexus.jpg",
+      "sha256": "ecfc521d3f42511e56c59de4485ea818a2032e4dcb480f19d867e94e2b470f30"
+    },
+    {
+      "path": "vendor/three.core.js",
+      "sha256": "eb077d2417f61d3e6d9264c317cabc4ea35769ed6b0ab533067292a550784c20"
+    },
+    {
+      "path": "vendor/three.module.js",
+      "sha256": "c8211c69345d2e9949dc7a8ac969380497aa0600a5a8ac6a459c8cd02dd9cb8a"
+    }
+  ]
+}
