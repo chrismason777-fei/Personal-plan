@@ -1,0 +1,13 @@
+Personal Plan V9.8  /  Sources and commercial terms
+
+Release base   V9.7 d4f3dc5
+The exhibit/ shaders, WebGL setup, optical effects, parametric flower surfaces and Gallery navigation were created for this project. No external shader library, stock model, remote service or new runtime dependency was added.
+
+exhibit/fjord.png and exhibit/crystal.png
+Original OpenAI image generation outputs made for V9.8. These are a fictional environmental plate and a transparent optical element used as local production textures. The curtains, auroral reflections, pillar paths and activity annotations are computed in WebGL. No generated still was used as a review screenshot.
+
+Under the applicable OpenAI agreement, the user owns output to the extent permitted by law. Commercial use remains subject to the generating account terms. No separate stock fee is known. See https://openai.com/policies/terms-of-use/ and https://openai.com/policies/services-agreement/. This does not establish exclusivity, copyright protection or third-party clearance.
+
+Glass Garden uses the existing Three.js r180 distribution, https://registry.npmjs.org/three/-/three-0.180.0.tgz. MIT permits commercial use with the notice retained. Copyright 2010-2025 three.js authors. See lumen/LICENSE.
+
+The eight exhibit/*.jpg thumbnails were captured in Chromium from the retained Gallery renderers using fictional records. They inherit the rights of the original artwork. Earlier credits and licences in ASSETS-V9.3.txt through ASSETS-V9.7.txt and metropolis/ still apply. The chain of title for inherited imagery including the embedded landscape and temple has not been independently cleared. Verify those rights before commercial publication.

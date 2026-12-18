@@ -1,0 +1,12 @@
+Personal Plan V9.7  /  Production assets and licences
+
+Base release
+Personal-plan at 920decabb8fed98090b0b66a80401ea9d41d9081, verified against the local V9.6 source. No new external assets, rendering dependencies or network services were introduced. The V9.7 changes to lumen/view.js and lumen/metal.js are original project code. The grouped layout, cloth response and liquid shader are calculated locally.
+
+River of Lights
+The Wat Arun-inspired image embedded in app.js and the generated cutout lumen/lotus.png are unchanged. The latter is an OpenAI image generation output for V9.6. The temple is fictionalised. See ASSETS-V9.6.txt for the known provenance and commercial limitations, including the unverified original account rights for the earlier temple plate.
+
+Silk and Ferrofluid
+No stock textures, 3D models or third-party shader snippets were added. Both use the existing locally bundled Three.js r180 distribution from https://registry.npmjs.org/three/-/three-0.180.0.tgz under the MIT licence. Copyright 2010-2025 three.js authors. Commercial use is permitted with the notice retained in lumen/LICENSE.
+
+All earlier artwork and notices remain included. Consult ASSETS-V9.3.txt through ASSETS-V9.6.txt and metropolis/ for inherited sources, usage terms and third-party licences. OpenAI-generated material is subject to the terms of the generating account. No guarantee of exclusivity, copyrightability or independent legal clearance is made. See https://openai.com/policies/terms-of-use/ and https://openai.com/policies/services-agreement/.
