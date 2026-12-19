@@ -117,7 +117,7 @@ function monday(k){let d=dateOf(k);return shift(k,-((d.getDay()+6)%7))}
 let weekKey=monday(dayKey(new Date())),reportYear=new Date().getFullYear(),reportMonth=new Date().getMonth()+1;
 let lastCurrentWeek=weekKey;
 function validateWeeks(d){if(d.weeks==null)return;if(typeof d.weeks!=='object'||Array.isArray(d.weeks))throw Error('Invalid weeks');for(const [k,w] of Object.entries(d.weeks)){if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!Number.isFinite(Date.parse(k))||monday(k)!==k||!w||typeof w.locked!=='boolean'||!Array.isArray(w.entries))throw Error('Invalid week');let ids=new Set();for(const e of w.entries){if(!e||typeof e.id!=='string'||ids.has(e.id)||typeof e.title!=='string'||typeof e.pillar!=='string'||typeof e.pillarId!=='string'||['planned','baseline','done'].some(f=>typeof e[f]!=='boolean')||(e.completedOn!=null&&(!/^\d{4}-\d{2}-\d{2}$/.test(e.completedOn)||!Number.isFinite(Date.parse(e.completedOn))||monday(e.completedOn)!==k))||(e.done&&!e.completedOn))throw Error('Invalid weekly entry');for(const field of ['carriedFrom','carriedTo'])if(e[field]!=null&&(typeof e[field]!=='string'||e[field]!==shift(k,field==='carriedFrom'?-7:7)))throw Error('Invalid carryover reference');if(e.removed!=null&&typeof e.removed!=='boolean')throw Error('Invalid removal marker');ids.add(e.id)}}}
-function week(create=false){if(create){doc.weeks??={};const w=doc.weeks[weekKey]??={locked:false,entries:[]};if(weekKey===monday(dayKey(new Date())))w.locked=true;return w}return doc.weeks?.[weekKey]||{locked:false,entries:[]}}
+function week(create=false){if(create){doc.weeks??={};const w=doc.weeks[weekKey]??={locked:false,entries:[]};if(weekKey===monday(dayKey(new Date())))w.locked=true;return w}return doc.weeks?.[weekKey]||{locked:weekKey===monday(dayKey(new Date())),entries:[]}}
 function weekEntries(){return week().entries}
 function pillarOf(n){let l=locate(n.id);while(l){if(l.n.type==='pillar')return l.n;l=l.p?locate(l.p.id):null}return {id:'other',title:'Whole-life'}}
 function entry(n){let w=week(true),e=w.entries.find(x=>x.id===n.id);if(!e){let p=pillarOf(n);e={id:n.id,title:n.title,pillar:p.title,pillarId:p.id,planned:false,baseline:false,done:false};w.entries.push(e)}return e}
@@ -676,7 +676,7 @@ async function setupUpdates(){
   const sw=navigator.serviceWorker;
   const notice=$('updateNotice'), apply=$('applyUpdate'), later=$('laterUpdate'), check=$('checkUpdate'), feedback=$('updateCheckStatus');
   let reg, pending=null, mode='', applying=false, checking=false, manualRequested=false, controller=sw.controller, watched=new WeakSet(), activationTimer;
-  const release='v10.5.1';
+  const release='v10.5.2';
   function reportCheck(message){feedback.textContent=message}
   function show(next,worker=null){
     mode=next;pending=worker;reportCheck(next==='waiting'?'Update available.':'Update installed. Reload to use it.');
