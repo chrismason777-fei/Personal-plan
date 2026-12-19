@@ -1,13 +1,8 @@
-// Wait for this folder's worker; an existing planning-app worker may control the first visit.
-const ownWorker=new URL('./offline.js',import.meta.url).href;
-if('serviceWorker' in navigator&&window.isSecureContext&&!new URLSearchParams(location.search).has('review')){
- navigator.serviceWorker.register(ownWorker).then(async registration=>{
-  const worker=registration.installing||registration.waiting||registration.active;
-  if(!worker)throw Error('Offline worker unavailable');
-  if(worker.state!=='activated')await new Promise((resolve,reject)=>{
-   const changed=()=>{if(worker.state==='activated'){worker.removeEventListener('statechange',changed);resolve()}else if(worker.state==='redundant'){worker.removeEventListener('statechange',changed);reject(Error('Offline installation did not complete'))}};
-   worker.addEventListener('statechange',changed);changed();
-  });
-  const node=document.querySelector('#offlineStatus');if(node)node.textContent='Offline assets ready in this browser.';
- }).catch(error=>{const node=document.querySelector('#offlineStatus');if(node)node.textContent=navigator.serviceWorker.controller?.scriptURL===ownWorker?'Using saved offline assets in this browser.':'Offline installation is unavailable here. Keep the prototype connection open.';console.warn('Prototype offline cache:',error.message)});
+import {assetPreparation} from './offline-download.js';
+const base=new URL('./',import.meta.url),ownWorker=new URL('offline.js',base).href;
+if('serviceWorker' in navigator&&isSecureContext&&!new URLSearchParams(location.search).has('review')){
+ const job=assetPreparation({manifestURL:new URL('assets.json',base),baseURL:base,cacheName:m=>'action-plan-capture-v105-'+m.release,status:'#offlineStatus'});window.captureOfflineDownload=job;
+ // A resumable control stays available after the selection page is rebuilt.
+ const control=document.createElement('button');control.textContent='Resume offline download';control.onclick=()=>job.start();const place=()=>{const n=document.querySelector('#offlineStatus');if(n&&n.nextElementSibling!==control)n.after(control);control.hidden=!!document.querySelector('#selection')?.hidden};new MutationObserver(place).observe(document.querySelector('#selection'),{childList:true});place();
+ navigator.serviceWorker.register(ownWorker,{updateViaCache:'none'}).then(async r=>{const w=r.installing||r.waiting||r.active;if(!w)throw Error('Worker unavailable');if(w.state!=='activated')await new Promise((resolve,reject)=>{const change=()=>{if(w.state==='activated'){w.removeEventListener('statechange',change);resolve()}else if(w.state==='redundant'){w.removeEventListener('statechange',change);reject(Error('Offline shell installation failed'))}};w.addEventListener('statechange',change);change()});job.start()}).catch(e=>{const n=document.querySelector('#offlineStatus');if(n)n.textContent='Offline setup paused: '+e.message});window.addEventListener('online',()=>job.start());
 }

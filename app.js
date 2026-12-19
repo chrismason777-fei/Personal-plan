@@ -676,7 +676,7 @@ async function setupUpdates(){
   const sw=navigator.serviceWorker;
   const notice=$('updateNotice'), apply=$('applyUpdate'), later=$('laterUpdate'), check=$('checkUpdate'), feedback=$('updateCheckStatus');
   let reg, pending=null, mode='', applying=false, checking=false, manualRequested=false, controller=sw.controller, watched=new WeakSet(), activationTimer;
-  const release='v10.5.2';
+  const release='v10.5.3';
   function reportCheck(message){feedback.textContent=message}
   function show(next,worker=null){
     mode=next;pending=worker;reportCheck(next==='waiting'?'Update available.':'Update installed. Reload to use it.');
@@ -715,7 +715,7 @@ async function setupUpdates(){
   setInterval(()=>{if(document.visibilityState==='visible')checkNow()},60000);
   // Register even on an offline launch; failures remain visible and retryable.
   try{await connect();checkNow();}catch(e){reportCheck('Update service unavailable: '+e.message+'. Check again when online.')}
-  sw.ready.then(()=>{if(doc&&!busy)msg('Saved locally · Offline cache ready');inspect()}).catch(()=>{});
+  sw.ready.then(()=>{if(doc&&!busy)msg('Saved locally · Planning available offline');inspect()}).catch(()=>{});
 }
 
 Object.assign(graphicalGuides,{metropolis:['Five districts represent the life pillars. Each objective has a building, with one open frame, construction level or illuminated storey per recorded action. The central pavilion represents your ethos.','Select a district, building or storey to inspect its records. Storey heights compress for large objectives. Streets, gardens and water are artistic context.'],clockmaker:['Objective gears move for recorded work underway. Empty sockets, amber and ruby jewels represent planned, underway and completed actions (up to twelve visible per objective).','A cyan diamond marks recorded review needs. Stillness is neutral. The inspector lists all actions. Drag to orbit. Use Links to expose blue couplings for explicit dependencies between actions represented in this period; prerequisites outside this period are not shown.'],equilibrium:['Count view uses one dye scale across selections. Share view normalizes the mix to 100%. The bar shows each pillar’s share of the selected pillar actions.','Mixing is artistic. Counts do not measure effort, importance, happiness or wellbeing. Select a source to inspect records.']});

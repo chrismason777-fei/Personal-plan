@@ -1,5 +1,5 @@
 {
-  "release": "b67366e181a5cf7c9574",
+  "release": "f8cd3c6fc448f62c4804",
   "files": [
     {
       "path": "capture.css",
@@ -15,7 +15,7 @@
     },
     {
       "path": "enable-offline.js",
-      "sha256": "e82959de4b5cf176cfbbd0a9031f2102fca1ee0d51f292a1e9cc7bd3cc97b6a4"
+      "sha256": "bb5359adbb80b7e6bf7f9fd10e394be6f2b24fc51589f9c127d9bf166299cf3d"
     },
     {
       "path": "explore/app.js",
@@ -350,6 +350,10 @@
       "sha256": "dccd864c98fe9974cfe1eb70d080e97404c554f864a12a5fe12a7c6ba3b67f24"
     },
     {
+      "path": "metropolis-adapter.js",
+      "sha256": "73bb0dcc999a6d9ee5d54a4ec22a73b9690f9432bba23e75e78f03e82adc024d"
+    },
+    {
       "path": "metropolis/abbey.glb",
       "sha256": "8a69dcb32e914acca8a6229776cba81eceadf9271b009411e337d1309a835cc8"
     },
@@ -430,12 +434,12 @@
       "sha256": "6a67a2371c709f30c195c4216610f0bd3a42009325df67c51305d35032133e07"
     },
     {
-      "path": "metropolis-adapter.js",
-      "sha256": "73bb0dcc999a6d9ee5d54a4ec22a73b9690f9432bba23e75e78f03e82adc024d"
-    },
-    {
       "path": "model.js",
       "sha256": "4acaa9571e174509311ddd224914166518e9e62042b8368185dc031744d632d4"
+    },
+    {
+      "path": "offline-download.js",
+      "sha256": "977514a8158d187efb8dfc4c1d956320620b24724f267218f84d3727ba78aba5"
     },
     {
       "path": "planning-bridge.js",

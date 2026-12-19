@@ -1,0 +1,8 @@
+V10.5.3 — resumable offline preparation
+
+Use the existing app: Data → Check for updates → Update now.
+The installer downloads the small application shell (about 1.7 MiB) and reuses matching, verified files from the existing offline cache. It does not wait for the full 210 MiB artwork bundle before the update can activate.
+
+After installation, keep the app open and connected while offline artwork preparation runs. Open Data to see progress. If interrupted, choose Resume offline download. Completed, verified files are retained rather than downloaded again. The Capture chooser has the same resume control. New artwork is available offline after preparation finishes; previously cached matching artwork is retained during the upgrade.
+
+Planning data, backups, capture thoughts and drafts are not migrated or cleared. Weekly automatic-start behaviour is unchanged. The V10.5.2 testing-baseline tag remains fixed. Physical Safari installation must still be confirmed on the device.
